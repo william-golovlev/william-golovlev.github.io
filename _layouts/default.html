@@ -1,86 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
-   
-  <head>
-               
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
     
     <!-- SEO Meta Tags -->
     <meta name="description" content="{{ page.description | default: site.description | default: 'William Golovlev - AI Engineer building intelligent systems and exploring machine learning' }}">
-    <meta name="keywords" content="{{ page.tags | join: ', ' | default: 'AI Engineer, Machine Learning, Python, PyTorch, C#, .NET, AWS, Software Development' }}">
     <meta name="author" content="{{ page.author | default: 'William Golovlev' }}">
-    {% if page.category %}<meta name="category" content="{{ page.category }}">{% endif %}
+    <title>{% if page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+
+    <link rel="icon" type="image/png" href="/assets/will.png"/>
+    <link rel="shortcut icon" href="/assets/will.png"/>
     
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:title" content="{{ page.title | default: site.title }}">
-    <meta property="og:description" content="{{ page.description | default: site.description | default: 'William Golovlev - AI Engineer building intelligent systems and exploring machine learning' }}">
-    <meta property="og:image" content="{{ page.image | default: '/assets/will.png' | absolute_url }}">
-    <meta property="og:site_name" content="{{ site.title | default: 'William\'s Blog' }}">
-    {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
-    {% if page.tags %}{% for tag in page.tags %}<meta property="article:tag" content="{{ tag }}">{% endfor %}{% endif %}
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ page.url | absolute_url }}">
-    <meta property="twitter:title" content="{{ page.title | default: site.title }}">
-    <meta property="twitter:description" content="{{ page.description | default: site.description | default: 'William Golovlev - AI Engineer building intelligent systems and exploring machine learning' }}">
-    <meta property="twitter:image" content="{{ page.image | default: '/assets/will.png' | absolute_url }}">
-    <meta property="twitter:site" content="@WillGWithAI">
-    <meta property="twitter:creator" content="@WillGWithAI">
-    
-    <!-- Additional SEO -->
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
-    {% if page.layout == 'post' %}
-    <meta property="article:section" content="{{ page.category | default: 'Blog' }}">
-    {% endif %}
-    
-    <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title | default: 'William\'s Blog' }}{% endif %}</title>
-               
-    <link rel="icon" type="image/png" href="/assets/will.png" />
-               
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css"
-    />
-       
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    />
-    <!-- Prism.js for code highlighting -->
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/styles.css" />
-    
-    <!-- Google Analytics 4 -->
-    {% if site.google_analytics %}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '{{ site.google_analytics }}');
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "secondary": "#705d00",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed": "#1b1b1b",
+              "tertiary": "#5c5c5c",
+              "on-primary-fixed": "#1b1c1c",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#e3e2e2",
+              "surface-container-low": "#f5f3f3",
+              "surface-container": "#efeded",
+              "on-tertiary-container": "#fcfcfc",
+              "tertiary-fixed-dim": "#c6c6c6",
+              "surface-container-high": "#e9e8e8",
+              "secondary-fixed-dim": "#e9c400",
+              "inverse-primary": "#c7c6c6",
+              "on-primary-container": "#fefcfc",
+              "on-secondary-fixed": "#221b00",
+              "tertiary-fixed": "#e2e2e2",
+              "secondary-container": "#fcd400",
+              "primary": "#333333",
+              "background": "#fdfbf7",
+              "inverse-on-surface": "#f2f0f0",
+              "surface-dim": "#dbdad9",
+              "on-secondary-fixed-variant": "#544600",
+              "outline-variant": "#c4c7c7",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#fdfbf7",
+              "on-surface": "#1a1a1a",
+              "on-secondary-container": "#6e5c00",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#fdfbf7",
+              "outline": "#747878",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#464747",
+              "surface-tint": "#5e5e5e",
+              "tertiary-container": "#747474",
+              "on-surface-variant": "#444748",
+              "on-background": "#1a1a1a",
+              "surface-container-highest": "#e3e2e2",
+              "on-error": "#ffffff",
+              "primary-container": "#747474",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#c7c6c6",
+              "surface-variant": "#e3e2e2",
+              "secondary-fixed": "#ffe16d",
+              "inverse-surface": "#303031",
+              "on-tertiary-fixed-variant": "#474747",
+              "ink": "#1a1c1e"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            "fontFamily": {
+              "headline": ["Plus Jakarta Sans", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
     </script>
-    {% endif %}
-     
-  </head>
-   
-  <body>
-           
-    <video autoplay muted loop playsinline id="video-background"></video>      
-          {% include header.html %}        
-    <main class="content-container">      {{ content }}    </main>
-                   
-    <script src="/assets/script.js"></script>
-    
-    <!-- Prism.js for code highlighting -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-     
-  </body>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(27, 28, 28, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .liquid-glass::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .paper-texture {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-white text-on-surface font-body selection:bg-secondary-container/30">
+    {{ content }}
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggles = document.querySelectorAll('.md\\:hidden');
+        const desktopNav = document.querySelector('.hidden.md\\:flex');
+        if (!desktopNav || menuToggles.length === 0) return;
+
+        let overlay = null;
+
+        menuToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.className = 'fixed inset-0 bg-white/95 dark:bg-zinc-900/95 z-[100] flex flex-col items-center justify-center space-y-8 backdrop-blur-xl transition-opacity duration-300 opacity-0';
+                    
+                    const closeBtn = document.createElement('button');
+                    closeBtn.className = 'absolute top-6 right-8 text-zinc-900 dark:text-white p-2';
+                    closeBtn.innerHTML = '<span class="material-symbols-outlined text-4xl">close</span>';
+                    closeBtn.onclick = () => {
+                        overlay.style.opacity = '0';
+                        setTimeout(() => overlay.style.display = 'none', 300);
+                        document.body.style.overflow = '';
+                    };
+                    
+                    const linksContainer = document.createElement('div');
+                    linksContainer.className = 'flex flex-col items-center space-y-8 text-2xl font-headline font-bold';
+                    linksContainer.innerHTML = desktopNav.innerHTML;
+                    
+                    overlay.appendChild(closeBtn);
+                    overlay.appendChild(linksContainer);
+                    document.body.appendChild(overlay);
+                }
+                
+                overlay.style.display = 'flex';
+                // Trigger reflow for transition
+                void overlay.offsetHeight; 
+                overlay.style.opacity = '1';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+    });
+    </script>
+</body>
 </html>
