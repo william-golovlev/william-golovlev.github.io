@@ -1,0 +1,15 @@
+{
+  "name": "Chillout FM",
+  "short_name": "Chillout FM",
+  "description": "Downtempo radio by WilliamTrillion: Balearic, psychill, chillout trance, deep house, velvet lounge.",
+  "start_url": "/radio/",
+  "scope": "/radio/",
+  "display": "standalone",
+  "background_color": "#160f22",
+  "theme_color": "#160f22",
+  "icons": [
+    { "src": "/assets/icons/radio-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/radio-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/radio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

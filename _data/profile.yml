@@ -13,7 +13,7 @@ bio: >-
 
 links:
   - label: Resume
-    url: /assets/resume.pdf
+    url: "#resume"   # jumps to the resume viewer at the bottom of this page
     icon: description
   - label: LinkedIn
     url: https://www.linkedin.com/in/william-golovlev/

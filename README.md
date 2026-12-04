@@ -52,12 +52,14 @@ Your music lives at **/radio/**, with one station per style: Balearic, Psychill,
 - **Add a track:** in Pages CMS open **Radio** → pick the station → **tracks** → add one. Give it a title and upload the **mp3** in the file field (it goes to `assets/radio/`). The YouTube id is optional and only adds a "watch" link.
 - Tracks play top to bottom and loop forever. The first time someone tunes in, it starts partway through a track, like real radio.
 - Link straight to one station: `https://william-golovlev.github.io/radio/#deep-house` (also `#balearic`, `#psychill`, `#chillout-trance`, `#velvet-lounge`).
+- Listeners can pop it out into a **mini player** that stays on top (Chrome/Edge on a computer), or **install** it as its own app (Install button in Chrome/Edge/Android; on iPhone: Share → Add to Home Screen). Lock-screen controls work on phones.
 - Don't change a station's `id`; that's what picks its design. A new genre needs a new design in `radio/index.html` (ask a developer/AI).
 
 ### Looks: dark mode and styles
 The site is always light unless a visitor flips the switch in the top bar (their choice is remembered). The styles are one prebuilt file (`assets/css/site.css`). A robot ("Rebuild CSS" on the Actions tab) refreshes it automatically after every change, so you never need to touch it.
 
 ### Other common jobs
+- Every "Resume" button on the site jumps to the resume viewer at the bottom of About (with a Download button there).
 - **Replace the resume:** on GitHub, open the `assets` folder, click *Add file → Upload files*, drop in a file named exactly `resume.pdf`, then commit.
 - **Blog images:** upload them in the post form, or put them in `assets/blog-images/`. A size of about 1200×630 looks best when the link is shared.
 - **Change the job title shown everywhere:** use *Profile → current_role*. The home page, About page and the author box under every post all update.

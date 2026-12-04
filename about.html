@@ -43,7 +43,8 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
       <div class="flex flex-wrap gap-2 sm:gap-3">
         {% for l in me.links %}
           {% assign ext = false %}{% if l.url contains ':' %}{% assign ext = true %}{% endif %}
-          <a href="{% if ext %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}" {% if ext or l.url contains '.pdf' %}target="_blank" rel="noopener me"{% endif %}
+          {% assign anchor = l.url | slice: 0 %}
+          <a href="{% if ext or anchor == '#' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}" {% if ext or l.url contains '.pdf' %}target="_blank" rel="noopener me"{% endif %}
              class="inline-flex items-center gap-2 rounded-full px-3.5 py-2 sm:px-4 text-sm font-semibold transition-all active:scale-95 {% if forloop.first %}bg-zinc-900 text-white hover:bg-zinc-700{% else %}bg-white ring-1 ring-black/10 text-zinc-800 hover:ring-black/20{% endif %}">
             <span class="material-symbols-outlined text-[18px]">{{ l.icon | default: 'link' }}</span>{{ l.label }}
           </a>
@@ -133,13 +134,13 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
     <div class="keep-light rounded-[28px] bg-[#18181b] dark:ring-1 dark:ring-white/10 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
       <div>
         <h2 class="text-2xl font-headline font-bold mb-1">Resume</h2>
-        <p class="text-white/60">Download the PDF, or read it below.</p>
+        <p class="text-white/60"><span class="hidden md:inline">Read it below, or download the PDF.</span><span class="md:hidden">One page. Opens as a PDF.</span></p>
       </div>
       <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-white text-[#18181b] px-6 py-3 font-semibold hover:bg-[#e4e4e7] active:scale-95 transition-all">
         <span class="material-symbols-outlined text-[18px]">download</span> Download PDF
       </a>
     </div>
-    <iframe src="{{ '/assets/resume.pdf' | relative_url }}" loading="lazy" class="hidden md:block w-full h-[800px] rounded-[24px] ring-1 ring-black/5 bg-white" title="William Golovlev resume"></iframe>
+    <iframe src="{{ '/assets/resume.pdf' | relative_url }}#view=FitH" loading="lazy" class="hidden md:block w-full h-[800px] rounded-[24px] ring-1 ring-black/5 bg-white" title="William Golovlev resume"></iframe>
   </section>
 
   <!-- Off the clock: links to the radio (/radio/, playlist in _data/radio.yml) -->

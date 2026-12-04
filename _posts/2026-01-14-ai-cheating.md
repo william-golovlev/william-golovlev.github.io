@@ -47,6 +47,6 @@ For forecasts, also plot predictions against actuals over time. If the model get
 
 ### The real lesson
 
-Training a model isn't just hitting run and watching the loss go down. It's setting up a test the model can't game. Give it a random split and a single metric, and it'll find the easiest path, which usually isn't real learning.
+Hitting run and watching the loss go down is the easy part. The hard part is setting up a test the model can't game. Give it a random split and a single metric, and it'll find the easiest path, which usually isn't real learning.
 
 It's like a student who memorizes the practice test. They ace it because they remember the questions. Give them the real exam with different wording and they're lost, because they never learned the material.
