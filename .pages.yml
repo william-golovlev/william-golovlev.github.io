@@ -194,7 +194,7 @@ content:
         list: true
         fields:
           - { name: label, type: string }
-          - { name: url, type: string }
+          - { name: url, type: string, description: "A link, a file like /assets/x.pdf, or #resume to jump to the resume on the About page" }
           - { name: icon, type: string, description: "Material Symbols icon name, e.g. mail, code" }
       - name: experience
         type: object

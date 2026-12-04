@@ -53,6 +53,11 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (9)
+  - Resume buttons (About, footer, portfolio) go to `/about.html#resume` (in-page viewer + download) instead of opening the PDF in a new tab. Profile link url `#resume` is used as-is.
+  - Blog index: "Read" pills are real links (`relative z-10`); hero card is `isolate` with `-z-10` image/overlay so its title link covers the whole card. Before, the pill sat above the stretched link and swallowed clicks.
+  - Radio: iPod screen has its own scenes (`{% capture screens %}`, `.sc-<id>`), not a copy of the page background. Mini player via Document Picture-in-Picture (moves `#screen` into the PiP window; `$()`/`all()` look in both documents; one rAF loop via `restartLoop`). Installable: `radio/manifest.webmanifest`, icons in `assets/icons/`, head.html reads `manifest`, `app_title`, `app_icon`, `theme_color` front matter.
+  - Posts: last AI-tell cleanup (ai-danger title, three "isn't just"/"deep dives" lines).
 - 2026-12-04 (8)
   - Radio: visible station chips above the iPod (the MENU list was the only way in, so nobody found the other stations). Chip swatches: `.sw-<id>` in `radio/index.html`; add one for a new station.
   - Psychill scene redone as ambient deep space (nebula, drifting stars, planet rim), Solar Fields / Koan direction.

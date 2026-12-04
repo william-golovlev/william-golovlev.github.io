@@ -108,4 +108,4 @@ That's one pass. Training is just steps 2 to 4 repeated in a loop.
 
 That's the full loop at a glance. Tensors, loss, weights and biases, gradients: the same pieces show up whether the model is a tiny regression or a large language model. Next I zoom in on gradients, then build it all from scratch.
 
-Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for more deep dives into the world of AI!
+Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/).

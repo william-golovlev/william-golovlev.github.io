@@ -1,19 +1,26 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="theme-color" content="#fdfbf7"/>
+<meta name="theme-color" content="{{ page.theme_color | default: '#fdfbf7' }}"/>
 <script>
   /* Light by default. Dark only if the visitor turned it on with the nav switch (saved in localStorage). */
   (function () {
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
     var dark = t === 'dark';
     document.documentElement.classList.toggle('dark', dark);
-    document.querySelector('meta[name=theme-color]').content = dark ? '#1e1e22' : '#fdfbf7';
+    if (!{{ page.theme_color | default: false | jsonify }}) document.querySelector('meta[name=theme-color]').content = dark ? '#1e1e22' : '#fdfbf7';
   })();
 </script>
 {% seo %}
 {% feed_meta %}
 <link rel="icon" type="image/png" href="{{ '/assets/will.png' | relative_url }}"/>
-<link rel="apple-touch-icon" href="{{ '/assets/will.png' | relative_url }}"/>
+<link rel="apple-touch-icon" href="{{ page.app_icon | default: '/assets/will.png' | relative_url }}"/>
+{% if page.manifest %}{% comment %} Installable page (the radio): front matter manifest, app_title, app_icon, theme_color {% endcomment %}
+<link rel="manifest" href="{{ page.manifest | relative_url }}"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="{{ page.app_title }}"/>
+{% endif %}
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>

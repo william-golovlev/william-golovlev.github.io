@@ -27,7 +27,7 @@ Every neural network trains on the same cycle. Here's what my `train_model` func
 
 1. **Forward pass.** Push the passenger data through the weights and wrap the result in a Sigmoid. Sigmoid squashes any number into the 0 to 1 range, so we can read the output as a probability.
 2. **Loss.** Compare the model's prediction to the real survival records, using something like mean squared error or cross-entropy. Lower loss means a better model.
-3. **Backward pass.** Call `loss.backward()` to get the downhill slope (gradient) for every weight. The loss isn't just a number, it's a tensor that knows how it was computed. That's PyTorch's automatic differentiation, and it's the thing a numpy array, Pandas dataframe or plain list can't give you.
+3. **Backward pass.** Call `loss.backward()` to get the downhill slope (gradient) for every weight. The loss is a tensor that remembers how it was computed. That's PyTorch's automatic differentiation, and it's the thing a numpy array, Pandas dataframe or plain list can't give you.
 4. **Step.** Nudge the weights (our "radio knobs") to be a little less wrong: subtract gradient × learning rate from each one. Then reset the gradients with `layer.grad.zero_()` (more on that below).
 
 > **Thought Provoker:** If an AI is just matrix multiplications and subtractions, at what point does "math" become "intelligence"? Or is "intelligence" just our word for very complex statistics? It still feels a little crazy to me that some tabular data and basic linear algebra can predict Titanic survival this well.
