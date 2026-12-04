@@ -55,7 +55,7 @@ Your music lives at **/radio/**, with one station per style: Balearic, Psychill,
 - Don't change a station's `id`; that's what picks its design. A new genre needs a new design in `radio/index.html` (ask a developer/AI).
 
 ### Looks: dark mode and styles
-The site follows the visitor's phone/computer setting; the switch in the top bar lets them choose. The styles are one prebuilt file (`assets/css/site.css`). A robot ("Rebuild CSS" on the Actions tab) refreshes it automatically after every change, so you never need to touch it.
+The site is always light unless a visitor flips the switch in the top bar (their choice is remembered). The styles are one prebuilt file (`assets/css/site.css`). A robot ("Rebuild CSS" on the Actions tab) refreshes it automatically after every change, so you never need to touch it.
 
 ### Other common jobs
 - **Replace the resume:** on GitHub, open the `assets` folder, click *Add file → Upload files*, drop in a file named exactly `resume.pdf`, then commit.

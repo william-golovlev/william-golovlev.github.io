@@ -19,8 +19,8 @@
 }
 
 /* ---------- Dark mode (iOS dark palette) ----------
-   html.dark is set before first paint by _includes/head.html: the visitor's saved choice from the
-   nav switch, otherwise the device setting. */
+   html.dark is set before first paint by _includes/head.html, only when the visitor
+   turned it on with the nav switch. Light is the default. */
 html.dark {
     color-scheme: dark;
     /* Softer than pure black: iOS "elevated" grays, so cards and depth still read */

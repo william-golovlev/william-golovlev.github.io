@@ -10,7 +10,7 @@
 <head>
 {% include head.html %}
 </head>
-<body class="{% unless page.bare %}site {% endunless %}{{ page.body_class | default: 'bg-background text-on-surface font-body antialiased selection:bg-secondary-container/30' }}">
+<body class="{% unless page.bare %}site {% endunless %}{{ page.body_class | default: 'bg-background text-on-surface font-body antialiased selection:bg-secondary-container/30' }}"{% if page.body_attrs %} {{ page.body_attrs }}{% endif %}>
 {% unless page.bare %}{% include nav.html %}{% endunless %}
 {{ content }}
 {% unless page.bare %}{% include footer.html %}{% endunless %}

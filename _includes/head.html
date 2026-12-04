@@ -2,10 +2,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#fdfbf7"/>
 <script>
-  /* Light/dark before first paint: the visitor's choice from the nav switch, else the device setting. */
+  /* Light by default. Dark only if the visitor turned it on with the nav switch (saved in localStorage). */
   (function () {
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
-    var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = t === 'dark';
     document.documentElement.classList.toggle('dark', dark);
     document.querySelector('meta[name=theme-color]').content = dark ? '#1e1e22' : '#fdfbf7';
   })();
