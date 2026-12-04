@@ -1,12 +1,14 @@
 ---
 layout: post
 title: "The Atoms of AI: Understanding Tensors"
-date: 2026-01-25 00:00:00 -0800
+date: 2026-01-25 09:00:00 -0800
 description: "Breaking down what tensors actually are and why they're the foundation of machine learning."
 image: /assets/blog-images/13.png
 tags: ["Machine Learning", "Tensors", "PyTorch", "AI Tutorial", "Neural Networks"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2026/01/25/tensors-explained.html"
 ---
 
 When you start looking into how AI actually works under the hood, you run into the word "tensor" almost immediately. It sounds like some complex term from a physics textbook, but at its core, it's the foundation of everything we do in machine learning.
@@ -27,7 +29,7 @@ In this first part of my learning series, I wanted to break down what a tensor a
 
 ### What is a Tensor?
 
-The simplest way to think about a tensor is as a matrix of numbers. It doesn't have to be some complicated 3D box.
+The simplest way to think about a tensor is as a matrix of numbers that can have any number of dimensions. A matrix is just the 2D case.
 
 - A scalar (just a single number like 99) is technically a rank zero tensor.
 - A list of numbers is a rank one tensor.  
@@ -39,7 +41,7 @@ While we often visualize them as grids of numbers, they're much more than just s
 
 If you've done any data work in Python, you probably know about Pandas DataFrames or NumPy arrays. You might wonder why we don't just use those for AI.
 
-The biggest difference is that tensors are optimized for computers, not humans. A DataFrame has labels and indices that make it easy for us to read, but computers don't care about labels. They care about raw numbers and speed. Tensors strip away the "human-friendly" parts to focus on performance.
+The biggest difference is that tensors are optimized for computers, not humans. A DataFrame has labels and indices that make it easy for us to read, but computers don't care about labels. They care about raw numbers and speed. Tensors strip away the "human-friendly" parts to focus on performance. NumPy arrays are already just raw numbers, though. What tensors add on top of NumPy is GPU support and automatic gradient tracking (autograd), which is the next part.
 
 ### The Secret Sauce: Tracking History
 
@@ -67,4 +69,4 @@ Tensors are the building blocks of AI because they're fast, they're focused pure
 
 I'm still learning this as I go, and it can definitely feel like a lot of jargon at first. But once you see tensors as a grid of numbers with a memory, the rest of the machine learning world starts to make a lot more sense.
 
-Let me know what you think in the comments, and stay tuned for more videos in this series!
+Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for more videos in this series!

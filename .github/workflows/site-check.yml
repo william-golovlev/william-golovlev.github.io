@@ -1,0 +1,53 @@
+# Site check: catches broken posts, bad data and dead links before (or soon after) they go live.
+#  - Every push / pull request: content check + build + internal link check.
+#  - 1st of every month: also checks external links (project demos, etc.), so a
+#    sleeping Hugging Face Space or a dead link shows up as a failed run + email.
+# This does NOT deploy anything; GitHub Pages still builds the live site as usual.
+# If it fails: open the Actions tab on GitHub, click the red run, read the ERROR lines.
+
+name: Site check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 16 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Check posts and data files
+        run: ruby _scripts/check_content.rb
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check internal links and images
+        run: >
+          bundle exec htmlproofer ./_site
+          --disable-external
+          --ignore-files "/googlef/"
+          --no-enforce-https
+
+      - name: Check external links (monthly / manual only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: >
+          bundle exec htmlproofer ./_site
+          --ignore-urls "/linkedin.com/,/twitter.com/,/x.com/,/spigotmc.org/,/fonts.googleapis.com/,/fonts.gstatic.com/,/cdn.tailwindcss.com/,/googletagmanager.com/"
+          --no-enforce-https
+          --only-4xx

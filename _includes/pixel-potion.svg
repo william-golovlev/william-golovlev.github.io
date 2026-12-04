@@ -1,0 +1,10 @@
+<svg width="56" height="56" viewBox="0 0 16 16" class="pixel" aria-hidden="true">
+            <g fill="#8b5a2b"><rect x="6" y="1" width="4" height="2"/></g>
+            <g fill="#1b1426"><rect x="5" y="1" width="1" height="4"/><rect x="10" y="1" width="1" height="4"/><rect x="3" y="5" width="3" height="1"/><rect x="10" y="5" width="3" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="6"/><rect x="14" y="7" width="1" height="6"/><rect x="2" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="3" y="14" width="10" height="1"/></g>
+            <g fill="#bfe9ff"><rect x="6" y="3" width="4" height="3"/><rect x="3" y="6" width="10" height="1"/></g>
+            <g fill="#b84dff"><rect x="2" y="7" width="12" height="6"/><rect x="3" y="13" width="10" height="1"/></g>
+            <g fill="#d78bff"><rect x="2" y="7" width="12" height="1"/></g>
+            <g fill="#ffffff"><rect x="3" y="8" width="1" height="2"/><rect x="7" y="4" width="1" height="1"/></g>
+            <g fill="#7a1fd1"><rect x="10" y="11" width="3" height="2"/></g>
+            <g class="sparkle" fill="#ffe66d"><rect x="1" y="2" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/></g>
+          </svg>

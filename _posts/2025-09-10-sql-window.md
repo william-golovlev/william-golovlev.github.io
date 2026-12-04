@@ -7,6 +7,8 @@ image: /assets/blog-images/5.png
 tags: ["SQL", "Database", "Data Analysis", "Window Functions", "Tutorial"]
 category: "Data Engineering"
 author: "William Golovlev"
+redirect_from:
+  - "/data engineering/2025/09/09/sql-window.html"
 ---
 
 I'll be honest: window functions changed my entire approach to SQL. Before I really understood them, I was writing these insane subqueries and self-joins that were 200 lines long just to calculate running totals. Then I discovered OVER() and my code got 10x cleaner.
@@ -25,7 +27,7 @@ The basic pattern looks like this:
 
 ```sql
 WINDOW_FUNCTION() OVER (
-    PARTITION BY column1, column2,
+    PARTITION BY column1, column2
     ORDER BY column3
 )
 ```
@@ -47,16 +49,20 @@ These are the functions I use every single day:
 Here's a real example I used last week. I needed to find the top-selling product in each region:
 
 ```sql
-SELECT 
-    product,
-    region,
-    amount,
-    ROW_NUMBER() OVER(PARTITION BY region ORDER BY amount DESC) as regional_rank
-FROM sales
+WITH ranked AS (
+    SELECT 
+        product,
+        region,
+        amount,
+        ROW_NUMBER() OVER(PARTITION BY region ORDER BY amount DESC) as regional_rank
+    FROM sales
+)
+SELECT product, region, amount
+FROM ranked
 WHERE regional_rank = 1;  -- Only the #1 product per region
 ```
 
-Clean, right? Before window functions, I would have needed a subquery with a self-join. Nightmare fuel.
+You can't filter on a window function in the same query's WHERE (WHERE runs before the window is calculated), so it goes in a CTE first. Still clean, right? Before window functions, I would have needed a self-join with a correlated subquery. Nightmare fuel. On Snowflake, BigQuery or DuckDB you can skip the CTE and use `QUALIFY regional_rank = 1` instead.
 
 ### LAG() and LEAD(): Time Travel in SQL
 

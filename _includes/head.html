@@ -1,0 +1,77 @@
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#fdfbf7"/>
+{% seo %}
+{% feed_meta %}
+<link rel="icon" type="image/png" href="{{ '/assets/will.png' | relative_url }}"/>
+<link rel="apple-touch-icon" href="{{ '/assets/will.png' | relative_url }}"/>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<!-- Tailwind (Play CDN). This is the ONE shared config; every page gets it from here. -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#fdfbf7",
+          "surface": "#fdfbf7",
+          "surface-container-low": "#f5f3f3",
+          "surface-container": "#efeded",
+          "surface-container-high": "#e9e8e8",
+          "tertiary-fixed-dim": "#c6c6c6",
+          "primary": "#333333",
+          "on-primary": "#ffffff",
+          "secondary": "#705d00",
+          "secondary-container": "#fcd400",
+          "on-surface": "#1a1a1a",
+          "on-background": "#1a1a1a",
+          "on-surface-variant": "#444748",
+          "outline": "#747878",
+          "outline-variant": "#c4c7c7",
+          "error": "#ba1a1a",
+          "ink": "#1a1c1e"
+        },
+        fontFamily: {
+          headline: ["Plus Jakarta Sans", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+          label: ["Inter", "sans-serif"],
+          mono: ["JetBrains Mono", "ui-monospace", "monospace"]
+        },
+        transitionTimingFunction: {
+          spring: "cubic-bezier(.2,.8,.2,1)"
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; line-height: 1.6; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(27, 28, 28, 0.05);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+{% if jekyll.environment == 'production' and site.google_analytics %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.google_analytics }}');
+</script>
+{% endif %}

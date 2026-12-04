@@ -7,6 +7,8 @@ image: /assets/blog-images/16.png
 tags: ["Machine Learning", "Gradients", "AI Tutorial", "Neural Networks", "Optimization"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2026/01/26/ai-compass-gradients.html"
 ---
 
 We have our radio knobs (Weights) and we have our scorecard (Loss). But if you have 1,000 knobs, you can't just guess which way to turn them. You need a compass. Today, we're talking about the Gradient—the mathematical tool that tells the AI exactly which direction is "downhill" toward a better score.
@@ -40,7 +42,7 @@ Even with a compass, you have to decide how big of a stride to take. In AI, we c
 
 ## Back to the Code
 
-Remember back in Video 1 when we added `requires_grad_()` to our tensors? This is the moment that payoff happens. Because we tracked the history of our "atoms," PyTorch can calculate the gradient for us automatically.
+Remember back in the tensors post when we first talked about `requires_grad`? This is the moment that payoff happens. Because we tracked the history of our "atoms," PyTorch can calculate the gradient for us automatically.
 
 ```python
 # The "Magic" button
@@ -66,4 +68,4 @@ In the next post, we'll put it all together in the complete training loop and wa
 
 This is part 4 of our AI fundamentals series. If you missed the previous posts on tensors, loss functions, and weights/biases, be sure to check those out first!
 
-Let me know what you think in the comments, and stay tuned for the final video in this series where we run the complete training loop!
+Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for the final video in this series where we run the complete training loop!

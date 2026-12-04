@@ -1,0 +1,218 @@
+# Pages CMS config: a free, no-code editor for this site at https://app.pagescms.org
+# (sign in with GitHub, open this repo). See README.md for the how-to.
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  - name: blog_images
+    label: Blog images
+    input: assets/blog-images
+    output: /assets/blog-images
+    categories: [image]
+  - name: project_icons
+    label: Project icons
+    input: assets/projects
+    output: /assets/projects
+    categories: [image]
+  - name: project_screenshots
+    label: Project screenshots (name the file after the project, e.g. seed-oils-rag.png)
+    input: assets/projects/screenshots
+    output: /assets/projects/screenshots
+    categories: [image]
+    rename: false
+
+settings:
+  content:
+    merge: true   # keep front-matter keys not listed below (e.g. redirect_from on old posts)
+
+content:
+  # ---------------- Blog posts ----------------
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create:
+      label: New post
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+        description: Publish date. Posts sort by this.
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss xx"
+      - name: description
+        type: text
+        required: true
+        description: One or two sentences. Shown on the blog card, in Google results and in link previews.
+      - name: image
+        type: image
+        required: true
+        description: Header image (about 1200x630 is ideal for link previews).
+        options:
+          media: blog_images
+          extensions: [png, jpg, jpeg, webp]
+      - name: category
+        type: select
+        required: true
+        options:
+          values: [AI/ML, AI Engineering, AI Ethics, Data Engineering, Projects, Career & Tech]
+      - name: tags
+        type: string
+        list: true
+        description: A few short topics, e.g. RAG, PyTorch.
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          media: blog_images
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+
+  # ---------------- Portfolio ----------------
+  - name: projects
+    label: Projects
+    type: file
+    path: _data/projects.yml
+    list: true
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: style
+        type: select
+        required: true
+        description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, plain = simple emoji tile."
+        options:
+          values: [huggingface, app, neon, pixel, plain]
+      - name: featured
+        type: boolean
+        description: Full-width card. Use for 1-2 projects at most.
+      - name: url
+        label: Link
+        type: string
+        required: true
+      - name: link_label
+        type: string
+        description: "Button text, e.g. Open Space, Visit site, Launch app."
+      - name: host_label
+        type: string
+        description: "Where it lives, e.g. Hugging Face Space, Vercel, SpigotMC plugin."
+      - name: writeup
+        type: string
+        description: "Optional blog post about it, e.g. /blog/fitxai-implementation/"
+      - name: source
+        type: string
+        description: "Optional link to the code, e.g. a GitHub repo. Shows a Source link."
+      - name: description
+        type: text
+        required: true
+      - name: tags
+        type: string
+        list: true
+      - name: category
+        type: select
+        description: Used by the filter buttons.
+        options:
+          multiple: true
+          values: [ai, apps, games]
+      - name: accent
+        type: string
+        description: "Hex color for tags, glow and link, e.g. #5856d6"
+        pattern: '^#[0-9a-fA-F]{6}$'
+      - name: emoji
+        type: string
+        description: For huggingface and plain styles.
+      - name: gradient_from
+        type: string
+        description: "Banner gradient start (huggingface/plain), e.g. #ff9500"
+      - name: gradient_to
+        type: string
+        description: "Banner gradient end, e.g. #ff2d55"
+      - name: icon
+        type: image
+        description: App icon (app style). Square image.
+        options:
+          media: project_icons
+      - name: store_category
+        type: string
+        description: "App style only, e.g. Health & Fitness"
+      - name: platforms
+        type: object
+        list: true
+        description: App style only.
+        fields:
+          - name: name
+            type: string
+          - name: status
+            type: select
+            options:
+              values: [live, coming soon, beta]
+
+  # ---------------- About page ----------------
+  - name: profile
+    label: Profile & About page
+    type: file
+    path: _data/profile.yml
+    fields:
+      - name: headline
+        type: string
+        description: One line. Shown on the home page, About page and under every post.
+      - name: current_role
+        type: string
+      - name: current_company
+        type: string
+      - name: bio
+        type: text
+      - name: links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: url, type: string }
+          - { name: icon, type: string, description: "Material Symbols icon name, e.g. mail, code" }
+      - name: experience
+        type: object
+        list: true
+        description: Newest job first.
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: company, type: string, required: true }
+          - { name: dates, type: string, description: "e.g. Apr 2024 – 2026" }
+          - { name: current, type: boolean }
+          - { name: highlights, type: string, list: true }
+          - { name: link, type: string, description: "Optional, e.g. a blog post" }
+          - { name: link_label, type: string }
+      - name: education
+        type: object
+        list: true
+        fields:
+          - { name: degree, type: string }
+          - { name: school, type: string }
+          - { name: year, type: string }
+          - { name: note, type: string }
+      - name: skills
+        type: object
+        list: true
+        fields:
+          - { name: group, type: string }
+          - { name: items, type: string, list: true }
+      - name: certifications
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: issuer, type: string }
+          - { name: year, type: string }
+          - { name: credential_url, type: string, description: "Optional link to verify (Credly etc.)" }

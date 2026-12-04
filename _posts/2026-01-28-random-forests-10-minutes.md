@@ -1,12 +1,15 @@
 ---
 layout: post
 title: Random Forests in 10 Minutes - Wisdom of the Crowd
-date: 2026-01-28 00:00:00 -0000
+date: 2026-01-28 12:00:00 -0800
 description: Moving from a single neural network to a "forest" of decision makers.
 image: /assets/blog-images/18.png
 tags: ["Machine Learning", "Random Forest", "Decision Trees", "AI Tutorial", "PyTorch"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2026/01/27/random-forests-10-minutes.html"
+  - "/ai/ml/2026/01/28/random-forests-10-minutes.html"
 ---
 
 In my last post, we built a Neural Network from scratch. It was powerful, but it was also a "black box" that required constant babysitting of learning rates and gradients. Today, we're looking at an algorithm that is much harder to break and often performs better on tabular data: the **Random Forest**.
@@ -15,7 +18,7 @@ In my last post, we built a Neural Network from scratch. It was powerful, but it
   <iframe width="560" height="315" src="https://www.youtube.com/embed/KltwEHLvto4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-We're still using **Pandas** for our data and **Pandas** logic to understand the mechanics, but the strategy has changed. Instead of one complex brain, we are using a "committee" of hundreds of simple Decision Trees. If you missed the basics of how we prep the Titanic data, check out my full series here: [https://www.youtube.com/@WillGWithAI](https://www.youtube.com/@WillGWithAI)
+We're still using **Pandas** for our data and **PyTorch** logic to understand the mechanics, but the strategy has changed. Instead of one complex brain, we are using a "committee" of 100 simple Decision Trees. If you missed the basics of how we prep the Titanic data, check out my full series here: [https://www.youtube.com/@WillGWithAI](https://www.youtube.com/@WillGWithAI)
 
 ---
 
@@ -35,15 +38,15 @@ Before you have a forest, you need a tree. A Decision Tree is just a series of b
 
 How do we make sure our 100 trees aren't all just clones of each other? We use a technique called **Bagging** (Bootstrap Aggregating).
 
-In the video, I explain how we don't show every tree the same data. We give each tree a random subset of passengers and, crucially, a random subset of **features** (like Age, Sex, or Fare).
+In the video, I explain how we don't show every tree the same data. We give each tree a random subset of passengers and, crucially, at every split the tree only gets to choose from a random subset of **features** (like Age, Sex, or Fare).
 
-**Tree A** might only see Age and Siblings.
+At one split, **Tree A** might only get to pick between Age and Siblings.
 
-**Tree B** might only see Fare and Pclass.
+At another, **Tree B** might only get Fare and Pclass.
 
 **The Result:** Because the trees see different things, they make different mistakes. When we average their votes, the mistakes cancel out, and the "truth" remains.
 
-**Challenge:** After watching the 10-minute guide, can you explain why we intentionally withhold certain columns from each tree? What would happen if every tree saw the "Sex" column first?
+**Challenge:** After watching the 10-minute guide, can you explain why we intentionally withhold certain columns at each split? What would happen if every tree saw the "Sex" column first?
 
 ---
 

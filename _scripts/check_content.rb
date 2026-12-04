@@ -1,0 +1,143 @@
+# Checks posts and data files for the mistakes that quietly break the site.
+# Runs in GitHub Actions on every push (see .github/workflows/site-check.yml).
+# Run locally:  ruby _scripts/check_content.rb
+#
+# To allow a new blog category, add it to CATEGORIES here AND in .pages.yml.
+
+require "yaml"
+require "date"
+
+CATEGORIES = ["AI/ML", "AI Engineering", "AI Ethics", "Data Engineering", "Projects", "Career & Tech"].freeze
+STYLES = %w[huggingface app neon pixel plain].freeze
+PROJECT_CATS = %w[ai apps games].freeze
+
+ROOT = File.expand_path("..", __dir__)
+errors = []
+warnings = []
+
+def asset_exists?(path)
+  return true if path.nil? || path.to_s.empty? || path.to_s.include?("://")
+  File.exist?(File.join(ROOT, path.to_s.sub(%r{\A/}, "")))
+end
+
+def load_yaml(text)
+  YAML.safe_load(text, permitted_classes: [Date, Time], aliases: true)
+end
+
+# ---------- Posts ----------
+slugs = {}
+Dir[File.join(ROOT, "_posts", "*")].sort.each do |file|
+  name = File.basename(file)
+  where = "_posts/#{name}"
+
+  unless name =~ /\A(\d{4}-\d{2}-\d{2})-([a-zA-Z0-9-]+)\.(md|markdown)\z/
+    errors << "#{where}: filename must look like 2027-01-31-my-post.md (lowercase, dashes, no spaces)"
+    next
+  end
+  slug = Regexp.last_match(2)
+  errors << "#{where}: another post already uses the URL /blog/#{slug}/ (#{slugs[slug]})" if slugs[slug]
+  slugs[slug] = name
+
+  text = File.read(file, encoding: "utf-8")
+  m = text.match(/\A---\s*\n(.*?)\n---\s*\n/m)
+  unless m
+    errors << "#{where}: missing front matter (the block between --- lines at the top)"
+    next
+  end
+
+  begin
+    fm = load_yaml(m[1]) || {}
+  rescue Psych::SyntaxError => e
+    errors << "#{where}: front matter isn't valid YAML (#{e.message.lines.first.strip}). Often a title with a colon that needs quotes."
+    next
+  end
+
+  %w[title date description image category].each do |key|
+    errors << "#{where}: missing '#{key}'" if fm[key].nil? || fm[key].to_s.strip.empty?
+  end
+  if fm["category"] && !CATEGORIES.include?(fm["category"])
+    errors << "#{where}: category '#{fm['category']}' isn't one of: #{CATEGORIES.join(', ')}"
+  end
+  errors << "#{where}: use 'category:' (one), not 'categories:'" if fm.key?("categories")
+  errors << "#{where}: image #{fm['image']} doesn't exist" unless asset_exists?(fm["image"])
+  if fm["date"]
+    begin
+      fm["date"].is_a?(String) ? DateTime.parse(fm["date"]) : fm["date"]
+    rescue ArgumentError
+      errors << "#{where}: date '#{fm['date']}' can't be read. Use 2027-01-31 12:00:00 -0800"
+    end
+  end
+  warnings << "#{where}: description is long (#{fm['description'].length} chars); Google cuts off around 160" if fm["description"].to_s.length > 200
+  warnings << "#{where}: no tags" if fm["tags"].nil? || fm["tags"].empty?
+  warnings << "#{where}: contains 'TODO'" if text.include?("TODO")
+
+  # Images referenced in the body
+  text.scan(/!\[[^\]]*\]\((\/assets\/[^)\s]+)/).flatten.each do |img|
+    errors << "#{where}: body image #{img} doesn't exist" unless asset_exists?(img)
+  end
+end
+
+# ---------- Projects ----------
+begin
+  projects = load_yaml(File.read(File.join(ROOT, "_data", "projects.yml"), encoding: "utf-8")) || []
+  projects.each_with_index do |p, i|
+    where = "_data/projects.yml ##{i + 1} (#{p['name'] || 'no name'})"
+    %w[name style url description].each { |k| errors << "#{where}: missing '#{k}'" if p[k].to_s.strip.empty? }
+    errors << "#{where}: style '#{p['style']}' must be one of #{STYLES.join(', ')}" if p["style"] && !STYLES.include?(p["style"])
+    Array(p["category"]).each do |c|
+      errors << "#{where}: category '#{c}' must be one of #{PROJECT_CATS.join(', ')}" unless PROJECT_CATS.include?(c)
+    end
+    if p["accent"] && p["accent"] !~ /\A#[0-9a-fA-F]{6}\z/
+      errors << "#{where}: accent '#{p['accent']}' must be a 6-digit hex color like #5856d6"
+    end
+    errors << "#{where}: icon #{p['icon']} doesn't exist" unless asset_exists?(p["icon"])
+    if p["writeup"] && !p["writeup"].include?("://")
+      slug = p["writeup"][%r{\A/blog/([^/]+)/?\z}, 1]
+      if slug.nil?
+        errors << "#{where}: writeup should look like /blog/post-slug/"
+      elsif !slugs.key?(slug)
+        errors << "#{where}: writeup #{p['writeup']} doesn't match any post in _posts/"
+      end
+    end
+    errors << "#{where}: app style needs an 'icon' image" if p["style"] == "app" && p["icon"].to_s.empty?
+    if p["source"] && p["source"] !~ %r{\Ahttps?://}
+      errors << "#{where}: source should be a full link starting with https://"
+    end
+    slug = p["name"].to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
+    shots = Dir[File.join(ROOT, "assets", "projects", "screenshots", "#{slug}.{png,jpg,jpeg,webp}")]
+    if shots.empty?
+      warnings << "#{where}: no screenshot yet (add assets/projects/screenshots/#{slug}.png)"
+    elsif shots.size > 1
+      errors << "#{where}: #{shots.size} screenshots (#{shots.map { |f| File.basename(f) }.join(', ')}); delete the old one"
+    end
+  end
+  featured = projects.count { |p| p["featured"] }
+  warnings << "_data/projects.yml: #{featured} featured projects; 1-2 looks best" if featured > 2
+rescue Psych::SyntaxError => e
+  errors << "_data/projects.yml isn't valid YAML: #{e.message.lines.first.strip}"
+end
+
+# ---------- Profile ----------
+begin
+  profile = load_yaml(File.read(File.join(ROOT, "_data", "profile.yml"), encoding: "utf-8")) || {}
+  %w[headline current_role current_company bio].each do |k|
+    errors << "_data/profile.yml: missing '#{k}'" if profile[k].to_s.strip.empty?
+  end
+  Array(profile["experience"]).each_with_index do |job, i|
+    %w[title company].each { |k| errors << "_data/profile.yml experience ##{i + 1}: missing '#{k}'" if job[k].to_s.strip.empty? }
+  end
+rescue Psych::SyntaxError => e
+  errors << "_data/profile.yml isn't valid YAML: #{e.message.lines.first.strip}"
+end
+
+errors << "assets/resume.pdf is missing" unless File.exist?(File.join(ROOT, "assets", "resume.pdf"))
+
+# ---------- Report ----------
+warnings.each { |w| puts "warning: #{w}" }
+if errors.empty?
+  puts "Content check passed (#{slugs.size} posts, #{projects&.size || 0} projects)."
+else
+  errors.each { |e| puts "ERROR: #{e}" }
+  puts "\n#{errors.size} problem(s). Fix them and push again."
+  exit 1
+end

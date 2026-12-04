@@ -1,0 +1,130 @@
+{% comment %}
+  One portfolio card. Called from portfolio.html with: include project-card.html p=project
+  Data lives in _data/projects.yml (see the comment at the top of that file for fields).
+  Screenshots are found automatically: assets/projects/screenshots/<project name, slugified>.(png|jpg|webp)
+  e.g. "Seed Oils RAG" -> seed-oils-rag.png. Missing ones show a dashed placeholder in local previews only.
+{% endcomment %}
+{% assign p = include.p %}
+{% assign accent = p.accent | default: '#007aff' %}
+{% assign cats = p.category | join: ' ' | default: 'other' %}
+{% assign external = true %}{% if p.url contains '://' %}{% else %}{% assign external = false %}{% endif %}
+{% capture main_link %}<a class="stretch" href="{% if external %}{{ p.url }}{% else %}{{ p.url | relative_url }}{% endif %}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.name }}</a>{% endcapture %}
+{% capture writeup %}{% if p.writeup %}<a class="above text-sm font-semibold opacity-70 hover:opacity-100 underline-offset-4 hover:underline" href="{{ p.writeup | relative_url }}">{% if p.featured %}Read the write-up{% else %}Write-up{% endif %}</a>{% endif %}{% endcapture %}
+{% capture tags %}{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endcapture %}
+{% capture go %}<span class="inline-flex items-center gap-1 text-sm font-semibold" style="color:{{ accent }}">{{ p.link_label | default: 'Open' }} <span class="material-symbols-outlined text-[18px] go go-ne">north_east</span></span>{% endcapture %}
+
+{% assign slug = p.name | slugify %}
+{% assign shot = nil %}
+{% for f in site.static_files %}{% if f.path contains '/assets/projects/screenshots/' and f.basename == slug %}{% assign shot = f.path %}{% endif %}{% endfor %}
+{% capture source %}{% if p.source %}<a class="above text-sm font-semibold opacity-70 hover:opacity-100 underline-offset-4 hover:underline" href="{{ p.source }}" target="_blank" rel="noopener">Source</a>{% endif %}{% endcapture %}
+{% capture placeholder %}{% if jekyll.environment != 'production' %}<div class="shot-placeholder">Add a screenshot:<br/><code>assets/projects/screenshots/{{ slug }}.png</code></div>{% endif %}{% endcapture %}
+{% capture frame %}{% if shot %}<div class="shot-frame"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="{{ shot | relative_url }}" alt="Screenshot of {{ p.name }}" loading="lazy"/></div>{% else %}{{ placeholder }}{% endif %}{% endcapture %}
+
+{% case p.style %}
+
+{% when 'huggingface' %}
+<article class="pcard{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="{% if p.featured %}grid md:grid-cols-[1fr_1.1fr]{% else %}flex flex-col flex-1{% endif %}">
+    <div class="hf-banner{% if p.featured %} is-featured{% endif %}{% if shot %} has-shot{% endif %}" style="background:linear-gradient(135deg,{{ p.gradient_from | default: '#ff9500' }},{{ p.gradient_to | default: '#ff2d55' }})">
+      {% if shot %}<span class="hf-badge">{{ p.emoji | default: '🤗' }}</span><div class="hf-shot">{{ frame }}</div>
+      {% else %}<span class="hf-emoji">{{ p.emoji | default: '🤗' }}</span>{% if placeholder != '' %}<div class="absolute bottom-3 inset-x-6">{{ placeholder }}</div>{% endif %}{% endif %}
+    </div>
+    <div class="p-7{% if p.featured %} md:p-8{% endif %} flex flex-col flex-1">
+      <div class="flex items-center gap-2 mb-2 text-xs font-semibold text-zinc-500">
+        {% if p.featured %}<span class="font-bold uppercase tracking-wider" style="color:{{ accent }}">Featured</span><span class="text-zinc-300">·</span>{% endif %}
+        <span>🤗 {{ p.host_label | default: 'Hugging Face Space' }}</span>
+      </div>
+      <h2 class="{% if p.featured %}text-2xl md:text-3xl font-extrabold{% else %}text-xl font-bold{% endif %} font-headline tracking-tight mb-2">{{ main_link }}</h2>
+      <p class="{% if p.featured %}{% else %}text-sm {% endif %}text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
+      <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
+      <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+    </div>
+  </div>
+</article>
+
+{% when 'app' %}
+<article class="pcard group{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="p-7 flex flex-col flex-1">
+    <div class="flex items-start gap-4 mb-5">
+      {% if p.icon %}<img src="{{ p.icon | relative_url }}" alt="{{ p.name }} app icon" width="88" height="88" class="tile tile-lg" loading="lazy"/>
+      {% else %}<div class="tile tile-lg text-4xl" style="background:{{ accent }}">{{ p.emoji | default: '📱' }}</div>{% endif %}
+      <div class="min-w-0 flex-1">
+        <h2 class="text-xl font-headline font-bold tracking-tight leading-tight">{{ main_link }}</h2>
+        <p class="text-sm text-zinc-500 mb-3">{{ p.store_category | default: 'App' }}</p>
+        <span class="inline-flex items-center rounded-full bg-[#007aff] px-5 py-1 text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true">GET</span>
+      </div>
+    </div>
+    {% if p.platforms %}
+    <div class="flex items-center gap-4 text-xs text-zinc-500 border-y border-black/5 py-3 mb-5">
+      {% for pl in p.platforms %}
+        {% if forloop.index > 1 %}<span class="h-3 w-px bg-black/10"></span>{% endif %}
+        <span class="inline-flex items-center gap-1.5{% if pl.status == 'live' %} font-semibold text-zinc-700{% endif %}">
+          {% assign pn = pl.name | downcase %}
+          {% if pn == 'android' %}<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          {% elsif pn == 'ios' %}<svg width="12" height="14" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>{% endif %}
+          {{ pl.name }}{% if pl.status != 'live' %} · {{ pl.status }}{% endif %}
+        </span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if shot %}<div class="phone-wrap"><div class="phone"><img src="{{ shot | relative_url }}" alt="Screenshot of {{ p.name }}" loading="lazy"/></div></div>{% else %}{{ placeholder }}{% endif %}
+    <p class="text-sm text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
+    <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
+    <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+  </div>
+</article>
+
+{% when 'neon' %}
+<article class="pcard synth{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="p-7 flex flex-col flex-1">
+    <div class="flex items-center gap-4 mb-5">
+      <div class="tile" style="background:#0e0e0e; box-shadow: inset 0 0 0 1px {{ accent }}59, 0 0 24px -4px {{ accent }}8c">
+        <svg class="wave" width="40" height="28" viewBox="0 0 40 28" fill="none" aria-hidden="true" style="filter:drop-shadow(0 0 4px {{ accent }})">
+          <path d="M1 14h5l3-9 4 18 4-14 3 10 3-6 3 3 3-11 4 16 3-7h3" stroke="{{ accent }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-xl font-headline font-bold italic tracking-tight" style="color:{{ accent }}">{{ main_link }}</h2>
+        <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-white/60"><span class="live-dot"></span> ▲ {{ p.host_label | default: 'Live' }}</span>
+      </div>
+    </div>
+    {% if shot %}<div class="mb-5">{{ frame }}</div>{% else %}{{ placeholder }}{% endif %}
+    <p class="text-sm text-white/75 leading-relaxed mb-5">{{ p.description }}</p>
+    <div class="flex flex-wrap gap-2 mb-6 font-mono uppercase">{{ tags }}</div>
+    <div class="mt-auto flex items-center justify-between gap-4 font-mono uppercase tracking-widest text-white/70">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+  </div>
+</article>
+
+{% when 'pixel' %}
+<article class="pcard pixel-card{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="grass-band" aria-hidden="true"></div>
+  <div class="p-7{% if p.featured %} md:p-8 md:flex-row md:items-center{% endif %} flex flex-col gap-6 flex-1">
+    <div class="tile tile-lg pixel" style="background:#2b2340; box-shadow: inset 0 0 0 3px #3d3157, 0 8px 18px -8px rgba(176,77,255,.7)">
+      {% include pixel-potion.svg %}
+    </div>
+    <div class="flex-1 min-w-0">
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-1" style="color:{{ accent }}"><span class="inline-block w-2 h-2" style="background:{{ accent }}"></span> {{ p.host_label | default: 'Minecraft plugin' }}</span>
+      <h2 class="text-2xl font-headline font-extrabold tracking-tight mb-2" style="text-shadow:2px 2px 0 rgba(0,0,0,.08)">{{ main_link }}</h2>
+      <p class="text-sm text-on-surface-variant leading-relaxed mb-4 max-w-xl">{{ p.description }}</p>
+      <div class="flex flex-wrap gap-2 mb-5">{{ tags }}</div>
+      <div class="flex items-center gap-5 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+    </div>
+    {% if shot %}<div class="{% if p.featured %}md:w-[38%]{% endif %} shrink-0">{{ frame }}</div>
+    {% elsif placeholder != '' %}<div class="{% if p.featured %}md:w-[38%]{% endif %} shrink-0">{{ placeholder }}</div>{% endif %}
+  </div>
+</article>
+
+{% else %}
+<article class="pcard{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="p-7 flex flex-col flex-1">
+    {% if shot %}<div class="mb-5">{{ frame }}</div>{% endif %}
+    <div class="tile text-3xl mb-5" style="background:linear-gradient(135deg,{{ p.gradient_from | default: accent }},{{ p.gradient_to | default: accent }})">{{ p.emoji | default: '✨' }}</div>
+    {% if p.host_label %}<span class="text-xs font-semibold text-zinc-500 mb-2">{{ p.host_label }}</span>{% endif %}
+    <h2 class="text-xl font-headline font-bold tracking-tight mb-2">{{ main_link }}</h2>
+    <p class="text-sm text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
+    <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
+    <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+  </div>
+</article>
+
+{% endcase %}

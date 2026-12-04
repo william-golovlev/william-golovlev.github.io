@@ -7,6 +7,8 @@ image: /assets/blog-images/1.png
 tags: ["AI/ML", "RAG", "Retrieval-Augmented Generation", "LLM", "AI Architecture"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2025/09/08/what-is-rag.html"
 ---
 
 I'm planning to go deep on RAG in future posts, but here's the quick version to get you started.
@@ -17,7 +19,7 @@ You've seen how models like GPT-4 can write code and answer questions. Impressiv
 
 ### What RAG Actually Does
 
-Think of it this way: an LLM is a brilliant student who read every book in your library up to 2022. RAG gives that student a library card and tells them to look up current info before answering.
+Think of it this way: an LLM is a brilliant student who read every book in your library up to their training cutoff. RAG gives that student a library card and tells them to look up current info before answering.
 
 RAG works in two steps:
 
@@ -31,7 +33,7 @@ RAG is changing what's possible with AI:
 
 - **More accurate** - Give the model facts, it hallucinates less. Critical for business use.
 
-- **Current info** - LLMs are stuck in 2022, RAG connects to today's data. News, stock prices, whatever.
+- **Current info** - LLMs are stuck at their training cutoff, RAG connects to today's data. News, stock prices, whatever.
 
 - **Transparent** - RAG can show you its sources. You can verify what it's saying.
 

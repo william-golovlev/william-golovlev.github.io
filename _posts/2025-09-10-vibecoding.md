@@ -7,9 +7,11 @@ image: /assets/blog-images/7.png
 tags: ["AI Ethics", "Software Development", "Opinion", "Workflow", "Best Practices"]
 category: "AI Ethics"
 author: "William Golovlev"
+redirect_from:
+  - "/ai ethics/2025/09/08/vibecoding.html"
 ---
 
-Every developer knows "the zone"—that flow state where code writes itself. That's **vibe coding**: music on, fingers flying, no planning. It feels amazing and can be incredibly productive. But it's also dangerous if you're not careful.
+Every developer knows "the zone"—that flow state where code writes itself. **Vibe coding** takes that to the extreme. Andrej Karpathy coined the term in February 2025: you build software by prompting an AI and accepting the code it gives you without really reading it. No planning, just vibes (for me that usually means music on, too). It feels amazing and can be incredibly productive. But it's also dangerous if you're not careful.
 
 ### Why It Feels So Good
 
