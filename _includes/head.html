@@ -7,7 +7,7 @@
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
     var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.classList.toggle('dark', dark);
-    document.querySelector('meta[name=theme-color]').content = dark ? '#0c0c0d' : '#fdfbf7';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#1e1e22' : '#fdfbf7';
   })();
 </script>
 {% seo %}

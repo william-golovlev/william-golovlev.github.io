@@ -11,40 +11,40 @@ redirect_from:
   - "/ai ethics/2025/09/08/vibecoding.html"
 ---
 
-Every developer knows "the zone"—that flow state where code writes itself. **Vibe coding** takes that to the extreme. Andrej Karpathy coined the term in February 2025: you build software by prompting an AI and accepting the code it gives you without really reading it. No planning, just vibes (for me that usually means music on, too). It feels amazing and can be incredibly productive. But it's also dangerous if you're not careful.
+Every developer knows "the zone," that flow state where the code seems to write itself. **Vibe coding** takes it to the extreme. Andrej Karpathy coined the term in February 2025: you build software by prompting an AI and accepting the code it gives you without really reading it. No planning, just vibes (for me that usually means music on, too). It feels amazing and can be really productive. It can also bite you.
 
 ### Why It Feels So Good
 
-Vibe coding taps into creative intuition. You build fast, avoid getting stuck in details. Great for:
+You move fast and don't get stuck in details. It's great for:
 
-- **Quick prototypes** when you have a clear idea and need speed over perfection
-- **Personal projects** where you're the only user and maintainability doesn't matter
-- **Breaking burnout** when you need to rediscover why you love coding
+- **Quick prototypes**, when you have a clear idea and need speed over polish
+- **Personal projects** where you're the only user and maintainability doesn't matter much
+- **Breaking burnout**, when you need to remember why you liked coding in the first place
 
 ### The Dark Side
 
-What makes vibe coding work also makes it dangerous:
+The same things that make it fun make it risky:
 
-- **No real learning** - You're recalling patterns, not understanding solutions. Building without learning.
+- **You don't learn much.** You're accepting patterns, not understanding solutions.
 
-- **Debugging hell** - When it breaks, you have no mental map of the logic. Good luck untangling that mess.
+- **Debugging is painful.** When it breaks, you have no mental map of the logic to work from.
 
-- **Maintenance nightmare** - Poor structure, no comments, unclear boundaries. Future you will hate present you.
+- **Maintenance is worse.** Loose structure, no comments, unclear boundaries. Future you will hate present you.
 
 ### AI Makes It Worse
 
-GitHub Copilot and similar tools created supercharged vibe coding. Tell an AI what you want, get code instantly.
+GitHub Copilot and similar tools put vibe coding on steroids. Describe what you want, get code instantly.
 
-For experienced devs? Huge productivity boost. For beginners? Disaster.
+For experienced devs, that's a real productivity boost. For beginners, it can be a disaster.
 
-You're not just skipping planning—you're skipping coding entirely. The AI writes code you don't understand. When it breaks (and it will), you're stuck with a codebase you can't debug because you never learned how.
+You're not just skipping planning, you're skipping the coding itself. The AI writes code you don't understand, and when it breaks (it will), you're stuck with a codebase you can't debug because you never learned how.
 
 ### My Take
 
-Vibe coding isn't evil—it's a tool. AI assistants make this even more true.
+Vibe coding isn't evil. It's a tool, and AI just makes it a sharper one.
 
-Great for creativity and quick starts. Terrible for professional work or anyone serious about mastery.
+Use it for creativity and quick starts. Don't use it for professional work you'll have to maintain, or when the point is to actually learn something.
 
-The best developers switch modes: structured, clean code for important work; vibe coding for personal projects. Know when you're building something temporary versus something that needs to last.
+Good developers switch modes: careful, structured code for work that matters, vibes for throwaway stuff. A simple test: if someone else (or you in six months) will need to change this code, read every line before you accept it.
 
 (P.S. As a junior dev, I see how dangerous this is if you don't know your tools deeply.)

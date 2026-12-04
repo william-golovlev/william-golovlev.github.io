@@ -107,9 +107,6 @@ begin
     if p["space"] && p["space"] !~ %r{\A[\w.-]+/[\w.-]+\z}
       errors << "#{where}: space should look like owner/space-name (no https://)"
     end
-    if p["case_study"] && !(p["case_study"].is_a?(Hash) && (p["case_study"].keys - %w[problem approach result]).empty?)
-      errors << "#{where}: case_study can only have problem, approach and result"
-    end
     if p["source"] && p["source"] !~ %r{\Ahttps?://}
       errors << "#{where}: source should be a full link starting with https://"
     end
@@ -141,17 +138,29 @@ rescue Psych::SyntaxError => e
 end
 
 # ---------- Radio ----------
+RADIO_STATIONS = %w[balearic psychill chillout-trance deep-house velvet-lounge].freeze # each has a look in radio/index.html
 begin
   radio = load_yaml(File.read(File.join(ROOT, "_data", "radio.yml"), encoding: "utf-8")) || {}
-  tracks = Array(radio["tracks"])
-  errors << "_data/radio.yml: add at least one track" if tracks.empty?
-  tracks.each_with_index do |t, i|
-    where = "_data/radio.yml track ##{i + 1} (#{t['title']})"
-    errors << "#{where}: missing title" if t["title"].to_s.strip.empty?
-    unless t["youtube"].to_s =~ /\A[\w-]{11}\z/
-      errors << "#{where}: youtube should be just the 11-character id (the part after watch?v=), not the whole link"
+  stations = Array(radio["stations"])
+  errors << "_data/radio.yml: no stations" if stations.empty?
+  stations.each_with_index do |st, si|
+    sw = "_data/radio.yml station ##{si + 1} (#{st['name']})"
+    unless RADIO_STATIONS.include?(st["id"])
+      errors << "#{sw}: id must be one of #{RADIO_STATIONS.join(', ')} (each id has its own design). New genre? Add a design in radio/index.html first."
     end
-    errors << "#{where}: length should look like 3:30" unless t["length"].to_s =~ /\A\d{1,3}:[0-5]\d\z/
+    errors << "#{sw}: missing name" if st["name"].to_s.strip.empty?
+    Array(st["tracks"]).each_with_index do |t, i|
+      where = "#{sw} track ##{i + 1} (#{t['title']})"
+      errors << "#{where}: missing title" if t["title"].to_s.strip.empty?
+      if t["file"].to_s.strip.empty?
+        errors << "#{where}: missing file (the audio file's name in assets/radio/)"
+      elsif !File.exist?(File.join(ROOT, "assets", "radio", File.basename(t["file"].to_s)))
+        errors << "#{where}: assets/radio/#{t['file']} doesn't exist. Upload it there (mp3) or fix the name."
+      end
+      if t["youtube"] && t["youtube"].to_s !~ /\A[\w-]{11}\z/
+        errors << "#{where}: youtube should be just the 11-character id (the part after watch?v=), not the whole link"
+      end
+    end
   end
 rescue Errno::ENOENT
   errors << "_data/radio.yml is missing (the /radio/ page needs it)"

@@ -11,19 +11,19 @@ redirect_from:
   - "/ai/ml/2026/01/26/ai-radio-knobs.html"
 ---
 
-In my last post, we found the "Scorecard" (Loss). But a score is useless if you don't know how to change it. Today, we meet the only two things an AI can actually move: Weights and Biases.
+In my [last post]({% post_url 2026-01-25-ai-loss-functions %}) we found the scorecard (loss). But a score doesn't help if you don't know how to change it. This post is about the only two things a model can actually move: weights and biases. Then we'll run the whole learning loop.
 
 ## What are we actually turning?
 
-Think of an AI model like an old-school radio. To get the signal clear, you have to twist the knobs.
+Think of a model as an old-school radio. To get a clear signal, you twist the knobs.
 
-**Weights:** These decide "How much do I care about this data?" If we're predicting house prices, the "Number of Rooms" gets a big weight. The "Color of the Mailbox"? A tiny weight.
+**Weights** decide how much each input matters. Predicting house prices? "Number of rooms" gets a big weight. "Color of the mailbox" gets a tiny one.
 
-**Biases:** This is the "Base Level." It's the starting point before we even look at the data.
+**Biases** are the baseline, the starting value before any input is considered. If you remember `y = mx + b` from school, `m` is the weight and `b` is the bias.
 
-### The Code Lab
+### The code
 
-In my init_coeffs function, I'm setting up these knobs. Notice the - 0.5? That's me centering the knobs at zero so we start the game totally unbiased.
+My `init_coeffs` function sets up the knobs. `torch.rand` gives random numbers between 0 and 1, and the `- 0.5` shifts them to between -0.5 and 0.5, so every knob starts near zero without leaning either way.
 
 ```python
 def init_coeffs(n_coeffs):
@@ -31,48 +31,46 @@ def init_coeffs(n_coeffs):
     return (torch.rand(n_coeffs) - 0.5).requires_grad_()
 ```
 
-*Note: We use requires_grad_() because it tells the "Atoms" to remember every time we turn the knob. This is how the AI keeps track of its own history!*
+*`requires_grad_()` tells the tensors to record every operation that touches these knobs. That recorded history is how the model later figures out which way to turn them.*
 
 ---
 
-## The AI Compass (Gradients & The Mountain of Loss)
+## The compass: gradients
 
-If you had 1,000 radio knobs, you'd be guessing forever. You need a compass to tell you which way to turn them. That compass is the Gradient.
+With 1,000 knobs, you'd be guessing forever. You need a compass that says which way to turn each one. That compass is the gradient.
 
-### The Mountain in the Fog
+### The mountain in the fog
 
-Imagine you're standing on a foggy mountain (High Loss). You want to get to the valley (Zero Loss). You can't see the bottom, but you can feel the slope under your feet.
+You're standing on a foggy mountain (high loss) and want to reach the valley (low loss). You can't see the bottom, but you can feel the slope under your feet.
 
-- The Gradient is that slope.
-- Gradient Descent is the act of taking a step downhill.
+The gradient is that slope. Gradient descent is taking a step downhill.
 
-### The "Step Size" (Learning Rate)
+### Step size (learning rate)
 
-How big is your step?
+How big is each step? Too small and you'll never reach the valley. Too big and you jump right over it. In the code, the step size is `lr`, the learning rate.
 
-- Too small? You'll never reach the valley.
-- Too big? You'll over-jump the valley and fly off the mountain. In the code, we call this the lr (Learning Rate).
+*Why `coeffs.grad.zero_()`? PyTorch adds new gradients on top of old ones. If you don't wipe them after each step, the model follows stale directions mixed with new ones and gets lost.*
 
-*Note: Why do we call coeffs.grad.zero_()? Because after every step, we need to wipe the "old" directions off the map. If we don't, the AI tries to walk in two directions at once and gets lost!*
+I go deeper on gradients in [the next post]({% post_url 2026-01-26-ai-compass-gradients %}).
 
 ---
 
-## The Grand Finale (The Full Loop)
+## The full loop
 
-We've got the Atoms, the Scorecard, the Knobs, and the Compass. Now, we pull the trigger. This is the "Master Loop" that makes AI actually work.
+We've got the tensors, the scorecard, the knobs, and the compass. Now we put them together.
 
-### The 4-Step Cycle
+### The 4-step cycle
 
-Every AI, from simple linear regression to ChatGPT, follows this exact loop:
+From simple linear regression to ChatGPT, training follows the same basic loop:
 
-1. **Predict:** The AI gives its "Opinion."
-2. **Loss:** The "Scorecard" tells us how far off we are.
-3. **Backward:** The "Compass" (Gradient) finds the downhill path.
-4. **Step:** We turn the knobs (Weights) and go again.
+1. **Predict:** the model makes a guess.
+2. **Loss:** the scorecard says how far off it is.
+3. **Backward:** the gradient finds the downhill direction.
+4. **Step:** turn the knobs a little in that direction, then repeat.
 
-### The Full Code Reveal
+### The code
 
-Here it is—the entire engine in just a few lines of PyTorch:
+Here's the engine in a few lines of PyTorch:
 
 ```python
 # 1. Start the game
@@ -90,7 +88,9 @@ with torch.no_grad():
     coeffs.grad.zero_()
 ```
 
-**The Result:** I ran this 10 times, and the Loss dropped from 0.51 to 0.02. The AI didn't "think"—it just followed the compass until it stopped being wrong.
+That's one pass. Training is just steps 2 to 4 repeated in a loop.
+
+**The result:** I ran it 10 times, and the loss dropped from 0.51 to 0.02. The model didn't "think." It followed the compass until it stopped being wrong.
 
 <div class="video-container">
   <iframe 
@@ -106,8 +106,6 @@ with torch.no_grad():
 
 ---
 
-That's the full loop at a glance. Next we'll zoom in on gradients, then build it all from scratch. From tensors to loss functions, from weights and biases to gradients and the training loop—these are the universal patterns that power every AI system, from the simplest linear regression to the most complex language models.
-
-The beauty is in the simplicity: AI doesn't "think" in the way humans do. It's just a mathematical process of following gradients downhill until it finds the lowest possible error. It's elegant, it's powerful, and now you understand exactly how it works.
+That's the full loop at a glance. Tensors, loss, weights and biases, gradients: the same pieces show up whether the model is a tiny regression or a large language model. Next I zoom in on gradients, then build it all from scratch.
 
 Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for more deep dives into the world of AI!

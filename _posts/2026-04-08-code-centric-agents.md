@@ -11,23 +11,23 @@ redirect_from:
   - "/ai engineering/2026/04/08/code-centric-agents.html"
 ---
 
-## The Two Paths of Agentic Action
+## Two Ways an Agent Can Act
 
-The world of AI agents is undergoing a fundamental transformation. For years, we've operated under one paradigm, but a new approach is emerging that promises to change how agents think and work. Understanding this shift is critical for anyone building or working with AI systems.
+There are two main ways to let an AI agent do things: have it fill out a structured tool call, or have it write code. Most agents so far use the first. The second is catching on fast, and knowing when to use which will save you a lot of pain.
 
-### The ReAct Paradigm (JSON): The Classic Approach
+### ReAct (JSON): The Classic Approach
 
-The "Reason + Act" (ReAct) paradigm has been the workhorse of agentic AI. It's beautifully simple: the model outputs a structured JSON block, the system executes it, and feeds the result back. Think of it like:
+"Reason + Act" (ReAct) has been the workhorse of agentic AI. The model outputs a structured JSON block, the system runs it, and the result gets fed back:
 
 ```json
 {"tool": "weather", "args": {"city": "NYC"}}
 ```
 
-This approach is predictable, safe, and easy to debug. The model essentially asks permission to use a tool, waits for the result, and then decides what to do next. It's the "classic" way we've built agents for years.
+It's predictable, safe and easy to debug. The model basically asks permission to use a tool, waits for the result, then decides what to do next.
 
-### The Code Agent Paradigm: The New Frontier
+### Code Agents: The Newer Approach
 
-The newer approach is radically different. Instead of a rigid schema, the model writes a snippet of executable code to achieve a goal. Rather than asking to use a weather tool, it might write:
+Instead of filling in a fixed schema, the model writes a snippet of code that gets the job done. Rather than asking to use a weather tool, it might write:
 
 ```python
 import requests
@@ -38,47 +38,41 @@ print(f"The temperature in NYC is {temperature}°F")
 
 ### The Core Shift: From Asking to Doing
 
-This is the fundamental change: **we're moving from models that ask to use a tool to models that write the logic to use those tools.** It's the difference between asking someone to pass you a screwdriver and just building the damn thing yourself.
+**We're moving from models that ask to use a tool to models that write the logic to use those tools.** It's the difference between asking someone to pass you a screwdriver and just building the damn thing yourself.
 
 ---
 
 ## How the Frontier Models Do It
 
-### Claude (Anthropic): The Hybrid Approach
+### Claude (Anthropic): Hybrid
 
-Claude uses an interesting hybrid strategy. For broad ecosystem interactions like web searching, it sticks with **Tool Calling** (structured JSON). On top of that, harnesses like Claude Code and the Claude Agent SDK can spin up **sub-agents** to handle multi-step work. That's a feature of the harness, not something hidden inside the model, but it's like having a manager who delegates specific tasks to specialists.
+For broad interactions like web search, Claude sticks with **Tool Calling** (structured JSON). On top of that, harnesses like Claude Code and the Claude Agent SDK can spin up **sub-agents** for multi-step work. That's a feature of the harness, not something hidden inside the model, but it works like a manager handing specific tasks to specialists.
 
 ### Gemini (Google): The Thinking Agent
 
-Gemini takes a different approach with its **"Thinking" as Chain-of-Thought (CoT)**. This is the hidden reasoning layer where it executes a Think -> Act -> Observe loop before giving you the final answer. Gemini emphasizes "native" tool use where the reasoning and execution are tightly coupled in the model's internal processing.
+Gemini leans on **"Thinking" as Chain-of-Thought (CoT)**: a hidden reasoning layer where it runs a Think -> Act -> Observe loop before giving you the final answer. Google emphasizes "native" tool use, where reasoning and execution are tightly coupled inside the model.
 
-The "Thinking" block is essentially an internal monologue that prevents users from seeing the messy "trial and error" phase of the agent's work. It's like watching a chef's final plated dish versus seeing all the burnt attempts and spilled ingredients.
+The Thinking block is an internal monologue that keeps the messy trial-and-error out of view. You see the chef's plated dish, not the burnt attempts and spilled ingredients.
 
 ---
 
-## The Rule of Thumb: Don't Overengineer
+## Rule of Thumb: Don't Overengineer
 
-### Simple is Better
+If you just need the current temperature, a JSON tool call is perfect. It's fast, predictable and cheap.
 
-If you just need the current temperature, a simple JSON tool call is perfect. It's fast, predictable, and uses minimal resources.
-
-### The Overengineering Trap
-
-Using a full Code Agent (with a VM spin-up and logic overhead) for a basic API fetch is like using a chainsaw to cut a grape. You're introducing complexity, security risks, and latency for no real benefit.
+Using a full code agent (VM spin-up, extra logic) for a basic API fetch is like using a chainsaw to cut a grape. You add complexity, security risk and latency for nothing.
 
 ### When Code Agents Win
 
-Code agents shine in three key scenarios:
+**Ambiguity.** When the workflow isn't a straight line. "Clean this messy CSV and find the outliers" needs judgment, conditionals and iteration that are painful to express in JSON.
 
-**Ambiguity**: When the workflow isn't a straight line. "Clean this messy CSV and find the outliers" requires judgment, conditional logic, and iterative processing that's painful to express in JSON.
+**Complex data types.** JSON can't carry non-serializable objects. Try passing a live database connection, a PyTorch model object or a big binary blob through it. You end up with 20 tool definitions for something code does in one line.
 
-**Complex Data Types**: JSON struggles with non-serializable objects. Try passing a live database connection, a complex PyTorch model object, or large binary blobs through JSON. You'll end up with 20 different tool definitions to handle what code can do in one line.
-
-**Logic Density**: Code allows agents to do if/else, loops, and data transformations locally without needing to call the LLM for every single tiny step. This is crucial for performance and cost efficiency.
+**Logic density.** Code lets the agent run if/else, loops and data transformations locally, without a round trip to the LLM for every tiny step. That matters a lot for speed and cost.
 
 ---
 
-## Comparison: Frameworks at a Glance
+## Frameworks at a Glance
 
 | Framework | Primary Logic | Philosophy |
 |-----------|---------------|------------|
@@ -92,36 +86,24 @@ Code agents shine in three key scenarios:
 
 ### The Risk
 
-A code agent is, by definition, an "Arbitrary Code Execution" engine. It can (and eventually will) try to do something unwanted--either by mistake or through prompt injection. This isn't a theoretical concern; it's a certainty.
+A code agent is, by definition, an arbitrary code execution engine. Sooner or later it will try something you didn't want, by mistake or through prompt injection. Plan for it.
 
-### The Solution: The Micro-VM Sandbox
+### The Fix: Sandbox Everything
 
 Never run agent code on your host machine. Ever.
 
-The solution is micro-VMs (Firecracker) or hardened containers with strict import controls. Only allow the libraries the agent actually needs (e.g., pandas, requests). Block `os`, `sys`, or `subprocess` entirely.
+Use micro-VMs (Firecracker) or hardened containers with strict import controls. Allow only the libraries the agent actually needs (e.g., pandas, requests) and block `os`, `sys` and `subprocess` entirely.
 
-Think of it like a chemistry lab: you don't let random interns mix whatever chemicals they want in the main building. You give them a fume hood with specific, approved reagents.
-
----
-
-## Conclusion: Choosing Your Architecture
-
-The choice between ReAct/JSON and Code Agents isn't about which is "better"--it's about which is right for your use case.
-
-**Use ReAct/JSON for:**
-- Rigid, predictable tool use
-- Simple API calls
-- High-security environments
-- When you need maximum control and observability
-
-**Use Code Agents for:**
-- Open-ended data science tasks
-- Complex reasoning with ambiguity
-- When "tooling" requires actual logic
-- Performance-critical data processing
-
-The most powerful agents of the future won't just follow a script; they'll write it. But like any powerful tool, the key is knowing when to use it and when to reach for something simpler.
+Think of a chemistry lab: you don't let interns mix whatever they want in the main building. You give them a fume hood and a shelf of approved reagents.
 
 ---
 
-*This post explores the fundamental architectural shift in AI agents from structured tool calling to code-native reasoning. Understanding this evolution is crucial for making informed decisions about agent architecture in your own projects.*
+## Choosing Your Architecture
+
+Neither approach is "better." It depends on the job.
+
+**Use ReAct/JSON** for rigid, predictable tool use and simple API calls, in high-security environments, or anywhere you need maximum control and observability.
+
+**Use code agents** for open-ended data science work, complex tasks with real ambiguity, cases where using the tools takes actual logic, and heavy data processing.
+
+A practical default: start with JSON tool calls, and switch to a code agent only when you catch yourself writing a pile of tools to work around what a few lines of code would do.

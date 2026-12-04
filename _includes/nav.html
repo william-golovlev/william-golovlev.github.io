@@ -17,7 +17,7 @@
            {% if is_active %}aria-current="page"{% endif %}>{{ parts[0] }}</a>
       {% endfor %}
       {% include theme-switch.html %}
-      <a href="{{ '/radio/' | relative_url }}" class="radio-pill group relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[#c2410c] bg-gradient-to-r from-[#ffedd5] to-[#fce7f3] hover:from-[#fed7aa] hover:to-[#fbcfe8] active:scale-95 transition-all duration-300 ease-spring" title="Trillion FM: chillout radio by William">
+      <a href="{{ '/radio/' | relative_url }}" class="radio-pill group relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[#c2410c] bg-gradient-to-r from-[#ffedd5] to-[#fce7f3] hover:from-[#fed7aa] hover:to-[#fbcfe8] active:scale-95 transition-all duration-300 ease-spring" title="Chillout FM: radio by William">
         <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-[#ff453a] animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-[#ff453a]"></span></span>
         Radio
       </a>
@@ -80,7 +80,7 @@
         b.setAttribute('aria-checked', dark ? 'true' : 'false');
         b.querySelector('.material-symbols-outlined').textContent = dark ? 'dark_mode' : 'light_mode';
       });
-      document.querySelector('meta[name=theme-color]').content = dark ? '#0c0c0d' : '#fdfbf7';
+      document.querySelector('meta[name=theme-color]').content = dark ? '#1e1e22' : '#fdfbf7';
     }
     function set(dark, save) {
       root.classList.toggle('dark', dark);

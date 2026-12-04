@@ -1,5 +1,7 @@
 # Blog Post AI Pattern Analysis & Improvement Plan
 
+> 2026-12-04: an editing pass applied this to all 21 posts (filler cut, facts/code kept). Still to verify by William: first-person anecdotes in `2025-08-18-ai-danger.md` (ChatGPT emails, the database-query story, the "AI learned to lie" study). Some unverifiable "last week" claims were removed from the SQL posts; re-add any that are true. Use the list below for new posts.
+
 ## Overview
 Analysis of all blog posts for AI-written patterns and fluff. Goal: Maintain technical accuracy while removing robotic language and adding authentic voice.
 

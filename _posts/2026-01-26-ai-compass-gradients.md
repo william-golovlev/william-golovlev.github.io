@@ -11,22 +11,19 @@ redirect_from:
   - "/ai/ml/2026/01/26/ai-compass-gradients.html"
 ---
 
-We have our radio knobs (Weights) and we have our scorecard (Loss). But if you have 1,000 knobs, you can't just guess which way to turn them. You need a compass. Today, we're talking about the Gradient—the mathematical tool that tells the AI exactly which direction is "downhill" toward a better score.
+We have our radio knobs (weights) and our scorecard (loss). But with 1,000 knobs, you can't just guess which way to turn each one. You need a compass. That's the gradient: it tells the model which direction is downhill toward a better score.
 
-## The Analogy: The Mountain in the Fog
+## The mountain in the fog
 
-Imagine you're standing on a foggy mountain peak. Your goal is to reach the warm cabin in the valley at the bottom.
+You're standing on a foggy mountain peak, trying to reach a warm cabin in the valley.
 
-- **The Fog:** You can't see the cabin (The perfect answer).
-- **The Slope:** You can feel the tilt of the ground under your boots.
-- **The Gradient:** This is the measurement of that tilt. It tells you, "If you step this way, you go down; if you step that way, you go up."
+You can't see the cabin (the perfect answer), but you can feel the tilt of the ground under your boots. The gradient is a measurement of that tilt. It tells you which way is up, so you know to step the other way.
 
-## The "Step Size" (Learning Rate)
+## Step size (learning rate)
 
-Even with a compass, you have to decide how big of a stride to take. In AI, we call this the Learning Rate (lr).
+Even with a compass, you have to pick how big a stride to take. In AI that's the learning rate (`lr`).
 
-- **Too small:** You're taking baby steps. You'll be on that mountain forever.
-- **Too big:** You're leaping blindly. You might jump right over the valley and end up on a different mountain entirely!
+Too small and you take baby steps; you'll be on that mountain forever. Too big and you leap blindly, maybe right over the valley and onto a different mountain.
 
 <div class="video-container">
   <iframe 
@@ -40,9 +37,9 @@ Even with a compass, you have to decide how big of a stride to take. In AI, we c
   </iframe>
 </div>
 
-## Back to the Code
+## Back to the code
 
-Remember back in the tensors post when we first talked about `requires_grad`? This is the moment that payoff happens. Because we tracked the history of our "atoms," PyTorch can calculate the gradient for us automatically.
+Remember `requires_grad` from the [tensors post]({% post_url 2026-01-25-tensors-explained %})? This is where it pays off. Because PyTorch tracked the history of our tensors, it can calculate the gradient for us automatically.
 
 ```python
 # The "Magic" button
@@ -52,20 +49,20 @@ loss.backward()
 print(coeffs.grad)
 ```
 
-### Note: The "Zero Grad" Mystery
+Each knob gets its own gradient. If a knob's gradient is positive, turning that knob up would make the loss worse, so we turn it down. That's why the update step is `coeffs.sub_(coeffs.grad * lr)`: subtract the gradient, scaled by the step size.
 
-You'll see `coeffs.grad.zero_()` in my code. Why? Because gradients accumulate. If you don't wipe the compass clean after every step, the AI tries to follow the directions from your last position and your current position at the same time. It's like trying to go North and South at once—you'll just get stuck!
+### The "zero grad" mystery
 
-## Why This Matters
+You'll see `coeffs.grad.zero_()` in my code. That's because gradients accumulate: each `backward()` call adds to whatever is already there. If you don't wipe the compass after every step, the model follows directions from your last position and your current one at the same time. It's like trying to go north and south at once.
 
-Understanding the Gradient is the difference between "guessing" and "optimizing." We aren't just changing numbers randomly; we are strategically sliding down the "Mountain of Loss" until our scorecard hits zero.
+## Why this matters
 
-The gradient is what makes machine learning "learn" instead of just "guess." It's the mathematical compass that guides every parameter adjustment, ensuring that each step brings us closer to the optimal solution rather than further away.
+The gradient is the difference between guessing and optimizing. We're not changing numbers at random. Every adjustment moves the loss downhill, step by step, until it's as low as it'll go.
 
-In the next post, we'll put it all together in the complete training loop and watch as our AI follows this compass all the way to the valley of perfect predictions.
+Next, we put it all together in the complete training loop and follow this compass to the valley.
 
 ---
 
-This is part 4 of our AI fundamentals series. If you missed the previous posts on tensors, loss functions, and weights/biases, be sure to check those out first!
+This is part 4 of my AI fundamentals series. If you missed the earlier posts on [tensors]({% post_url 2026-01-25-tensors-explained %}), [loss functions]({% post_url 2026-01-25-ai-loss-functions %}), and [weights and biases]({% post_url 2026-01-26-ai-radio-knobs %}), start there.
 
 Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for the final video in this series where we run the complete training loop!

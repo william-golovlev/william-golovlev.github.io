@@ -23,11 +23,11 @@ Ordered by value for the effort. Tick items off with a date.
 - [ ] Remaining screenshots: xai-doc-assistant, seed-oils-rag, spellcombo, plus a real app shot for rooted-remedies (see README table).
 
 ## Next ideas
-- [x] Case-study fields per project (Rooted Remedies, FitXAI done; consider Seed Oils RAG)
+- [x] Case studies = write-up posts with the project screenshot on top
 - [x] Dark mode + iOS switch
 - [ ] Table of contents for posts longer than about 1,000 words.
 - [ ] Group the ML basics series with "Part X of 5" navigation (`series:` front matter).
 - [x] Prebuilt Tailwind CSS
-- [ ] Radio: self-hosted audio + Media Session for lock-screen playback on iPhone
-- [ ] Radio: more tracks (add to `_data/radio.yml`)
+- [x] Radio: self-hosted audio + Media Session
+- [ ] Radio: tracks for Psychill, Chillout Trance, Deep House, Velvet Lounge
 - [ ] Per-post social images (1200×630) with the title on them, for nicer link previews.

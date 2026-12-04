@@ -11,44 +11,46 @@ redirect_from:
   - "/ai engineering/2026/03/09/hierarchical-rag.html"
 ---
 
-Most RAG (Retrieval-Augmented Generation) systems are built on a lie: the idea that slicing a document into equal-sized chunks and grabbing "Top 5" is enough. But when you're dealing with high-density scientific literature—where a single paragraph on page 4 references a table on page 12—simple "flat" retrieval fails. The AI loses the forest for the trees.
+Most RAG (Retrieval-Augmented Generation) systems assume that slicing a document into equal-sized chunks and grabbing the top 5 is enough. For dense scientific papers, it isn't. A paragraph on page 4 might depend on a table on page 12, and flat retrieval will happily hand the model one without the other.
 
-In my latest project, the **Seed Oil Research Analyst**, I moved away from basic chunking to something far more powerful: **Hierarchical Node Parsing** and **Auto-Merging Retrieval**.
+For my **Seed Oil Research Analyst**, I dropped basic chunking for **Hierarchical Node Parsing** and **Auto-Merging Retrieval**.
 
-### The Architecture: Forest, Branches, and Leaves 🌳
+### Parents, Children and Auto-Merging 🌳
 
-Traditional RAG treats your data like a deck of cards spread randomly on a table. Hierarchical RAG treats it like a family tree. Using **LlamaIndex**, I implemented a structure that captures both the "big picture" and "fine details" simultaneously.
+Flat RAG treats your data like a deck of cards spread on a table. Hierarchical RAG treats it like a family tree. With **LlamaIndex**, each document gets split at several sizes so you keep both the big picture and the details:
 
-1. **The Parent Nodes (The Forest):** We define large chunks (e.g., 2048 tokens) that capture the overarching context of a study's methodology or conclusion.
-2. **The Child Nodes (The Leaves):** Each parent is broken down into much smaller sub-nodes (e.g., 512 and 128 tokens). These are what we actually index in **Pinecone**.
-3. **The Auto-Merge Trigger:** This is where the "intelligence" happens. If the retriever finds that 3 out of 4 "child" nodes are relevant to your question, it doesn't just send those tiny fragments to the LLM. It **auto-merges** them back into the original Parent node.
+1. **Parent nodes:** Large chunks (e.g., 2048 tokens) that hold the overall context, like a study's full methodology or conclusion.
+2. **Child nodes:** Each parent is split into smaller pieces (e.g., 512 and 128 tokens). These are what actually get indexed in **Pinecone**.
+3. **Auto-merge:** If the retriever finds that, say, 3 out of 4 children of a parent are relevant, it doesn't send those fragments to the LLM. It swaps them for the whole parent node.
 
-**The Benefit:** You get the surgical precision of small-chunk retrieval with the deep, narrative context of a large-chunk response. No more "choppy" answers that miss the point.
+**Why it helps:** You get the precision of small-chunk search with the context of a large chunk, and the answers stop feeling choppy.
 
-### Parsing the Un-Parsable: LlamaParse & Scientific Data 🧬
+**When to use it:** Long, structured documents where meaning spans sections (papers, contracts, manuals). For short FAQs or notes, flat chunking is fine.
 
-Scientific PDFs are a nightmare for AI. They have multi-column layouts, complex tables, and footnotes that break standard text extractors.
+### Parsing Scientific PDFs 🧬
 
-For this project, I integrated **LlamaParse**. Instead of just "reading" text, it uses vision-based models to understand the *layout*. When a study discusses the oxidation of linoleic acid in a table, LlamaParse ensures that the table structure remains intact so the Hierarchical Parser can "see" the relationship between rows and the summary.
+Scientific PDFs are a nightmare for text extraction: multi-column layouts, complex tables, footnotes everywhere.
 
-> **Thought Provoker:** If a RAG system provides an answer based on a fragment of a study but misses the "limitations" section mentioned three pages later, is it providing an insight or a dangerous half-truth? This is why **Contextual Integrity** matters more than just "finding the right words."
+I used **LlamaParse**, which uses vision-based models to understand the page *layout*, not just the text. So when a study reports linoleic acid oxidation in a table, the table structure survives, and the hierarchical parser can connect those rows to the summary that discusses them.
 
-### The Gatekeeper: Preventing "Tripping" Hallucination 🧭
+> **Thought Provoker:** If a RAG system answers from one fragment of a study but misses the "limitations" section three pages later, is that an insight or a dangerous half-truth? This is why keeping context intact matters more than just finding the right words.
 
-One of the biggest hurdles I faced was the "Tripping" effect. If a user asks a question outside the scope—like "What's the weather?"—a standard vector database *will* still find the "closest" match, even if it's only 20% relevant. The LLM then tries to force that 20% match into an answer.
+### The Gatekeeper: Stopping Off-Topic Hallucinations 🧭
 
-To solve this, I implemented a **Similarity Gatekeeper**:
+One of the biggest problems I hit: ask something out of scope, like "What's the weather?", and a vector database will *still* return its closest match, even if that match is only 20% relevant. The LLM then tries to force that weak match into an answer.
 
-* **The Score Threshold:** I set a strict cutoff (0.75+ similarity). If the vector search doesn't find a high-confidence match in the peer-reviewed library, the system triggers a hard stop.
-* **The Result:** Instead of "hallucinating" a link between weather and seed oils, the system politely stays in its lane. It transforms the AI from an "eager-to-please" bot into a reliable **Technical Analyst**.
+My fix was a **similarity gatekeeper**:
 
-### Final Reflection: Math vs. Meaning 🌐
+* **Score threshold:** A strict cutoff of 0.75+ similarity. If nothing in the peer-reviewed library clears it, the system stops and doesn't answer.
+* **Result:** Instead of inventing a link between weather and seed oils, it stays in its lane. It acts like a careful technical analyst instead of an eager-to-please chatbot.
 
-Building this project taught me that "Intelligence" in RAG isn't just about the LLM you use (like Llama 3 on Groq); it's about the **plumbing**.
+### What I Took Away 🌐
 
-* **State Management:** Using **Chainlit**, I had to ensure the UI was "locked" until the complex hierarchical tree was fully loaded into memory. Async programming isn't just for speed—it's for user trust.
-* **The Responsibility:** When we build tools that summarize medical and scientific data, "close enough" isn't good enough.
+The model matters (this one runs Llama 3 on Groq), but most of the quality in RAG comes from the **plumbing**.
 
-We are moving into an era where AI must show its work. Between **Auto-Merging** for context and **Similarity Cutoffs** for honesty, we are finally moving the needle from "Generative AI" to "Explainable AI."
+* **State management:** With **Chainlit**, I had to keep the UI locked until the whole hierarchical tree was loaded into memory. Async here isn't just about speed, it's about not letting users ask questions of a half-loaded index.
+* **Responsibility:** When a tool summarizes medical or scientific research, "close enough" isn't good enough.
 
-**Challenge:** If you were building a research assistant, would you prefer it to be "creative" and fill in gaps, or "rigid" and refuse to answer without 100% certainty?
+Auto-merging keeps the context, and the similarity cutoff keeps it honest. Together they make the system show its work instead of just generating.
+
+**Challenge:** If you were building a research assistant, would you want it to be "creative" and fill in gaps, or "rigid" and refuse to answer without 100% certainty?

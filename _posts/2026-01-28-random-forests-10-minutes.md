@@ -12,62 +12,58 @@ redirect_from:
   - "/ai/ml/2026/01/28/random-forests-10-minutes.html"
 ---
 
-In my last post, we built a Neural Network from scratch. It was powerful, but it was also a "black box" that required constant babysitting of learning rates and gradients. Today, we're looking at an algorithm that is much harder to break and often performs better on tabular data: the **Random Forest**.
+Last post we built a neural network from scratch. It worked, but it needed constant babysitting: learning rates, gradients, normalization. This time it's an algorithm that's much harder to break and often does better on tabular data: the **Random Forest**.
 
 <div style="text-align: center; margin: 2rem 0;">
   <iframe width="560" height="315" src="https://www.youtube.com/embed/KltwEHLvto4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-We're still using **Pandas** for our data and **PyTorch** logic to understand the mechanics, but the strategy has changed. Instead of one complex brain, we are using a "committee" of 100 simple Decision Trees. If you missed the basics of how we prep the Titanic data, check out my full series here: [https://www.youtube.com/@WillGWithAI](https://www.youtube.com/@WillGWithAI)
+Still **Pandas** for the data and **PyTorch** logic for the mechanics, but a different strategy. Instead of one complex brain, we use a committee of 100 simple Decision Trees. If you missed how we prep the Titanic data, the full series is here: [https://www.youtube.com/@WillGWithAI](https://www.youtube.com/@WillGWithAI)
 
 ---
 
-### The Decision Tree: The DNA of the Forest 🌲
+### The Decision Tree 🌲
 
-Before you have a forest, you need a tree. A Decision Tree is just a series of binary "If/Then" questions.
+A forest starts with a tree, and a Decision Tree is just a chain of yes/no questions.
 
-**The Logic:** Is the passenger male? If yes, was their ticket 3rd class?
+**The logic:** Is the passenger male? If yes, was their ticket 3rd class?
 
-**The Problem:** A single tree is a "perfectionist." It will memorize your training data so well that it fails on any new passenger it hasn't seen before. In the AI world, we call this **overfitting**.
+**The problem:** A single tree is a perfectionist. It memorizes the training data so well that it falls apart on any passenger it hasn't seen. That's **overfitting**.
 
-> **Thought Provoker:** If you ask one person for medical advice, they might be wrong. If you ask 1,000 people and take the most common answer, you're tapping into the "Wisdom of the Crowd." At what point does a group of "simple" thinkers become more reliable than one "genius" expert?
-
----
-
-### Bagging: Creating Diversity through Randomness 🎲
-
-How do we make sure our 100 trees aren't all just clones of each other? We use a technique called **Bagging** (Bootstrap Aggregating).
-
-In the video, I explain how we don't show every tree the same data. We give each tree a random subset of passengers and, crucially, at every split the tree only gets to choose from a random subset of **features** (like Age, Sex, or Fare).
-
-At one split, **Tree A** might only get to pick between Age and Siblings.
-
-At another, **Tree B** might only get Fare and Pclass.
-
-**The Result:** Because the trees see different things, they make different mistakes. When we average their votes, the mistakes cancel out, and the "truth" remains.
-
-**Challenge:** After watching the 10-minute guide, can you explain why we intentionally withhold certain columns at each split? What would happen if every tree saw the "Sex" column first?
+> **Thought Provoker:** Ask one person for medical advice and they might be wrong. Ask 1,000 and take the most common answer, and you're using the "Wisdom of the Crowd." At what point does a group of simple thinkers beat one genius expert?
 
 ---
 
-### Stability vs. Complexity: Why the Forest Wins 🏛️
+### Bagging: Diversity Through Randomness 🎲
 
-The beauty of the Random Forest is that it doesn't care if your data is "noisy" or if you forgot to normalize your numbers.
+If all 100 trees saw the same thing, they'd be 100 clones. The fix is **Bagging** (Bootstrap Aggregating), plus a bit of extra randomness.
 
-**Handling Outliers:** A single person with a $500 ticket won't ruin a Random Forest the way it might throw off a Neural Network's gradients.
+Each tree gets a random subset of passengers. And at every split, the tree only gets to choose from a random subset of **features** (like Age, Sex or Fare). At one split, Tree A might only get to pick between Age and Siblings. At another, Tree B might only get Fare and Pclass.
 
-**No Babying:** You don't have to worry about "exploding gradients" or setting a learning rate to exactly 2.0. You just grow the trees and let them vote.
+**The result:** The trees see different things, so they make different mistakes. Average their votes and the mistakes mostly cancel out.
 
-> **Thought Provoker:** If Random Forests are more stable and easier to build, why did we spend so much time learning about Neural Networks? Are there some problems a forest simply can't "see"?
+**Challenge:** After watching the video, can you explain why we deliberately hide some columns at each split? What would happen if every tree got to split on "Sex" first?
 
 ---
 
-### Final Reflection: The Tools in Your Belt 🌐
+### Why the Forest Is So Stable 🏛️
 
-Building this Titanic predictor in 10 minutes shows just how accessible these powerful tools have become. I'm starting to realize that "AI" isn't one specific thing—it's a toolbox. Sometimes you need the surgical precision of a Neural Network; other times, you need the brute-force reliability of a Random Forest.
+Random Forests don't much care if your data is noisy or you forgot to normalize.
 
-**The Trade-off:** We hit high accuracy again, but we traded "mathematical elegance" for "logical voting."
+**Outliers:** One passenger with a $500 ticket won't wreck a Random Forest the way it can throw off a neural network's gradients.
 
-**The Future:** As I dive deeper into these algorithms, I'm finding that the most important skill isn't just writing the code—it's knowing which tool to grab for the job at hand.
+**No babysitting:** No exploding gradients, no hunting for a learning rate like exactly 2.0. You grow the trees and let them vote.
 
-I'm still reeling from how much simpler this was than the NN training loop. What do you think—is "simpler" always "better" in AI?
+> **Thought Provoker:** If forests are more stable and easier to build, why did we spend so long on neural networks? Are there problems a forest simply can't "see"?
+
+---
+
+### Picking the Right Tool 🌐
+
+Building this Titanic predictor in 10 minutes made something click for me: "AI" isn't one thing, it's a toolbox. Sometimes you want the precision of a neural network. Sometimes you want a Random Forest that just works.
+
+**The trade-off:** We hit high accuracy again, but traded mathematical elegance for logical voting.
+
+**Rule of thumb:** For tabular data (rows and columns, like a spreadsheet), try a Random Forest first. It's a strong baseline with very little tuning. Reach for a neural network when the data or the problem actually needs it.
+
+I'm still surprised how much simpler this was than the NN training loop. Is simpler always better? Not always, but it's a good place to start.

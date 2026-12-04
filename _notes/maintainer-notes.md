@@ -14,7 +14,7 @@ Last updated: 2026-12-04
 | `_layouts/default.html` | The only real layout. `post.html` sits on top of it. |
 | `_includes/head.html` | `{% seo %}`, feed meta, fonts, `assets/css/site.css`, dark-mode boot script, GA4 (production only). |
 | `_tailwind/input.css`, `tailwind.config.js` | Source of `assets/css/site.css`: color tokens, dark-mode remaps, iOS switch. `npm run css`; CI rebuilds on push (`css.yml`). |
-| `radio/index.html`, `_data/radio.yml` | Trillion FM radio page and its playlist. |
+| `radio/index.html`, `_data/radio.yml`, `assets/radio/` | Chillout FM: 5 themed stations, iPod UI, mp3 playback. |
 | `_includes/project-card.html` | One card per `style`: huggingface, app, neon, pixel, plain. |
 | `_includes/pixel-potion.svg` | Pixel art used by the `pixel` style. |
 | `assets/css/syntax.css` | Code highlighting (`rougify style monokai.sublime`). |
@@ -53,6 +53,15 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (6)
+  - Radio → **Chillout FM** with 5 stations (Balearic live; Psychill, Chillout Trance, Deep House, Velvet Lounge "coming soon"), each with its own animated scene, shown full-screen and on the iPod screen.
+  - Audio-only: `assets/radio/seaside-chillin.mp3` (converted from the owner's own YouTube upload) instead of a YouTube embed. Real spectrum visualizer via Web Audio (fake bars on iOS, where Web Audio would stop lock-screen playback). Media Session = lock-screen controls.
+  - Click wheel: center play/pause (select in menu), MENU = station menu, |<< >>| skip tracks, drag/scroll the wheel = volume. Aqua "Back" button.
+  - Cards: dropped case-study dropdown (Liquid `for` can't take filters, so it rendered empty) and Preview sheet; one "Try it" label; write-up = "Case study" with eye icon; screenshot moved into the write-up post.
+  - HF status pill re-checks every 60s.
+  - Contact restored to the business-card version; About jump chips removed, scroll cue floats at the bottom until the timeline is reached.
+  - Dark mode lightened to iOS elevated grays; `.keep-light` resets zinc/secondary tokens for physical-looking cards.
+  - Posts: editing pass for filler/AI tone (facts, code, front matter kept).
 - 2026-12-04 (5)
   - Prebuilt Tailwind (`site.css`) replaces the Play CDN; `css.yml` Action rebuilds and commits it.
   - Dark mode with an iOS switch in the nav (saved per visitor, defaults to the device setting).
@@ -61,7 +70,6 @@ Last updated: 2026-12-04
   - `case_study` field (problem/approach/result) on project cards; filled for Rooted Remedies and FitXAI.
   - New resume (`assets/resume.pdf`) and About timeline synced to it.
   - Preview-sheet `<img>` gets `data-proofer-ignore` (no src until clicked); `_scripts/proof_local.rb` runs html-proofer on Windows.
-  - Radio caveat: on iPhone, YouTube embeds stop when the screen locks or the tab is backgrounded. A self-hosted audio file + Media Session API would fix it if wanted.
 - 2026-12-04 (4)
   - Hugging Face cards: animated scenes (`scene:` → `_includes/scenes/*.html`), live status pill from the HF runtime API (`space:`), `offline_note`, Preview sheet when a screenshot exists.
   - Rooted Remedies is the featured app; landing back to one "Enter Archive" button; About gets jump chips, scroll cue, animated timeline.

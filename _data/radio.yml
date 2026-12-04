@@ -1,15 +1,52 @@
-# The radio station at /radio/. Edit in Pages CMS ("Radio") or here.
-# It plays like a live station: everyone who tunes in hears the same spot in the playlist,
-# based on the clock. To add a track: upload it to YouTube, then add an entry below.
-#   youtube: the id from the link (youtube.com/watch?v=THIS_PART)
-#   length:  the track length as m:ss, exactly as YouTube shows it (keeps everyone in sync)
-station: Trillion FM
-tagline: Chillout, Balearic and lounge. Always on.
-volume: Chillout Sessions · Vol. 1   # the "compilation CD" subtitle
+# The radio at /radio/. Edit in Pages CMS ("Radio") or here.
+# Each station has its own look (built into radio/index.html, keyed by `id`, so don't rename ids).
+# A station with no tracks shows "Coming soon" on the iPod.
+#
+# To add a track:
+#   1. Put the audio file in assets/radio/ (mp3 works everywhere; keep it under ~15 MB).
+#      Name it simply, e.g. sunset-drive.mp3
+#   2. Add it under the station's tracks with its title and that file name.
+#   youtube: optional, the id from the YouTube link (youtube.com/watch?v=THIS_PART); adds a "watch" link.
+name: Chillout FM
 artist: WilliamTrillion
 artist_url: https://www.youtube.com/@williamtrillion992
-tracks:
-  - title: Seaside Chillin'
-    note: Chillout mix
-    youtube: B1lTzeN2yx0
-    length: "3:30"
+
+stations:
+  - id: balearic
+    name: Balearic
+    subtitle: Sunset Sessions · Vol. 1
+    headline: Sunset grooves and sea air.
+    accent: Always on.
+    tracks:
+      - title: Seaside Chillin'
+        note: Chillout mix
+        file: seaside-chillin.mp3
+        youtube: B1lTzeN2yx0
+
+  - id: psychill
+    name: Psychill
+    subtitle: Deep End Sessions
+    headline: Downtempo for the deep end.
+    accent: Coming soon.
+    tracks: []
+
+  - id: chillout-trance
+    name: Chillout Trance
+    subtitle: Night Flight Sessions
+    headline: Slow-motion euphoria.
+    accent: Coming soon.
+    tracks: []
+
+  - id: deep-house
+    name: Deep House
+    subtitle: Late Night Sessions
+    headline: Warm kicks, low lights.
+    accent: Coming soon.
+    tracks: []
+
+  - id: velvet-lounge
+    name: Velvet Lounge
+    subtitle: Midtown After Dark
+    headline: Jazz-kissed grooves, after dark.
+    accent: Coming soon.
+    tracks: []

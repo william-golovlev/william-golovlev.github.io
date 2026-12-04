@@ -11,19 +11,19 @@ redirect_from:
   - "/data engineering/2025/09/09/sql-window.html"
 ---
 
-I'll be honest: window functions changed my entire approach to SQL. Before I really understood them, I was writing these insane subqueries and self-joins that were 200 lines long just to calculate running totals. Then I discovered OVER() and my code got 10x cleaner.
+I'll be honest: window functions changed how I write SQL. Before I really understood them, I was writing huge subqueries and self-joins just to calculate running totals. Then I learned OVER() and my queries got a lot shorter.
 
-Here's the deal: window functions let you do calculations across a set of rows while keeping all your original rows. Unlike regular aggregate functions that smash everything into one row, window functions give you the calculation result for each row.
+The idea: a window function does a calculation across a set of rows but keeps every original row. A normal aggregate like `SUM()` with `GROUP BY` collapses each group into one row; a window function gives you the result on every row instead.
 
-### The OVER() Clause: Your New Best Friend
+### The OVER() Clause
 
-The OVER() clause is where the magic happens. You can leave it empty, or add PARTITION BY and ORDER BY.
+OVER() is what turns a function into a window function. You can leave it empty (the window is the whole result set) or add PARTITION BY and ORDER BY.
 
-PARTITION BY splits your data into groups. Think of it like GROUP BY but without smashing your rows together. Each group gets its own calculation.
+**PARTITION BY** splits rows into groups, like GROUP BY but without collapsing them. Each group gets its own calculation.
 
-ORDER BY puts rows in order within each group. Super important for rankings and running totals—otherwise you're just calculating random numbers.
+**ORDER BY** sorts rows within each group. You need it for rankings and running totals, otherwise the order (and the result) is arbitrary.
 
-The basic pattern looks like this:
+The basic pattern:
 
 ```sql
 WINDOW_FUNCTION() OVER (
@@ -32,21 +32,19 @@ WINDOW_FUNCTION() OVER (
 )
 ```
 
-Simple enough, right? Now let's get to the good stuff.
+### Ranking Functions
 
-### Ranking Functions: The Easy Wins
+These are the ones I reach for most:
 
-These are the functions I use every single day:
+**ROW_NUMBER()** gives each row a unique number. Handy for grabbing the Nth record in each group.
 
-**ROW_NUMBER()** - Gives each row a unique number. Simple. I use this to find the Nth record in each group.
+**RANK()** gives ties the same number, then skips. Two people tie for 2nd, the next person is 4th.
 
-**RANK()** - Same numbers for ties, but skips the next rank. So if two people tie for 2nd place, the next person gets 4th.
+**DENSE_RANK()** gives ties the same number without skipping. Two tie for 2nd, the next is 3rd.
 
-**DENSE_RANK()** - Same numbers for ties, but doesn't skip. Two people tie for 2nd, next person gets 3rd.
+**NTILE(n)** splits rows into n roughly equal buckets. Good for quartiles or deciles.
 
-**NTILE(n)** - Splits rows into n equal groups. Great for quartiles or deciles.
-
-Here's a real example I used last week. I needed to find the top-selling product in each region:
+A classic use: find the top-selling product in each region.
 
 ```sql
 WITH ranked AS (
@@ -62,18 +60,20 @@ FROM ranked
 WHERE regional_rank = 1;  -- Only the #1 product per region
 ```
 
-You can't filter on a window function in the same query's WHERE (WHERE runs before the window is calculated), so it goes in a CTE first. Still clean, right? Before window functions, I would have needed a self-join with a correlated subquery. Nightmare fuel. On Snowflake, BigQuery or DuckDB you can skip the CTE and use `QUALIFY regional_rank = 1` instead.
+You can't filter on a window function in the same query's WHERE (WHERE runs before the window is calculated), so it goes in a CTE first. Without window functions, this would be a self-join with a correlated subquery. On Snowflake, BigQuery or DuckDB you can skip the CTE and use `QUALIFY regional_rank = 1` instead.
 
-### LAG() and LEAD(): Time Travel in SQL
+If ties matter (two products with the same top amount), use RANK() so both come back; ROW_NUMBER() picks one arbitrarily.
 
-LAG() lets you peek at previous rows. LEAD() shows you future rows. Incredibly useful for time-series data.
+### LAG() and LEAD()
+
+LAG() looks at a previous row, LEAD() at a following one. Very useful for time series.
 
 ```sql
 LAG(sales_amount, 1, 0) -- Previous row's sales, default to 0 if none
 LEAD(sales_amount, 1, 0) -- Next row's sales, default to 0 if none
 ```
 
-I used this to calculate day-over-day sales changes:
+Day-over-day sales change:
 
 ```sql
 SELECT 
@@ -84,13 +84,11 @@ SELECT
 FROM sales
 ```
 
-The first row shows NULL for prev_day since there's no previous day. That's normal—you can handle it with COALESCE() if needed.
+The first row has NULL for prev_day because there's no earlier row. Wrap it in COALESCE() if you need a value there.
 
-### Advanced Stuff: Running Totals and Rolling Averages
+### Running Totals
 
-This is where window functions really shine. You can turn regular aggregates into window functions just by adding OVER().
-
-Running totals changed my life when I was building financial reports. No more complex subqueries or self-joins.
+Any regular aggregate becomes a window function when you add OVER(). That's how you get a running total without subqueries or self-joins:
 
 ```sql
 SELECT 
@@ -100,15 +98,13 @@ SELECT
 FROM sales
 ```
 
-That's it. That's the whole running total. Every row shows the cumulative sum up to that date. Beautiful.
+That's the whole thing. Each row shows the cumulative sum up to that date.
 
-### Window Frames: Precision Control
+### Window Frames
 
-Sometimes you don't want the entire partition. Maybe you just want the last 7 days, or the 3 rows before and after.
+Sometimes you don't want the whole partition, just the last few rows, or a few on either side. ROWS BETWEEN sets exactly which rows go into the calculation.
 
-ROWS BETWEEN gives you that control. You can specify exactly which rows to include in your calculation.
-
-Here's a 3-day rolling average I used for smoothing out volatile sales data:
+A 3-day rolling average to smooth out noisy sales data:
 
 ```sql
 SELECT 
@@ -121,10 +117,10 @@ SELECT
 FROM sales
 ```
 
-This looks at today plus the previous 2 days. You can also do FOLLOWING, or mix them like `BETWEEN 1 PRECEDING AND 1 FOLLOWING` for a centered window.
+This covers today plus the previous 2 rows. You can also use FOLLOWING, or mix them, e.g. `BETWEEN 1 PRECEDING AND 1 FOLLOWING` for a centered window. Note that ROWS counts rows, not days: if a date is missing, the "3-day" window quietly stretches further back.
 
-Look, window functions aren't just some fancy SQL feature—they're fundamental tools that will make you a better data analyst. I went from writing 200-line queries to 20-line queries once I really got them.
+### Where to Start
 
-Start with ROW_NUMBER() and LAG(). Those alone will solve 80% of the problems you're probably using subqueries for right now.
+Start with ROW_NUMBER() and LAG(). Between them they replace most of the subqueries people write for "latest record per group" and "change since last time."
 
-Want to practice? [DataLemur](https://datalemur.com/) has good datasets. But honestly, the best way to learn is to find a complex query you wrote last month and rewrite it with window functions. You'll be amazed at how much cleaner it becomes.
+Want to practice? [DataLemur](https://datalemur.com/) has good datasets. Or take a messy query you wrote recently and rewrite it with window functions. It's usually a lot shorter afterwards.

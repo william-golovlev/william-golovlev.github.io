@@ -1,83 +1,74 @@
 ---
 layout: default
 title: Contact
-description: Get in touch with William Golovlev about AI engineering roles, projects or anything on the blog.
+body_class: "bg-background text-on-surface font-body antialiased selection:bg-secondary-container/30"
 ---
-{% comment %}
-  Contact page, styled like an iOS Contacts card. Email comes from _config.yml (email:),
-  links from _data/profile.yml (links:).
-{% endcomment %}
-{% assign me = site.data.profile %}
-{% assign linkedin = me.links | where: "label", "LinkedIn" | first %}
-{% assign github = me.links | where: "label", "GitHub" | first %}
-{% assign hf = me.links | where: "label", "Hugging Face" | first %}
-<style>
-  .action { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 16px;
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .2s; }
-  .action:active { transform: scale(.94); }
-  .action .material-symbols-outlined { font-size: 24px; font-variation-settings: 'FILL' 1, 'wght' 400; }
-  .row + .row { border-top: 1px solid rgba(0,0,0,.06); }
-  html.dark .row + .row { border-top-color: rgba(255,255,255,.08); }
-  .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 1s 2; }
-  @keyframes wave { 0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(14deg); } 20%,40% { transform: rotate(-8deg); } }
-</style>
 
-<main class="relative min-h-screen px-4 sm:px-6 pt-28 md:pt-32 pb-20 overflow-hidden">
-  <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-gradient-to-br from-[#007aff]/15 via-[#5856d6]/10 to-[#ff2d55]/10 blur-3xl"></div>
 
-  <div class="relative max-w-md mx-auto">
-    <!-- Contact card header -->
-    <div class="text-center">
-      <img src="{{ '/assets/pfp.png' | relative_url }}" alt="William Golovlev" class="mx-auto w-28 h-28 rounded-full object-cover shadow-xl ring-4 ring-white"/>
-      <h1 class="mt-4 text-3xl sm:text-4xl font-headline font-extrabold tracking-tight text-zinc-900">Say hi <span class="wave">👋</span></h1>
-      <p class="mt-2 text-zinc-600 leading-relaxed">I'm William, {{ me.current_role }} at {{ me.current_company }}. Happy to talk AI roles, a project you're building, or anything I wrote about.</p>
-    </div>
-
-    <!-- iOS Contacts action buttons -->
-    <div class="mt-7 grid grid-cols-4 gap-2.5 text-[11px] font-semibold text-[#007aff]">
-      <a class="action bg-white ring-1 ring-black/5 hover:bg-[#007aff]/5" href="mailto:{{ site.email }}"><span class="material-symbols-outlined">mail</span>Email</a>
-      <a class="action bg-white ring-1 ring-black/5 hover:bg-[#007aff]/5" href="{{ linkedin.url }}" target="_blank" rel="noopener me"><span class="material-symbols-outlined">work</span>LinkedIn</a>
-      <a class="action bg-white ring-1 ring-black/5 hover:bg-[#007aff]/5" href="{{ github.url }}" target="_blank" rel="noopener me"><span class="material-symbols-outlined">code</span>GitHub</a>
-      <a class="action bg-white ring-1 ring-black/5 hover:bg-[#007aff]/5" href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank"><span class="material-symbols-outlined">description</span>Resume</a>
-    </div>
-
-    <!-- Inset grouped list -->
-    <div class="mt-6 rounded-[20px] bg-white ring-1 ring-black/5 overflow-hidden">
-      <div class="row flex items-center gap-3 px-4 py-3.5">
-        <a class="flex-1 min-w-0" href="mailto:{{ site.email }}"><div class="text-xs text-zinc-500">email</div><div class="text-[#007aff] truncate">{{ site.email }}</div></a>
-        <button type="button" id="copy-email" class="shrink-0 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold text-zinc-700 active:scale-95 transition" data-email="{{ site.email }}">Copy</button>
-      </div>
-      <a class="row flex items-center gap-3 px-4 py-3.5 hover:bg-black/[.02]" href="{{ linkedin.url }}" target="_blank" rel="noopener">
-        <div class="flex-1 min-w-0"><div class="text-xs text-zinc-500">linkedin</div><div class="text-[#007aff] truncate">{{ linkedin.url | remove: "https://" | remove: "www." }}</div></div>
-        <span class="material-symbols-outlined text-zinc-300">chevron_right</span>
-      </a>
-      <a class="row flex items-center gap-3 px-4 py-3.5 hover:bg-black/[.02]" href="{{ github.url }}" target="_blank" rel="noopener">
-        <div class="flex-1 min-w-0"><div class="text-xs text-zinc-500">github</div><div class="text-[#007aff] truncate">{{ github.url | remove: "https://" }}</div></div>
-        <span class="material-symbols-outlined text-zinc-300">chevron_right</span>
-      </a>
-      {% if hf %}
-      <a class="row flex items-center gap-3 px-4 py-3.5 hover:bg-black/[.02]" href="{{ hf.url }}" target="_blank" rel="noopener">
-        <div class="flex-1 min-w-0"><div class="text-xs text-zinc-500">hugging face</div><div class="text-[#007aff] truncate">{{ hf.url | remove: "https://" }}</div></div>
-        <span class="material-symbols-outlined text-zinc-300">chevron_right</span>
-      </a>
-      {% endif %}
-    </div>
-
-    <!-- Friendly notes -->
-    <div class="mt-6 rounded-[20px] bg-white ring-1 ring-black/5 px-5 py-4 text-sm text-zinc-600 space-y-3">
-      <p><span class="mr-1">💼</span><b class="text-zinc-900">Hiring?</b> LinkedIn or email works best. My resume is one tap away above.</p>
-      <p><span class="mr-1">🛠</span><b class="text-zinc-900">Building something?</b> Tell me what you're working on. I like RAG, explainable AI and keeping data in-house.</p>
-      <p><span class="mr-1">⏱</span>I usually reply within a day or two.</p>
-    </div>
-  </div>
+<!-- Main Content Canvas -->
+<main class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-24 pb-12 relative overflow-hidden">
+<!-- Abstract Decorative Elements -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-surface-container-high rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-tertiary-fixed-dim rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+<!-- Section Title (Editorial Style) -->
+<div class="text-center mb-10 sm:mb-16 space-y-4 max-w-2xl">
+<span class="text-xs font-bold tracking-[0.2em] text-secondary uppercase bg-secondary-container/20 px-3 py-1 rounded-full">Inquiry</span>
+<h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tighter text-on-surface">Establish Connection.</h1>
+<p class="text-on-surface-variant leading-relaxed">Let's connect. I'm always open to discussing new projects, technical ideas, or opportunities.</p>
+</div>
+<!-- The Core: Business Card on Liquid Glass -->
+<div class="relative w-full max-w-2xl p-1">
+<!-- Glass Surface -->
+<div class="liquid-glass rounded-[2rem] p-4 sm:p-12 md:p-20 shadow-2xl flex items-center justify-center">
+<!-- Physical Business Card -->
+<div class="keep-light bg-[#fdfcf0] w-full max-w-md sm:aspect-[1.75/1] border-[0.5px] border-zinc-900 p-6 sm:p-8 shadow-[20px_20px_60px_-15px_rgba(0,0,0,0.15)] flex flex-col justify-between relative group transition-all duration-500 hover:-translate-y-2">
+<!-- Card Top: Identity -->
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<h2 class="text-2xl font-bold font-headline tracking-tighter text-zinc-900">William Golovlev</h2>
+<p class="text-secondary text-xs font-medium tracking-[0.1em] uppercase">Let's Connect!</p>
+</div>
+<div class="w-16 h-16 grayscale hover:grayscale-0 transition-all duration-700 overflow-hidden rounded-lg border border-zinc-200">
+<img class="w-full h-full object-cover" alt="professional portrait of William Golovlev" src="/assets/pfp.png"/>
+</div>
+</div>
+<!-- Card Center: Minimalist Separator -->
+<div class="w-full h-[1px] bg-zinc-200/50 my-4"></div>
+<!-- Card Bottom: Contact Links -->
+<div class="grid grid-cols-1 gap-2">
+<a href="mailto:williamgolovlev@gmail.com" target="_blank" class="flex items-center gap-3 text-zinc-600 hover:text-zinc-900 transition-colors cursor-pointer group/link">
+<span class="material-symbols-outlined text-sm">mail</span>
+<span class="text-xs font-medium font-body tracking-tight break-all">williamgolovlev@gmail.com</span>
+</a>
+<a href="https://github.com/william-golovlev" target="_blank" class="flex items-center gap-3 text-zinc-600 hover:text-zinc-900 transition-colors cursor-pointer group/link">
+<span class="material-symbols-outlined text-sm">code</span>
+<span class="text-xs font-medium font-body tracking-tight break-all">github.com/william-golovlev</span>
+</a>
+<a href="https://linkedin.com/in/william-golovlev" target="_blank" class="flex items-center gap-3 text-zinc-600 hover:text-zinc-900 transition-colors cursor-pointer group/link">
+<span class="material-symbols-outlined text-sm">share</span>
+<span class="text-xs font-medium font-body tracking-tight break-all">linkedin.com/in/william-golovlev</span>
+</a>
+</div>
+<!-- Card Corner Accent -->
+<div class="absolute bottom-4 right-4">
+<span class="material-symbols-outlined text-zinc-200 text-4xl font-thin opacity-50">fingerprint</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Information / FAQ Grid -->
+<div class="mt-16 md:mt-32 w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+<div class="space-y-4">
+<h3 class="text-sm font-bold font-headline uppercase tracking-widest text-zinc-400">Response Time</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Expect a detailed response within 24–48 hours for all technical correspondence.</p>
+</div>
+<div class="space-y-4">
+<h3 class="text-sm font-bold font-headline uppercase tracking-widest text-zinc-400">Collaboration</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Open to research initiatives, open-source contribution, and learning more about emerging tech.</p>
+</div>
+<div class="space-y-4">
+<h3 class="text-sm font-bold font-headline uppercase tracking-widest text-zinc-400">Direct Contact</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Direct meetings and messages are prioritized for active opportunities and inquiries about my work. Please reach out to me on LinkedIn, which can be accessed by the "Connect" button.</p>
+</div>
+</div>
 </main>
-
-<script>
-  (function () {
-    var b = document.getElementById('copy-email');
-    b.addEventListener('click', function (e) {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(b.dataset.email).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); });
-    });
-  })();
-</script>

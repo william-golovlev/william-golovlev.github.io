@@ -11,9 +11,9 @@ redirect_from:
   - "/ai/ml/2026/01/25/tensors-explained.html"
 ---
 
-When you start looking into how AI actually works under the hood, you run into the word "tensor" almost immediately. It sounds like some complex term from a physics textbook, but at its core, it's the foundation of everything we do in machine learning.
+Start digging into how AI works and you hit the word "tensor" almost immediately. It sounds like something out of a physics textbook, but the idea is simple, and everything else in machine learning is built on it.
 
-In this first part of my learning series, I wanted to break down what a tensor actually is and why we use them instead of standard programming tools like Python lists or Excel-style spreadsheets.
+This is part one of my learning series. Here I cover what a tensor is and why we use them instead of Python lists or spreadsheet-style tables.
 
 <div class="video-container">
   <iframe 
@@ -27,46 +27,48 @@ In this first part of my learning series, I wanted to break down what a tensor a
   </iframe>
 </div>
 
-### What is a Tensor?
+### What is a tensor?
 
-The simplest way to think about a tensor is as a matrix of numbers that can have any number of dimensions. A matrix is just the 2D case.
+A tensor is a block of numbers with any number of dimensions. A matrix is just the 2D case.
 
-- A scalar (just a single number like 99) is technically a rank zero tensor.
-- A list of numbers is a rank one tensor.  
-- A grid or matrix is a rank two tensor.
+- A scalar (a single number like 99) is a rank zero tensor.
+- A list of numbers is a rank one tensor.
+- A grid, or matrix, is a rank two tensor.
 
-While we often visualize them as grids of numbers, they're much more than just static data storage.
+It keeps going from there. A batch of 32 color images, each 224 by 224 pixels, is a rank four tensor with shape `[32, 3, 224, 224]`: images, color channels, height, width.
+
+We usually picture them as grids, but in ML libraries they do more than store data.
 
 ### Tensors vs. DataFrames
 
-If you've done any data work in Python, you probably know about Pandas DataFrames or NumPy arrays. You might wonder why we don't just use those for AI.
+If you've done data work in Python, you know Pandas DataFrames and NumPy arrays. So why not just use those?
 
-The biggest difference is that tensors are optimized for computers, not humans. A DataFrame has labels and indices that make it easy for us to read, but computers don't care about labels. They care about raw numbers and speed. Tensors strip away the "human-friendly" parts to focus on performance. NumPy arrays are already just raw numbers, though. What tensors add on top of NumPy is GPU support and automatic gradient tracking (autograd), which is the next part.
+DataFrames are built for humans. Labels and indexes make them easy to read, but the computer doesn't care about labels. It wants raw numbers, fast. NumPy arrays are already just raw numbers, though. What tensors add on top is GPU support and automatic gradient tracking (autograd), which is the important part.
 
-### The Secret Sauce: Tracking History
+### The secret sauce: tracking history
 
-The most important thing I learned is that tensors in libraries like PyTorch or TensorFlow have a "memory."
+The most important thing I learned is that tensors in PyTorch or TensorFlow have a "memory."
 
-When you perform math on a tensor, it doesn't just give you the result. It keeps track of every operation that happened to it in something called a computational graph.
+When you do math on a tensor, you don't just get a result. The library records every operation that led to it, in something called a computational graph.
 
-In PyTorch, there's a setting called `requires_grad`. When this is on, the tensor records its history. This is vital for AI because:
+In PyTorch, that recording is controlled by `requires_grad`. When it's on, the tensor keeps its history. That's what makes learning possible:
 
 1. The model makes a prediction.
-2. It looks at the error.  
-3. It uses that "memory" to backtrack and figure out exactly which numbers (weights) need to be adjusted to get a better result next time.
+2. It measures the error.
+3. It uses that recorded history to work backward and figure out which numbers (weights) to adjust for a better result next time.
 
-Without this ability to remember the history of the math, the model wouldn't be able to learn from its mistakes.
+Without that history, the model would have no way to learn from its mistakes.
 
-### Turning the Knobs
+### Turning the knobs
 
-Think of a machine learning model like an old radio. You're trying to turn the knobs to find the perfect frequency. Tensors allow the computer to know exactly how much to turn each knob.
+Picture a model as an old radio. Training means turning the knobs until the signal comes in clear. Tensors are what let the computer work out how much to turn each knob.
 
-Sometimes we want to stop the recording, like when we're actually updating the settings and don't want to create a messy feedback loop. We use a setting like `torch.no_grad` to pause the tracking while we make our final adjustments.
+Sometimes you want to pause the recording. When you're actually updating the knobs, you don't want that update tracked as part of the history. That's what `torch.no_grad` is for: it turns tracking off while you make the adjustment.
 
-### The Bottom Line
+### The takeaway
 
-Tensors are the building blocks of AI because they're fast, they're focused purely on numbers, and they remember the path they took to get to a result. That "computational history" is what actually allows a machine to learn.
+Tensors are fast, they're purely numbers, and they remember the path that produced a result. That recorded history is what lets a machine learn.
 
-I'm still learning this as I go, and it can definitely feel like a lot of jargon at first. But once you see tensors as a grid of numbers with a memory, the rest of the machine learning world starts to make a lot more sense.
+I'm still learning this as I go, and the jargon is a lot at first. But once you see a tensor as "a grid of numbers with a memory," the rest of ML gets much easier to follow. Next up: [loss functions]({% post_url 2026-01-25-ai-loss-functions %}), the scorecard that tells a model how wrong it is.
 
 Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for more videos in this series!
