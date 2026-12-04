@@ -1,263 +1,161 @@
 ---
-layout: null
+layout: default
 title: Portfolio
+description: "Projects by William Golovlev: explainable AI, RAG systems, audio ML, a mobile app and a Minecraft plugin."
 ---
-<!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<link rel="icon" type="image/png" href="{{ '/assets/will.png' | relative_url }}"/>
-<link rel="shortcut icon" href="{{ '/assets/will.png' | relative_url }}"/>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Portfolio | William Golovlev</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "tertiary-fixed": "#e2e2e2",
-                        "primary-container": "#747474",
-                        "on-secondary-fixed": "#221b00",
-                        "on-primary-fixed-variant": "#464747",
-                        "surface-container-high": "#e9e8e8",
-                        "surface-bright": "#faf9f9",
-                        "on-secondary-fixed-variant": "#544600",
-                        "secondary-container": "#fcd400",
-                        "inverse-primary": "#c7c6c6",
-                        "on-secondary-container": "#6e5c00",
-                        "tertiary-fixed-dim": "#c6c6c6",
-                        "surface-container-low": "#f5f3f3",
-                        "inverse-surface": "#303031",
-                        "surface-tint": "#5e5e5e",
-                        "secondary": "#705d00",
-                        "outline-variant": "#c4c7c7",
-                        "tertiary": "#5c5c5c",
-                        "surface-dim": "#dbdad9",
-                        "surface-container-highest": "#e3e2e2",
-                        "on-tertiary-fixed-variant": "#474747",
-                        "on-error": "#ffffff",
-                        "error-container": "#ffdad6",
-                        "on-surface-variant": "#444748",
-                        "secondary-fixed": "#ffe16d",
-                        "tertiary-container": "#747474",
-                        "primary-fixed-dim": "#c7c6c6",
-                        "on-primary-container": "#fefcfc",
-                        "inverse-on-surface": "#f2f0f0",
-                        "primary-fixed": "#e3e2e2",
-                        "on-error-container": "#93000a",
-                        "background": "#faf9f9",
-                        "on-primary": "#ffffff",
-                        "surface": "#faf9f9",
-                        "on-surface": "#1b1c1c",
-                        "on-secondary": "#ffffff",
-                        "secondary-fixed-dim": "#e9c400",
-                        "on-background": "#1b1c1c",
-                        "error": "#ba1a1a",
-                        "surface-container-lowest": "#ffffff",
-                        "primary": "#5b5c5c",
-                        "surface-container": "#efeded",
-                        "on-tertiary": "#ffffff",
-                        "on-tertiary-fixed": "#1b1b1b",
-                        "surface-variant": "#e3e2e2",
-                        "on-primary-fixed": "#1b1c1c",
-                        "outline": "#747878",
-                        "on-tertiary-container": "#fcfcfc"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "fontFamily": {
-                        "headline": ["Plus Jakarta Sans"],
-                        "body": ["Inter"],
-                        "label": ["Inter"]
-                    }
-                },
-            },
-        }
-    </script>
+{% comment %}
+  Cards come from _data/projects.yml and are drawn by _includes/project-card.html.
+  To add or edit a project, edit the YAML (or use Pages CMS). No HTML changes needed.
+{% endcomment %}
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
-        }
-        .paper-texture {
-            background-color: #faf9f9;
-        }
-    </style>
-</head>
-<body class="bg-background text-on-background font-body selection:bg-secondary-container/30">
-<!-- Universal Navbar -->
-<nav class="fixed top-0 w-full z-50 bg-white/40 backdrop-blur-xl shadow-[0_40px_60px_-15px_rgba(27,28,28,0.06)]">
-<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
-<a class="text-xl font-bold tracking-tighter text-zinc-900 font-headline" href="{{ '/' | relative_url }}">The Developer's Journal</a>
-<div class="hidden md:flex items-center gap-8 font-headline font-medium tracking-tight">
-<a class="text-zinc-500 hover:text-zinc-900 transition-colors duration-300" href="{{ '/blog/' | relative_url }}">Articles</a>
-<a class="text-zinc-900 border-b-2 border-zinc-500 pb-1" href="{{ '/portfolio.html' | relative_url }}">Portfolio</a>
-<a class="text-zinc-500 hover:text-zinc-900 transition-colors duration-300" href="{{ '/about.html' | relative_url }}">About</a>
-<a class="text-zinc-500 hover:text-zinc-900 transition-colors duration-300" href="{{ '/contact.html' | relative_url }}">Contact</a>
-<a href="https://linkedin.com/in/william-golovlev" target="_blank" class="inline-block bg-primary hover:opacity-70 transition-all duration-300 text-on-primary px-6 py-2 rounded-xl text-sm font-medium">
-            Connect
-        </a>
-</div>
-<!-- Mobile Menu Toggle -->
-<div class="md:hidden">
-<span class="material-symbols-outlined text-primary">menu</span>
-</div>
-</div>
-</nav>
-<main class="paper-texture min-h-screen pt-32 pb-24">
-<div class="max-w-5xl mx-auto px-8">
-<!-- Simplified Main Container - Academic & Clean -->
-<div class="relative bg-transparent">
-<div class="mb-24">
-<h1 class="text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter mb-8 leading-[1.1]">
-Portfolio
-</h1>
-<p class="text-xl text-on-surface-variant leading-relaxed mb-12 max-w-xl">
-A curated showcase of my technical work, side builds, and experiments. I love building tools that make developers more productive and users more delighted. Here are a few highlights:
-</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Project 1 -->
-<div class="bg-white dark:bg-zinc-900 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-<a href="https://rooted-remedies.pages.dev/" target="_blank" class="flex flex-col h-full">
-<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined text-primary">smartphone</span>
-</div>
-<h3 class="text-xl font-bold mb-3">Rooted Remedies</h3>
-<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">
-                                A mobile app that provides natural health remedies and wellness tips with a beautiful, intuitive interface.
-                            </p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">Mobile</span>
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">Health Tech</span>
-</div>
-<div class="mt-auto flex items-center text-secondary hover:text-secondary/80">
-<span class="text-sm font-bold tracking-wide">View &gt;</span>
-</div>
-</a>
-</div>
-<!-- Project 2 -->
-<div class="bg-white dark:bg-zinc-900 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-<a href="https://huggingface.co/spaces/william-ai-dev/fit-xai" target="_blank" class="flex flex-col h-full">
-<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined text-primary">fitness_center</span>
-</div>
-<h3 class="text-xl font-bold mb-3">FitXAI</h3>
-<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">
-                                Ensemble-Based xAI Inference Engine for Workout Planning with high-fidelity explainable AI pipeline.
-                            </p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">AI/ML</span>
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">SHAP</span>
-</div>
-<div class="mt-auto flex items-center text-secondary hover:text-secondary/80">
-<span class="text-sm font-bold tracking-wide">View &gt;</span>
-</div>
-</a>
-</div>
-<!-- Project 3 -->
-<div class="bg-white dark:bg-zinc-900 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-<a href="https://huggingface.co/spaces/william-ai-dev/xai-document-research" target="_blank" class="flex flex-col h-full">
-<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined text-primary">description</span>
-</div>
-<h3 class="text-xl font-bold mb-3">XAI Doc Assistant</h3>
-<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">
-                                Explainable AI system for deep technical document research and semantic understanding with hybrid search.
-                            </p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">RAG</span>
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">NLP</span>
-</div>
-<div class="mt-auto flex items-center text-secondary hover:text-secondary/80">
-<span class="text-sm font-bold tracking-wide">View &gt;</span>
-</div>
-</a>
-</div>
-<!-- Project 4 -->
-<div class="bg-white dark:bg-zinc-900 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-<a href="https://github.com/william-golovlev/spellcombo" target="_blank" class="flex flex-col h-full">
-<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined text-primary">sports_esports</span>
-</div>
-<h3 class="text-xl font-bold mb-3">SpellCombo</h3>
-<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">
-                                A Minecraft plugin for combining spell mechanics. A throwback to what first got me excited about programming!
-                            </p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">Java</span>
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">Game Dev</span>
-</div>
-<div class="mt-auto flex items-center text-secondary hover:text-secondary/80">
-<span class="text-sm font-bold tracking-wide">View &gt;</span>
-</div>
-</a>
-</div>
-<!-- Project 5 -->
-<div class="bg-white dark:bg-zinc-900 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-<a href="https://huggingface.co/spaces/william-ai-dev/Seed-Oil-Meta-Engine" target="_blank" class="flex flex-col h-full">
-<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined text-primary">analytics</span>
-</div>
-<h3 class="text-xl font-bold mb-3">Seed Oils RAG</h3>
-<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">
-                                Advanced RAG system for seed oil analysis using hierarchical chunking and auto-merging for assessments.
-                            </p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">LLM</span>
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">RAG</span>
-</div>
-<div class="mt-auto flex items-center text-secondary hover:text-secondary/80">
-<span class="text-sm font-bold tracking-wide">View &gt;</span>
-</div>
-</a>
-</div>
-<!-- Project 6 -->
-<div class="bg-white dark:bg-zinc-900 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-<a href="https://trance-auditor.vercel.app/" target="_blank" class="flex flex-col h-full">
-<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined text-primary">music_note</span>
-</div>
-<h3 class="text-xl font-bold mb-3">SynthZam</h3>
-<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">
-                                Music instrument detection app that identifies and analyzes musical instruments in audio tracks using advanced audio processing.
-                            </p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">Audio ML</span>
-<span class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-zinc-600 dark:text-zinc-400 font-bold uppercase">Music Tech</span>
-</div>
-<div class="mt-auto flex items-center text-secondary hover:text-secondary/80">
-<span class="text-sm font-bold tracking-wide">View &gt;</span>
-</div>
-</a>
-</div>
-</div>
-</section>
+  .pcard {
+    --accent: #007aff;
+    position: relative;
+    display: flex; flex-direction: column;
+    border-radius: 28px;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -16px rgba(0,0,0,.18);
+    overflow: hidden;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .pcard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 28px 56px -24px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .pcard:active { transform: translateY(-1px) scale(.985); transition-duration: .15s; }
+  .pcard:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  /* Whole card is clickable via the main link; secondary links sit above it */
+  .pcard .stretch { outline: none; }
+  .pcard .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .pcard .above { position: relative; z-index: 2; }
+  .pcard .go { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .pcard:hover .go { transform: translateX(4px); }
+  .pcard:hover .go-ne { transform: translate(3px,-3px); }
+  .tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 9999px;
+    color: color-mix(in srgb, var(--accent) 80%, #000);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .tile { width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0; display: grid; place-items: center;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.08), 0 8px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .tile-lg { width: 88px; height: 88px; border-radius: 24px; }
+  .hf-banner { position: relative; height: 112px; display: grid; place-items: center; overflow: hidden; }
+  .hf-banner::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.35), transparent 60%); }
+  .hf-emoji { font-size: 44px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); transition: transform .5s cubic-bezier(.2,.8,.2,1); position: relative; z-index: 1; }
+  .hf-banner.is-featured { height: auto; min-height: 200px; }
+  .hf-banner.is-featured .hf-emoji { font-size: 96px; }
+  .pcard:hover .hf-emoji { transform: scale(1.12) rotate(-6deg); }
+  /* SynthZam (dark neon) */
+  .synth { background: #0e0e0e; color: #e7fff8;
+           background-image: linear-gradient(rgba(0,234,183,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,234,183,.06) 1px, transparent 1px);
+           background-size: 22px 22px; }
+  .synth .wave path { stroke-dasharray: 220; stroke-dashoffset: 0; }
+  .synth:hover .wave path { animation: wave 1.6s linear infinite; }
+  @keyframes wave { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+  .synth .tag { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  /* SpellCombo (pixel) */
+  .pixel { image-rendering: pixelated; shape-rendering: crispEdges; }
+  .grass-band { height: 14px;
+    background:
+      linear-gradient(#5d9b3a 0 0) 0 0 / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, #79c05a 0 7px, #5d9b3a 7px 14px, #8fd16a 14px 21px) 0 0 / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, #866043 0 7px, #9b7653 7px 14px, #79553a 14px 21px) 0 6px / 100% 8px no-repeat; }
+  .pcard:hover .sparkle { animation: twinkle 1.2s steps(2) infinite; }
+  @keyframes twinkle { 50% { opacity: .2; } }
+  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #34c759; box-shadow: 0 0 0 0 rgba(52,199,89,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 6px rgba(52,199,89,0); } 100% { box-shadow: 0 0 0 0 rgba(52,199,89,0); } }
+  /* Screenshots (see _includes/project-card.html) */
+  .shot-frame { position: relative; z-index: 1; border-radius: 12px; overflow: hidden; background: #fff;
+                box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 20px 40px -14px rgba(0,0,0,.4); }
+  .shot-bar { height: 18px; display: flex; gap: 5px; align-items: center; padding: 0 9px; background: #f1f1f3; }
+  .shot-bar i { width: 7px; height: 7px; border-radius: 9999px; background: #ff5f57; }
+  .shot-bar i:nth-child(2) { background: #febc2e; } .shot-bar i:nth-child(3) { background: #28c840; }
+  .shot-frame img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .hf-banner.has-shot { height: 220px; place-items: start center; padding-top: 60px; }
+  .hf-banner.is-featured.has-shot { height: auto; min-height: 320px; place-items: center; padding: 64px 0 32px; }
+  .hf-shot { position: relative; z-index: 1; width: 84%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .is-featured .hf-shot { width: 86%; }
+  .pcard:hover .hf-shot { transform: translateY(-6px) scale(1.01); }
+  .hf-badge { position: absolute; top: 12px; left: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+              font-size: 22px; background: rgba(255,255,255,.28); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+  .phone-wrap { margin: 0 -28px 20px; height: 230px; overflow: hidden; display: flex; justify-content: center; padding-top: 18px;
+                background: linear-gradient(color-mix(in srgb, var(--accent) 14%, transparent), transparent); }
+  .phone { width: 168px; height: max-content; border-radius: 30px; border: 6px solid #111; background: #111; overflow: hidden;
+           box-shadow: 0 24px 40px -16px rgba(0,0,0,.45); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .phone img { display: block; width: 100%; border-radius: 24px; }
+  .pcard:hover .phone { transform: translateY(-10px); }
+  .synth .shot-frame { background: #0e0e0e; box-shadow: 0 0 0 1px rgba(0,234,183,.35), 0 0 30px -8px rgba(0,234,183,.5); }
+  .synth .shot-bar { background: #161616; }
+  .pixel-card .shot-frame { border-radius: 6px; box-shadow: 0 0 0 3px #3d3157, 6px 6px 0 rgba(0,0,0,.12); }
+  .shot-placeholder { position: relative; z-index: 1; border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px;
+                      padding: 12px; margin-bottom: 20px; font-size: 12px; text-align: center; color: #555; background: rgba(255,255,255,.75); }
+  .synth .shot-placeholder { color: #ccc; background: rgba(0,0,0,.4); }
+  /* iOS segmented control */
+  .seg button { transition: color .2s, background .25s, box-shadow .25s; }
+  .seg button[aria-pressed="true"] { background: #fff; color: #111; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.08); }
+</style>
 
+<!-- Soft background blobs (the frosted cards blur these) -->
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+  <div class="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#ff9500]/15 blur-[100px]"></div>
+  <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-[#5856d6]/15 blur-[110px]"></div>
+  <div class="absolute bottom-0 left-1/4 w-[26rem] h-[26rem] rounded-full bg-[#34c759]/12 blur-[110px]"></div>
 </div>
+
+<main class="min-h-screen pt-32 pb-24">
+<div class="max-w-5xl mx-auto px-6 md:px-8">
+
+  <header class="mb-12">
+    <h1 class="text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter mb-6 leading-[1.1]">Portfolio</h1>
+    <p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl">
+      Things I've built and shipped: explainable AI, retrieval systems, audio ML, a mobile app, and the Minecraft plugin that started it all. Most have a live demo and a write-up explaining how they work.
+    </p>
+  </header>
+
+  <!-- Filter -->
+  <div class="seg inline-flex p-1 mb-10 rounded-full bg-black/5 text-sm font-semibold text-zinc-500" role="group" aria-label="Filter projects">
+    <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-1.5 rounded-full">All</button>
+    <button type="button" data-filter="ai" aria-pressed="false" class="px-4 py-1.5 rounded-full">AI</button>
+    <button type="button" data-filter="apps" aria-pressed="false" class="px-4 py-1.5 rounded-full">Apps</button>
+    <button type="button" data-filter="games" aria-pressed="false" class="px-4 py-1.5 rounded-full">Games</button>
+  </div>
+
+  <div id="projects" class="grid grid-cols-1 md:grid-cols-2 gap-6 grid-flow-dense">
+    {% for project in site.data.projects %}
+      {% include project-card.html p=project %}
+    {% endfor %}
+  </div>
+
+  <!-- More / CTA -->
+  <section class="mt-16 rounded-[28px] bg-zinc-900 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div>
+      <h2 class="text-2xl font-headline font-bold mb-1">More on GitHub and Hugging Face</h2>
+      <p class="text-white/60">Experiments, notebooks and smaller tools that didn't make this page.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="https://github.com/william-golovlev" target="_blank" rel="noopener" class="rounded-full bg-white text-zinc-900 px-5 py-2.5 font-semibold hover:bg-zinc-200 active:scale-95 transition-all">GitHub</a>
+      <a href="https://huggingface.co/william-ai-dev" target="_blank" rel="noopener" class="rounded-full bg-white/10 px-5 py-2.5 font-semibold hover:bg-white/20 active:scale-95 transition-all">🤗 Hugging Face</a>
+      <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" class="rounded-full bg-white/10 px-5 py-2.5 font-semibold hover:bg-white/20 active:scale-95 transition-all">Resume</a>
+    </div>
+  </section>
+
 </div>
 </main>
-<!-- Footer -->
-<footer class="w-full border-t border-zinc-200/20 bg-zinc-100 dark:bg-[#121212]">
-<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center py-12 px-8 gap-6">
-<div class="text-lg font-bold text-zinc-800 dark:text-zinc-200 font-headline">
-                The Developer's Journal
-            </div>
 
-<div class="flex flex-col items-center gap-2">
-<div class="text-zinc-500 dark:text-zinc-500 font-['Inter'] text-sm tracking-wide uppercase">
-                &copy; 2024 The Developer's Journal. All rights reserved.
-            </div>
-<div class="text-[10px] text-zinc-400 dark:text-zinc-600 font-['Inter']">
-                Built with Jekyll & Tailwind CSS
-            </div>
-</div>
-</div>
-</footer>
-</body></html>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.seg button');
+    var cards = document.querySelectorAll('#projects .pcard');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.dataset.filter;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          var show = f === 'all' || c.dataset.cat.split(' ').indexOf(f) !== -1;
+          c.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

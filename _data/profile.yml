@@ -1,0 +1,91 @@
+# Everything on the About page (and a few things site-wide) comes from here.
+# Edit in Pages CMS ("Profile") or directly on GitHub. Newest job goes FIRST.
+
+headline: AI engineer building RAG systems, explainable AI and ML that runs where the data lives.
+current_role: AI Development Specialist
+current_company: RoadOne IntermodaLogistics
+
+bio: >-
+  Hi, I'm William. I started as a software developer writing C# and .NET for logistics systems,
+  spent my evenings building RAG pipelines and explainable AI on the side, and turned that into
+  a full-time AI role. I care about AI that actually solves a problem, keeps data safe, and can
+  explain its answers. This site is where I write about what I'm learning and show what I've built.
+
+links:
+  - label: Resume
+    url: /assets/resume.pdf
+    icon: description
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/william-golovlev/
+    icon: person
+  - label: GitHub
+    url: https://github.com/william-golovlev
+    icon: code
+  - label: Hugging Face
+    url: https://huggingface.co/william-ai-dev
+    icon: smart_toy
+  - label: Email
+    url: mailto:williamgolovlev@gmail.com
+    icon: mail
+
+experience:
+  - title: AI Development Specialist
+    company: RoadOne IntermodaLogistics
+    dates: 2026 – Present
+    current: true
+    highlights:
+      - Won leadership buy-in for AI adoption after a year of research write-ups and live demos
+      - Built an on-premises ML.NET dispatch demo that keeps company data inside our own data center
+      - Own AI initiatives end to end, including system design, AI governance, stakeholder meetings and contractor management
+    link: /blog/software-developer-to-ai-specialist/
+    link_label: How I made the move
+  - title: Software Developer (Machine Learning)
+    company: RoadOne IntermodaLogistics
+    dates: Apr 2024 – 2026
+    highlights:
+      - Architected and piloted an ML.NET predictive system for anomaly detection in dispatch data, to optimize trucking logistics and prevent revenue leakage
+      - Built an automated C# / SQL Server ingestion pipeline processing 5,000+ weekly records, eliminating manual validation for the accounting department
+      - Migrated five legacy VB.NET applications to C# for the company imaging suite and designed WinForms tools for dispatchers
+  - title: AI Engineer Intern
+    company: Nuubi
+    dates: Sep 2023 – Dec 2023
+    highlights:
+      - Engineered a GenAI suggestion engine using LLM orchestration and custom system prompting to give educators real-time, data-driven insights
+      - Migrated JavaScript application data to PostgreSQL with Sequelize ORM, ensuring data integrity for AI-driven features
+  - title: Functional Analyst Intern
+    company: MetLife
+    dates: May 2023 – Aug 2023
+    highlights:
+      - Saved $67,000/year for UAE Airlines by designing a data-modeling solution entirely within Salesforce, removing the need for BI licensing
+      - Managed production platform uptime and bug resolution using Node.js and Gradle in a SAFe DevOps environment
+  - title: Computer Science Tutor
+    company: Laney College
+    dates: 2021 – 2023
+    highlights:
+      - Tutored students in Python, Java and C++
+      - Ran review sessions on data structures, algorithms and debugging
+
+education:
+  - degree: B.S. Software Engineering
+    school: Western Governors University
+    year: "2024"
+    note: "GPA 4.0"
+  - degree: A.S. Mathematics, A.A. Computer Science
+    school: Laney College
+    year: "2022"
+    note: "GPA 3.83"
+
+skills:
+  - group: AI & Machine Learning
+    items: [RAG, LangChain, LlamaIndex, PyTorch, ML.NET, Ragas, LangSmith, Vector search (ChromaDB, Pinecone), SHAP / explainable AI, Prompt engineering, LLM orchestration]
+  - group: Software Engineering
+    items: [Python (NumPy, Pandas), C# / .NET, SQL, JavaScript, FastAPI, REST APIs, Flutter, Streamlit]
+  - group: Cloud & Tools
+    items: [AWS, Azure DevOps, Docker, CI/CD, Git, Linux, Firebase, Salesforce]
+certifications:
+  - name: AWS Certified Cloud Practitioner
+    issuer: Amazon Web Services
+    year: "2023"
+  - name: CompTIA Project+
+    issuer: CompTIA
+    year: "2022"

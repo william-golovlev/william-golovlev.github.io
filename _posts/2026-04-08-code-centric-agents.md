@@ -7,6 +7,8 @@ tags: ["AI Agents", "Code Agents", "ReAct", "Tool Calling", "Claude", "Gemini", 
 image: /assets/blog-images/20.png
 description: "How we're moving from models that ask to use tools to models that write the logic to use those tools."
 author: "William Golovlev"
+redirect_from:
+  - "/ai engineering/2026/04/08/code-centric-agents.html"
 ---
 
 ## The Two Paths of Agentic Action
@@ -44,11 +46,11 @@ This is the fundamental change: **we're moving from models that ask to use a too
 
 ### Claude (Anthropic): The Hybrid Approach
 
-Claude uses an interesting hybrid strategy. For broad ecosystem interactions like web searching, it sticks with **Tool Calling** (structured JSON). But behind the scenes, it utilizes **"Agent Swarms"** or sub-agents to handle multi-step reasoning. It's like having a manager who delegates specific tasks to specialists.
+Claude uses an interesting hybrid strategy. For broad ecosystem interactions like web searching, it sticks with **Tool Calling** (structured JSON). On top of that, harnesses like Claude Code and the Claude Agent SDK can spin up **sub-agents** to handle multi-step work. That's a feature of the harness, not something hidden inside the model, but it's like having a manager who delegates specific tasks to specialists.
 
 ### Gemini (Google): The Thinking Agent
 
-Gemini takes a different approach with its **"Thinking" as Chain-of-Thought (CoT)**. This is the hidden reasoning layer where it executes a Think -> Observe -> React loop before giving you the final answer. Gemini emphasizes "native" tool use where the reasoning and execution are tightly coupled in the model's internal processing.
+Gemini takes a different approach with its **"Thinking" as Chain-of-Thought (CoT)**. This is the hidden reasoning layer where it executes a Think -> Act -> Observe loop before giving you the final answer. Gemini emphasizes "native" tool use where the reasoning and execution are tightly coupled in the model's internal processing.
 
 The "Thinking" block is essentially an internal monologue that prevents users from seeing the messy "trial and error" phase of the agent's work. It's like watching a chef's final plated dish versus seeing all the burnt attempts and spilled ingredients.
 
@@ -80,7 +82,7 @@ Code agents shine in three key scenarios:
 
 | Framework | Primary Logic | Philosophy |
 |-----------|---------------|------------|
-| HF SmolAgents | Code-First | Minimalist; the agent writes Python. Extremely high efficiency for complex tasks. |
+| Hugging Face smolagents | Code-First | Minimalist; the agent writes Python. Extremely high efficiency for complex tasks. |
 | LangGraph | State-First | Focuses on "cycles" and controlled graphs. Great for complex, repeatable business logic. |
 | LlamaIndex ReAct | JSON-First | Optimized for RAG; uses tool-calling to fetch data and reason over documents. |
 
@@ -96,7 +98,7 @@ A code agent is, by definition, an "Arbitrary Code Execution" engine. It can (an
 
 Never run agent code on your host machine. Ever.
 
-The solution is lightweight VMs (like Firecracker or specialized Docker containers) with strict import controls. Only allow the libraries the agent actually needs (e.g., pandas, requests). Block `os`, `sys`, or `subprocess` entirely.
+The solution is micro-VMs (Firecracker) or hardened containers with strict import controls. Only allow the libraries the agent actually needs (e.g., pandas, requests). Block `os`, `sys`, or `subprocess` entirely.
 
 Think of it like a chemistry lab: you don't let random interns mix whatever chemicals they want in the main building. You give them a fume hood with specific, approved reagents.
 

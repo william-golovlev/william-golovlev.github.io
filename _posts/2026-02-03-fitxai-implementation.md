@@ -2,14 +2,16 @@
 layout: post
 title: "FitXAI Implementation - Building an Explainable AI (xAI) Workout Coach"
 date: 2026-02-03 12:20:00 -0800
-category: "Machine Learning"
+category: "AI/ML"
 tags: ["Random Forest", "SHAP", "Streamlit", "Explainable AI", "Fitness Tech"]
 image: /assets/blog-images/19.png
 description: "Deep dive into the implementation of FitXAI - an ensemble-based xAI inference engine that provides transparent workout recommendations using Random Forests and SHAP explanations."
 author: "William Golovlev"
+redirect_from:
+  - "/machine learning/2026/02/03/fitxai-implementation.html"
 ---
 
-In my previous post, we explored the theoretical foundations of using Random Forests for workout recommendation. Today, I'm excited to share the complete implementation of **FitXAI** - an explainable AI system that provides personalized workout plans with full transparency into how each decision is made.
+In my Random Forests post, we covered how a forest of decision trees votes on a prediction. Today, I'm excited to share the complete implementation of **FitXAI** - an explainable AI system that provides personalized workout plans with full transparency into how each decision is made.
 
 ## 🎯 The Vision: Transparent AI Coaching
 
@@ -101,7 +103,8 @@ clean_exp, final_names, agg_vals, agg_data = create_aggregated_explanation(
     shap_values, transformed_names, current_transformed, target_idx
 )
 ```
-by the way, 'classifier' is the Random Forest model itself.
+
+By the way, 'classifier' is the Random Forest model itself.
 
 ### Feature Aggregation Strategy
 
@@ -151,6 +154,8 @@ def create_custom_waterfall_chart(feature_names, shap_values, data_values):
     
     # Sort features by absolute SHAP impact
     sorted_indices = np.argsort(np.abs(shap_values))[::-1]
+    sorted_shap = np.asarray(shap_values)[sorted_indices]
+    y_pos = np.arange(len(sorted_shap))
     
     # Create horizontal bars with color coding
     colors = ['#2ecc71' if v > 0 else '#e74c3c' for v in sorted_shap]
@@ -245,7 +250,7 @@ This enables **continuous model improvement** while maintaining user privacy.
 ### Challenges Overcome
 
 1. **SHAP visualization brittleness** - solved with custom charts
-2. **Multi-output explanation complexity** - solved with careful indexing, but the 2nd one is still not working!
+2. **Multi-output explanation complexity** - solved with careful indexing, but the 2nd one is still an open problem.
 3. **User interface stability** - solved with comprehensive CSS styling
 4. **Data preprocessing** - solved with robust pipeline architecture
 
@@ -279,4 +284,4 @@ The complete source code is available in the Hugging Face Space repository. Key 
 
 ---
 
-**FitXAI represents my commitment to transparent, explainable AI systems that empower users rather than mystify them. By combining the statistical rigor of Random Forests with the explanatory power of SHAP, we can create AI systems that not only make accurate predictions but also help users understand the reasoning behind those predictions. I think any engineer who wants a job with AI should be ready to explain how it works under the hood and prove it**
+**FitXAI represents my commitment to transparent, explainable AI systems that empower users rather than mystify them. By combining the statistical rigor of Random Forests with the explanatory power of SHAP, we can create AI systems that not only make accurate predictions but also help users understand the reasoning behind those predictions. I think any engineer who wants a job with AI should be ready to explain how it works under the hood and prove it.**

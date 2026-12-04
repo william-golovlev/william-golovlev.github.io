@@ -1,48 +1,72 @@
-# Site settings
-title: William's Blog
-description: AI Engineer building intelligent systems and exploring machine learning
+# Site settings (used by jekyll-seo-tag for titles, meta tags and Google's structured data)
+title: William Golovlev
+tagline: AI Engineer
+description: William Golovlev is an AI engineer building RAG systems, explainable AI and ML tools. Articles, projects and resume.
 baseurl: ""
 url: "https://william-golovlev.github.io"
-author: William Golovlev
-email: william@example.com
-twitter_username: WillGWithAI
+lang: en_US
+timezone: America/Los_Angeles
+logo: /assets/will.png
+email: williamgolovlev@gmail.com
 
-# SEO Settings
-seo:
-  default_image: /assets/will.png
-  twitter_card: summary_large_image
-  social:
-    name: William Golovlev
-    links:
-      - https://twitter.com/WillGWithAI
-      - https://github.com/william-golovlev
-      - https://www.linkedin.com/in/william-golovlev/
+author:
+  name: William Golovlev
+  url: https://william-golovlev.github.io/about.html
+  twitter: WillGWithAI
 
-# Analytics (keep private - don't commit with real ID)
+twitter:
+  username: WillGWithAI
+  card: summary_large_image
+
+social:
+  name: William Golovlev
+  links:
+    - https://github.com/william-golovlev
+    - https://www.linkedin.com/in/william-golovlev/
+    - https://huggingface.co/william-ai-dev
+    - https://twitter.com/WillGWithAI
+
+# Fallback share image for pages without their own `image:`
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/will.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/   # clean post URLs; old URLs redirect via redirect_from in each post
+
+# Google Search Console ownership check (HTML-tag method). jekyll-seo-tag turns this into
+# <meta name="google-site-verification" ...> on every page. Don't remove it, or Search Console
+# loses access.
+webmaster_verifications:
+  google: nH8dYgIxidS_4z2KOeghEVD3D7KTofzDDDxXH9Bl9Rk
+
+# Google Analytics 4 (loaded in _includes/head.html, production builds only)
 google_analytics: G-ZX2FEFY8V7
 
 # Build settings
 markdown: kramdown
 highlighter: rouge
-theme: minima
 
-# Plugins
 plugins:
   - jekyll-paginate
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-redirect-from
 
-# Exclude from processing
+paginate: 6
+paginate_path: "/blog/page:num/"
+
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
-  - vendor/bundle/
-  - vendor/cache/
-  - vendor/gems/
-  - vendor/ruby/
-  - ANALYTICS_SETUP.md
+  - vendor/
+  - README.md
+  - CLAUDE.md
   - scratch.md
-
-paginate: 6
-paginate_path: "/blog/page:num/"

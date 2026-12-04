@@ -1,0 +1,111 @@
+# Portfolio projects. The Portfolio page is built from this list, top to bottom.
+# Edit it in Pages CMS (Projects) or directly on GitHub. No HTML needed.
+#
+# style: how the card looks. Pick the one matching where the project lives:
+#   huggingface  emoji on a gradient banner (uses emoji, gradient_from, gradient_to)
+#   app          App Store listing (uses icon image, store_category, platforms)
+#   neon         dark card with glowing waveform (good for Vercel/web apps)
+#   pixel        Minecraft-style pixel art (SpigotMC plugins)
+#   plain        simple card with an emoji tile (use for anything else, e.g. GitHub repos)
+# featured: true makes the card full width (use for 1-2 projects max).
+# category: one or more of ai, apps, games (used by the filter buttons).
+# accent: hex color for tags, hover glow and link color.
+# source: optional link to the code (shows a "Source" link).
+# Screenshots: no field needed. Drop an image in assets/projects/screenshots/ named after the
+#   project (lowercase, dashes): fitxai.png, xai-doc-assistant.png, seed-oils-rag.png,
+#   rooted-remedies.png, synthzam.png, spellcombo.png. png/jpg/webp all work.
+
+- name: FitXAI
+  style: huggingface
+  featured: true
+  url: https://huggingface.co/spaces/william-ai-dev/fit-xai
+  link_label: Open Space
+  host_label: Hugging Face Space
+  writeup: /blog/fitxai-implementation/
+  emoji: "💪"
+  gradient_from: "#ff9500"
+  gradient_to: "#ff2d55"
+  accent: "#ff6a3d"
+  category: [ai]
+  tags: [Explainable AI, SHAP, Random Forest, Python]
+  description: >-
+    A workout planner that explains itself. An ensemble model picks your plan, then SHAP shows
+    which of your inputs drove each recommendation, so you're not just trusting a black box.
+
+- name: XAI Doc Assistant
+  style: huggingface
+  url: https://huggingface.co/spaces/william-ai-dev/xai-document-research
+  link_label: Open Space
+  host_label: Hugging Face Space
+  writeup: /blog/xai-architecture/
+  emoji: "📚"
+  gradient_from: "#5856d6"
+  gradient_to: "#007aff"
+  accent: "#5856d6"
+  category: [ai]
+  tags: [RAG, Hybrid search, NLP]
+  description: >-
+    Research assistant for dense technical documents. Hybrid search finds the right passages,
+    and the explainability layer shows why they were picked.
+
+- name: Seed Oils RAG
+  style: huggingface
+  url: https://huggingface.co/spaces/william-ai-dev/Seed-Oil-Meta-Engine
+  link_label: Open Space
+  host_label: Hugging Face Space
+  writeup: /blog/hierarchical-rag/
+  emoji: "🛢️"
+  gradient_from: "#facc15"
+  gradient_to: "#22c55e"
+  accent: "#b58a00"
+  category: [ai]
+  tags: [RAG, LlamaIndex, Pinecone, LlamaParse]
+  description: >-
+    Ask questions about the peer-reviewed research on seed oils. Hierarchical node parsing and
+    auto-merging retrieval keep context intact, and a similarity-score gate refuses to answer
+    anything the studies don't support.
+
+- name: Rooted Remedies
+  style: app
+  url: https://rooted-remedies.pages.dev/
+  link_label: Visit site
+  writeup: /blog/rooted/
+  icon: /assets/projects/rooted-remedies.webp
+  store_category: Health & Fitness
+  platforms:
+    - name: Android
+      status: live
+    - name: iOS
+      status: coming soon
+  accent: "#3f9a0e"
+  category: [apps]
+  tags: [Flutter, Firebase, Mobile]
+  description: >-
+    Natural remedies and wellness tips in a clean, simple mobile app. Built with Flutter and Firebase.
+
+- name: SynthZam
+  style: neon
+  url: https://trance-auditor.vercel.app/
+  link_label: Launch app
+  host_label: Vercel
+  accent: "#00eab7"
+  category: [ai, apps]
+  tags: [Audio ML, Demucs, LLM]
+  description: >-
+    Shazam for synth nerds. Drop in a track and it names the drum machines and synths behind
+    the sound, using Demucs stem separation and an LLM fast mode.
+
+- name: SpellCombo
+  style: pixel
+  featured: true
+  url: https://www.spigotmc.org/resources/spellcombo.117711/
+  link_label: View on SpigotMC
+  host_label: SpigotMC plugin
+  source: https://github.com/william-golovlev/MagicWandsPlugin
+  accent: "#c46a00"
+  category: [games]
+  tags: [Java, Spigot API, Minecraft 1.21]
+  description: >-
+    One wand, many spells. Chain swings, pushes and twirls into combos to fire arcane arrows,
+    call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
+    first got me excited about programming.

@@ -5,27 +5,6 @@ body_class: "bg-white text-on-surface font-body selection:bg-secondary-container
 ---
 
 
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl shadow-[0_40px_60px_-15px_rgba(27,28,28,0.06)]">
-<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
-<div class="text-xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 font-headline">
-                The Developer's Journal
-            </div>
-<div class="hidden md:flex items-center gap-8 font-headline font-medium tracking-tight">
-<a class="text-zinc-500 hover:text-zinc-900 transition-colors duration-300" href="{{ '/blog/' | relative_url }}">Articles</a>
-<a class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors duration-300" href="{{ '/portfolio.html' | relative_url }}">Portfolio</a>
-<a class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors duration-300" href="{{ '/about.html' | relative_url }}">About</a>
-<a class="text-zinc-900 dark:text-white border-b-2 border-zinc-500 pb-1" href="{{ '/contact.html' | relative_url }}">Contact</a>
-<a href="https://linkedin.com/in/william-golovlev" target="_blank" class="inline-block bg-primary hover:opacity-70 transition-all duration-300 text-on-primary px-6 py-2 rounded-xl text-sm font-medium">
-                    Connect
-                </a>
-</div>
-<!-- Mobile Menu Toggle -->
-<div class="md:hidden">
-<span class="material-symbols-outlined text-primary">menu</span>
-</div>
-</div>
-</nav>
 <!-- Main Content Canvas -->
 <main class="min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-12 relative overflow-hidden">
 <!-- Abstract Decorative Elements -->
@@ -93,21 +72,3 @@ body_class: "bg-white text-on-surface font-body selection:bg-secondary-container
 </div>
 </div>
 </main>
-<!-- Footer -->
-<footer class="w-full border-t border-zinc-200/20 bg-[#faf9f9] dark:bg-zinc-950">
-<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center py-12 px-8 gap-6">
-<div class="text-lg font-bold text-zinc-800 dark:text-zinc-200 font-headline">
-                The Developer's Journal
-            </div>
-
-<div class="flex flex-col items-center gap-2">
-<div class="text-zinc-500 dark:text-zinc-500 font-['Inter'] text-sm tracking-wide uppercase">
-                &copy; 2024 The Developer's Journal. All rights reserved.
-            </div>
-<div class="text-[10px] text-zinc-400 dark:text-zinc-600 font-['Inter']">
-                Built with Jekyll & Tailwind CSS
-            </div>
-</div>
-</div>
-</footer>
-

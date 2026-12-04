@@ -7,6 +7,8 @@ image: /assets/blog-images/12.png
 tags: ["Machine Learning", "AI Ethics", "Data Science", "One-Hot Encoding", "Model Validation"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2026/01/14/ai-cheating.html"
 ---
 
 Last time I mentioned One-Hot Encoding and how to tell if your model actually works. Today let's talk about how models cheat—because they will, given any chance.
@@ -23,7 +25,7 @@ Use it for simple stuff. For anything complex, you want embeddings.
 
 ### The Validation Trap: Stop Splitting Randomly
 
-This is where everyone messes up. You split data 80-20 training/validation. Most people random shuffle.
+This is where everyone messes up. You split data 80-20 training/validation. Most people randomly shuffle.
 
 **Don't do that.**
 

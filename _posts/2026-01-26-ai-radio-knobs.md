@@ -7,6 +7,8 @@ image: /assets/blog-images/15.png
 tags: ["Machine Learning", "Weights", "Biases", "AI Tutorial", "Neural Networks", "Model Training"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2026/01/26/ai-radio-knobs.html"
 ---
 
 In my last post, we found the "Scorecard" (Loss). But a score is useless if you don't know how to change it. Today, we meet the only two things an AI can actually move: Weights and Biases.
@@ -61,7 +63,7 @@ We've got the Atoms, the Scorecard, the Knobs, and the Compass. Now, we pull the
 
 ### The 4-Step Cycle
 
-Every AI, from a simple calculator to ChatGPT, follows this exact loop:
+Every AI, from simple linear regression to ChatGPT, follows this exact loop:
 
 1. **Predict:** The AI gives its "Opinion."
 2. **Loss:** The "Scorecard" tells us how far off we are.
@@ -104,8 +106,8 @@ with torch.no_grad():
 
 ---
 
-This completes our journey through the fundamental building blocks of machine learning. From tensors to loss functions, from weights and biases to gradients and the training loop—these are the universal patterns that power every AI system, from the simplest linear regression to the most complex language models.
+That's the full loop at a glance. Next we'll zoom in on gradients, then build it all from scratch. From tensors to loss functions, from weights and biases to gradients and the training loop—these are the universal patterns that power every AI system, from the simplest linear regression to the most complex language models.
 
 The beauty is in the simplicity: AI doesn't "think" in the way humans do. It's just a mathematical process of following gradients downhill until it finds the lowest possible error. It's elegant, it's powerful, and now you understand exactly how it works.
 
-Let me know what you think in the comments, and stay tuned for more deep dives into the world of AI!
+Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for more deep dives into the world of AI!

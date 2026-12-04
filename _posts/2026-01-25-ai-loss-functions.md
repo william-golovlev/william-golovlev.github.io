@@ -1,12 +1,14 @@
 ---
 layout: post
 title: "AI Loss Functions: How a Model Knows It Is Wrong"
-date: 2026-01-25 00:00:00 -0800
+date: 2026-01-25 12:00:00 -0800
 description: "Understanding how AI models measure their mistakes and learn from them."
 image: /assets/blog-images/14.png
 tags: ["Machine Learning", "Loss Functions", "AI Tutorial", "Neural Networks", "Model Training"]
 category: "AI/ML"
 author: "William Golovlev"
+redirect_from:
+  - "/ai/ml/2026/01/25/ai-loss-functions.html"
 ---
 
 In my last post, we looked at tensors and how they act as the memory of a machine learning model. Today, I want to talk about the "scorecard" that tells the model whether it's actually getting better or just guessing wildly. This is called the Loss Function.
@@ -43,7 +45,7 @@ The numbers start getting too large and stop making sense. It's better to start 
 
 ### How the Math Collapses
 
-As data travels through a neural network, it passes through different layers. I like to think of the neurons in these layers as "radio knobs."
+As data travels through a neural network, it passes through different layers. I like to think of the weights in these layers as "radio knobs."
 
 The input data (like coordinates on a graph) gets multiplied and shifted by these knobs. Eventually, all that complex math collapses down into a single number: the loss.
 
@@ -54,7 +56,7 @@ The input data (like coordinates on a graph) gets multiplied and shifted by thes
 
 ### The Rewind Button
 
-Because tensors remember their history, we can hit a "rewind button" called backwards. This carries that error score back through every single operation and identifies which specific "knob" or weight was responsible for the mistake.
+Because tensors remember their history, we can hit a "rewind button" called `backward()`. This carries that error score back through every single operation and identifies which specific "knob" or weight was responsible for the mistake.
 
 In the next part of this series, we'll look at exactly how the model turns those knobs to fix itself and win the game of making perfect predictions.
 
@@ -62,4 +64,4 @@ In the next part of this series, we'll look at exactly how the model turns those
 
 **Check out the interactive tool mentioned in the video:** [TensorFlow Playground](https://playground.tensorflow.org/)
 
-Let me know what you think in the comments, and stay tuned for the next video in this series!
+Let me know what you think on [LinkedIn](https://www.linkedin.com/in/william-golovlev/), and stay tuned for the next video in this series!

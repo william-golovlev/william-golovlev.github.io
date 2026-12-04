@@ -1,0 +1,65 @@
+{% comment %} Top nav for every page except the landing page. Active link is picked from page.url. {% endcomment %}
+{% assign nav_links = "Articles|/blog/,Portfolio|/portfolio.html,About|/about.html,Contact|/contact.html" | split: "," %}
+<nav class="fixed top-0 w-full z-50 bg-white/60 backdrop-blur-xl border-b border-black/5">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-8 py-4">
+    <a class="flex items-center gap-3 text-lg md:text-xl font-bold tracking-tighter text-zinc-900 font-headline" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/pfp.png' | relative_url }}" alt="" class="w-8 h-8 rounded-full object-cover ring-1 ring-black/10"/>
+      William Golovlev
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-headline font-medium tracking-tight">
+      {% for link in nav_links %}
+        {% assign parts = link | split: "|" %}
+        {% assign is_active = false %}
+        {% if page.url contains parts[1] %}{% assign is_active = true %}{% endif %}
+        {% if parts[1] == '/blog/' and page.layout == 'post' %}{% assign is_active = true %}{% endif %}
+        <a href="{{ parts[1] | relative_url }}"
+           class="{% if is_active %}text-zinc-900 border-b-2 border-zinc-900 pb-0.5{% else %}text-zinc-500 hover:text-zinc-900{% endif %} transition-colors duration-300"
+           {% if is_active %}aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      {% endfor %}
+      <a href="https://linkedin.com/in/william-golovlev" target="_blank" rel="noopener"
+         class="bg-zinc-900 hover:bg-zinc-700 active:scale-95 transition-all duration-300 ease-spring text-white px-5 py-2 rounded-full text-sm font-semibold">
+        Connect
+      </a>
+    </div>
+    <button id="menu-open" type="button" class="md:hidden p-2 -mr-2 text-zinc-900" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center gap-8 bg-white/90 backdrop-blur-2xl opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Site menu">
+  <button id="menu-close" type="button" class="absolute top-5 right-5 p-2 text-zinc-900" aria-label="Close menu">
+    <span class="material-symbols-outlined text-4xl">close</span>
+  </button>
+  <a href="{{ '/' | relative_url }}" class="text-3xl font-headline font-bold text-zinc-900">Home</a>
+  {% for link in nav_links %}
+    {% assign parts = link | split: "|" %}
+    <a href="{{ parts[1] | relative_url }}" class="text-3xl font-headline font-bold text-zinc-900">{{ parts[0] }}</a>
+  {% endfor %}
+  <a href="https://linkedin.com/in/william-golovlev" target="_blank" rel="noopener" class="mt-4 bg-zinc-900 text-white px-8 py-3 rounded-full font-semibold">Connect on LinkedIn</a>
+</div>
+<script>
+  (function () {
+    var menu = document.getElementById('mobile-menu');
+    var openBtn = document.getElementById('menu-open');
+    var closeBtn = document.getElementById('menu-close');
+    function open() {
+      menu.classList.remove('hidden'); menu.classList.add('flex');
+      requestAnimationFrame(function () { menu.classList.remove('opacity-0'); });
+      document.body.style.overflow = 'hidden';
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    }
+    function close() {
+      menu.classList.add('opacity-0');
+      setTimeout(function () { menu.classList.add('hidden'); menu.classList.remove('flex'); }, 300);
+      document.body.style.overflow = '';
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    }
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.classList.contains('hidden')) close(); });
+  })();
+</script>

@@ -2,11 +2,13 @@
 layout: post
 title: Choosing the Right Tool - Vector vs. Graph Databases for RAG
 date: 2025-09-07 17:20:00 -0800
-description: Comparing to trending tools in the AI space.
+description: Comparing two trending tools in the AI space.
 image: /assets/blog-images/4.png
 tags: ["AI/ML", "Databases", "Vector Databases", "Graph Databases", "RAG", "Data Architecture"]
 category: "Data Engineering"
 author: "William Golovlev"
+redirect_from:
+  - "/data engineering/2025/09/07/vectororgraph.html"
 ---
 
 When building a Retrieval-Augmented Generation (RAG) system, a key decision is how to store and retrieve your data. The two main contenders are **vector databases** and **graph databases**, each with distinct strengths and weaknesses. The best choice depends on what your system needs to prioritize: ease of use and speed or complex relationships and semantics.
@@ -26,7 +28,7 @@ A vector database stores information as **embeddings**, which are numerical repr
 
 - **Cons:**
   - **Lacks Relational Context:** They treat data chunks as a collection of numbers, meaning they struggle to understand explicit relationships, hierarchies, or causality between different pieces of information.
-  - **No Semantics:** They don't inherently understand complex concepts like sarcasm or the detailed "why" behind a connection.
+  - **Limited Reasoning:** They're good at finding text that means something similar, but they can't reason about the detailed "why" behind a connection.
 
 ---
 

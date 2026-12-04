@@ -7,6 +7,8 @@ tags: ["RAG", "Explainable AI", "LangSmith", "ChromaDB", "BM25", "FlashRank", "A
 image: /assets/blog-images/xai-architecture.png
 description: "How I solved the AI 'Black Box' problem using hybrid search, reranking, and programmatic faithfulness scoring to create a transparent RAG pipeline."
 author: "William Golovlev"
+redirect_from:
+  - "/ai engineering/2026/02/19/xai-architecture.html"
 ---
 
 ## The Black Box Dilemma in Professional AI Adoption
@@ -84,11 +86,11 @@ for i in range(0, len(chunks), batch_size):
     batch_chunks = chunks[i:i+batch_size]
     batch_embeddings = np.array(self.model.encode(batch_chunks, normalize_embeddings=True)).tolist()
     # Update progress bar for user feedback
-    update_progress(current_batch, total_batches)
+    update_progress(i // batch_size + 1, total_batches)
 ```
 
 ### Singleton Pattern for Resource Management
-Multiple RAG instances would cause memory bloat and inconsistent state. Using `@st.cache_resource` ensures exactly one instance per session:
+Multiple RAG instances would cause memory bloat and inconsistent state. Using `@st.cache_resource` means the heavy models are loaded and cached once, globally, and shared across every session and user. Anything per-user (like the list of processed files) lives in `st.session_state` instead:
 
 ```python
 @st.cache_resource
