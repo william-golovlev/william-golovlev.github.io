@@ -60,6 +60,7 @@ Last updated: 2026-12-04
   - Articles page restyled like the App Store "Today" tab; Contact page rewritten as an iOS contact card.
   - `case_study` field (problem/approach/result) on project cards; filled for Rooted Remedies and FitXAI.
   - New resume (`assets/resume.pdf`) and About timeline synced to it.
+  - Preview-sheet `<img>` gets `data-proofer-ignore` (no src until clicked); `_scripts/proof_local.rb` runs html-proofer on Windows.
   - Radio caveat: on iPhone, YouTube embeds stop when the screen locks or the tab is backgrounded. A self-hosted audio file + Media Session API would fix it if wanted.
 - 2026-12-04 (4)
   - Hugging Face cards: animated scenes (`scene:` → `_includes/scenes/*.html`), live status pill from the HF runtime API (`space:`), `offline_note`, Preview sheet when a screenshot exists.

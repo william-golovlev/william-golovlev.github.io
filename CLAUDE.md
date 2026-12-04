@@ -34,7 +34,7 @@ Don't hard-code content into HTML that belongs in these files.
 - New project styles: add a `{% when %}` branch in `project-card.html`, then add the style to `.pages.yml`, `check_content.rb` and the README table.
 - New Hugging Face scenes: add `_includes/scenes/<name>.html` (+ its CSS in `portfolio.html`), then add the name to the `scene` options in `.pages.yml`. The validator checks the file exists.
 - Check layouts at 360, 414, 768 and desktop. Phone-only clutter gets `hidden sm:…`.
-- Run `ruby _scripts/check_content.rb` and `bundle exec jekyll build` before you finish. CI (`.github/workflows/site-check.yml`) also runs html-proofer. It doesn't work on Windows (no libcurl), so rely on CI for that.
+- Run `ruby _scripts/check_content.rb` and `bundle exec jekyll build` before you finish. CI (`.github/workflows/site-check.yml`) also runs html-proofer; on Windows run it with `bundle exec ruby _scripts/proof_local.rb _site` (stubs out libcurl).
 - Only GitHub Pages whitelisted plugins work in production (see `_config.yml`).
 
 ## Design
