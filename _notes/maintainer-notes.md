@@ -45,6 +45,7 @@ Last updated: 2026-12-04
 7. The ML basics series (tensors → loss → radio-knobs → gradients → NN from scratch) overlaps: radio-knobs already covers the gradient step and the full loop. A content decision for the owner.
 
 8. **Screenshots in this folder by Claude (2026-12-04):** fitxai, synthzam, and rooted-remedies (the website, not the app). FitXAI was captured by clicking "Generate Workout Plan" with the app's "store my data anonymously" box ticked, so FitXAI's data store probably has one test entry.
+9. **Seed Oils RAG demo refuses every question (seen 2026-12-04).** Even in-library questions (e.g. the Sydney Diet Heart re-evaluation) return "This inquiry falls outside the technical scope of the current library." The retriever is probably returning nothing (Pinecone index empty or expired, or a key problem), so the similarity gate rejects everything. Fix it in the seedoils-RAG project, then add `assets/projects/screenshots/seed-oils-rag.png`.
 
 ## Changelog
 - 2026-12-04 (3)
