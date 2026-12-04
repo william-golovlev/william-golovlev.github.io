@@ -70,3 +70,6 @@ exclude:
   - README.md
   - CLAUDE.md
   - scratch.md
+  - package.json
+  - package-lock.json
+  - tailwind.config.js

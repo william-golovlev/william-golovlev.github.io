@@ -48,6 +48,6 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: >
           bundle exec htmlproofer ./_site
-          --ignore-urls "/linkedin.com/,/twitter.com/,/x.com/,/spigotmc.org/,/fonts.googleapis.com/,/fonts.gstatic.com/,/cdn.tailwindcss.com/,/googletagmanager.com/"
+          --ignore-urls "/linkedin.com/,/twitter.com/,/x.com/,/spigotmc.org/,/fonts.googleapis.com/,/fonts.gstatic.com/,/googletagmanager.com/,/youtube.com/,/ytimg.com/"
           --no-enforce-https
           --only-4xx

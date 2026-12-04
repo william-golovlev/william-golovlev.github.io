@@ -1,0 +1,68 @@
+/* Source for assets/css/site.css. Don't edit site.css by hand: run `npm run css` (CI rebuilds it too). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Color tokens (light) ---------- */
+:root {
+  color-scheme: light;
+  --c-background: 253 251 247; --c-surface: 253 251 247;
+  --c-surface-container-low: 245 243 243; --c-surface-container: 239 237 237; --c-surface-container-high: 233 232 232;
+  --c-tertiary-fixed-dim: 198 198 198; --c-primary: 51 51 51; --c-on-primary: 255 255 255;
+  --c-secondary: 112 93 0; --c-secondary-container: 252 212 0;
+  --c-on-surface: 26 26 26; --c-on-background: 26 26 26; --c-on-surface-variant: 68 71 72;
+  --c-outline: 116 120 120; --c-outline-variant: 196 199 199; --c-error: 186 26 26;
+  --c-zinc-50: 250 250 250; --c-zinc-100: 244 244 245; --c-zinc-200: 228 228 231; --c-zinc-300: 212 212 216;
+  --c-zinc-400: 161 161 170; --c-zinc-500: 113 113 122; --c-zinc-600: 82 82 91; --c-zinc-700: 63 63 70;
+  --c-zinc-800: 39 39 42; --c-zinc-900: 24 24 27; --c-zinc-950: 9 9 11;
+  --card: #fff;
+}
+
+/* ---------- Dark mode (iOS dark palette) ----------
+   html.dark is set before first paint by _includes/head.html: the visitor's saved choice from the
+   nav switch, otherwise the device setting. */
+html.dark {
+    color-scheme: dark;
+    --c-background: 12 12 13; --c-surface: 12 12 13;
+    --c-surface-container-low: 24 24 26; --c-surface-container: 36 36 38; --c-surface-container-high: 44 44 46;
+    --c-tertiary-fixed-dim: 58 58 60; --c-primary: 235 235 240; --c-on-primary: 0 0 0;
+    --c-secondary: 255 214 10; --c-secondary-container: 255 214 10;
+    --c-on-surface: 242 242 247; --c-on-background: 242 242 247; --c-on-surface-variant: 174 174 178;
+    --c-outline: 142 142 147; --c-outline-variant: 72 72 74; --c-error: 255 105 97;
+    /* zinc flips so "dark text" becomes light text */
+    --c-zinc-50: 28 28 30; --c-zinc-100: 44 44 46; --c-zinc-200: 58 58 60; --c-zinc-300: 72 72 74;
+    --c-zinc-400: 124 124 128; --c-zinc-500: 152 152 157; --c-zinc-600: 174 174 178; --c-zinc-700: 209 209 214;
+    --c-zinc-800: 229 229 234; --c-zinc-900: 242 242 247; --c-zinc-950: 250 250 250;
+    --card: #1c1c1e;
+  }
+  /* Surfaces and hairlines. Scoped to .site so the landing/radio pages (own dark designs) and
+     colored card banners (.keep-light) are left alone. */
+  html.dark .site .bg-white:not(.keep-light .bg-white) { background-color: var(--card); }
+  html.dark .site .bg-white\/60 { background-color: rgb(28 28 30 / .6); }
+  html.dark .site .bg-white\/80 { background-color: rgb(28 28 30 / .8); }
+  html.dark .site .bg-white\/90 { background-color: rgb(18 18 20 / .9); }
+  html.dark .site .bg-black\/5, html.dark .site .bg-black\/\[\.04\] { background-color: rgb(255 255 255 / .08); }
+  html.dark .site .hover\:bg-black\/10:hover { background-color: rgb(255 255 255 / .14); }
+  html.dark .site .ring-black\/5 { --tw-ring-color: rgb(255 255 255 / .06); }
+  html.dark .site .ring-black\/10 { --tw-ring-color: rgb(255 255 255 / .1); }
+  html.dark .site .ring-black\/20, html.dark .site .hover\:ring-black\/20:hover { --tw-ring-color: rgb(255 255 255 / .2); }
+  html.dark .site .border-black\/5 { border-color: rgb(255 255 255 / .06); }
+  html.dark .site .border-black\/10 { border-color: rgb(255 255 255 / .1); }
+  /* Dark buttons become light buttons with dark text, like iOS */
+  html.dark .site a.bg-zinc-900.text-white, html.dark .site button.bg-zinc-900.text-white { color: #000; }
+  html.dark .site .liquid-glass { background: rgb(28 28 30 / .5); border-color: rgb(255 255 255 / .08); }
+  html.dark .site .radio-pill { background-image: none; background-color: rgb(255 159 10 / .14); color: #ffb340; }
+  html.dark .site img.invert-dark { filter: invert(1) hue-rotate(180deg); }
+
+/* ---------- iOS switch (light/dark), markup in _includes/theme-switch.html ---------- */
+.ios-switch { position: relative; width: 51px; height: 31px; border-radius: 9999px; background: #e9e9eb; flex-shrink: 0;
+  transition: background-color .3s ease; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .04); }
+.ios-switch .knob { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 9999px; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 3px 8px rgb(0 0 0 / .15), 0 1px 1px rgb(0 0 0 / .16);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), width .2s ease; }
+.ios-switch .knob .material-symbols-outlined { font-size: 16px; color: #ff9f0a; font-variation-settings: 'FILL' 1, 'wght' 500; }
+.ios-switch:active .knob { width: 31px; }
+.ios-switch[aria-checked="true"] { background: #34c759; }
+.ios-switch[aria-checked="true"] .knob { transform: translateX(20px); }
+.ios-switch[aria-checked="true"]:active .knob { transform: translateX(16px); }
+.ios-switch[aria-checked="true"] .knob .material-symbols-outlined { color: #5856d6; }

@@ -100,6 +100,16 @@ begin
       end
     end
     errors << "#{where}: app style needs an 'icon' image" if p["style"] == "app" && p["icon"].to_s.empty?
+    if p["scene"] && !File.exist?(File.join(ROOT, "_includes/scenes/#{p['scene']}.html"))
+      scenes = Dir[File.join(ROOT, "_includes/scenes/*.html")].map { |f| File.basename(f, ".html") }
+      errors << "#{where}: scene '#{p['scene']}' doesn't exist. Use one of: #{scenes.join(', ')}"
+    end
+    if p["space"] && p["space"] !~ %r{\A[\w.-]+/[\w.-]+\z}
+      errors << "#{where}: space should look like owner/space-name (no https://)"
+    end
+    if p["case_study"] && !(p["case_study"].is_a?(Hash) && (p["case_study"].keys - %w[problem approach result]).empty?)
+      errors << "#{where}: case_study can only have problem, approach and result"
+    end
     if p["source"] && p["source"] !~ %r{\Ahttps?://}
       errors << "#{where}: source should be a full link starting with https://"
     end
@@ -128,6 +138,25 @@ begin
   end
 rescue Psych::SyntaxError => e
   errors << "_data/profile.yml isn't valid YAML: #{e.message.lines.first.strip}"
+end
+
+# ---------- Radio ----------
+begin
+  radio = load_yaml(File.read(File.join(ROOT, "_data", "radio.yml"), encoding: "utf-8")) || {}
+  tracks = Array(radio["tracks"])
+  errors << "_data/radio.yml: add at least one track" if tracks.empty?
+  tracks.each_with_index do |t, i|
+    where = "_data/radio.yml track ##{i + 1} (#{t['title']})"
+    errors << "#{where}: missing title" if t["title"].to_s.strip.empty?
+    unless t["youtube"].to_s =~ /\A[\w-]{11}\z/
+      errors << "#{where}: youtube should be just the 11-character id (the part after watch?v=), not the whole link"
+    end
+    errors << "#{where}: length should look like 3:30" unless t["length"].to_s =~ /\A\d{1,3}:[0-5]\d\z/
+  end
+rescue Errno::ENOENT
+  errors << "_data/radio.yml is missing (the /radio/ page needs it)"
+rescue Psych::SyntaxError => e
+  errors << "_data/radio.yml isn't valid YAML: #{e.message.lines.first.strip}"
 end
 
 errors << "assets/resume.pdf is missing" unless File.exist?(File.join(ROOT, "assets", "resume.pdf"))

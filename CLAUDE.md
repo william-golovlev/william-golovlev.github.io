@@ -8,11 +8,13 @@ William Golovlev's personal site and blog. Jekyll on GitHub Pages, deployed from
 - The owner edits content through Pages CMS (`.pages.yml`) and a plain-English `README.md`. Keep both accurate when you change any content fields.
 
 ## How the site is built
-- **One layout for everything:** `_layouts/default.html`. It pulls in `_includes/head.html` (meta/SEO, fonts, Tailwind config, analytics), `nav.html` and `footer.html`.
+- **One layout for everything:** `_layouts/default.html`. It pulls in `_includes/head.html` (meta/SEO, fonts, stylesheet, dark-mode boot script, analytics), `nav.html` and `footer.html`.
   - `bare: true` in front matter skips the nav and footer (only the landing page uses it).
   - `body_class:` overrides the `<body>` classes.
 - Posts use `_layouts/post.html` (on top of default).
-- **Tailwind comes from the Play CDN** and its config is in `head.html` only. There's no build step. Page-specific CSS goes in a `<style>` block inside that page.
+- **Tailwind is prebuilt** into `assets/css/site.css` from `_tailwind/input.css` + `tailwind.config.js`. After adding new classes, run `npm install` (once) and `npm run css`. CI (`.github/workflows/css.yml`) also rebuilds and commits it on push, so a missed rebuild only delays styling. Never hand-edit `site.css`. Page-specific CSS goes in a `<style>` block inside that page.
+- **Dark mode:** `html.dark` (set before paint in `head.html` from the nav switch's saved choice, else the device setting). Colors are CSS variables, and zinc flips in dark, so `text-zinc-900` etc. just work. White surfaces, hairlines and dark buttons are remapped in `_tailwind/input.css`, scoped to `body.site` (not the landing page or radio). Add `keep-light` to a wrapper whose `bg-white` must stay white. Page-specific dark styles: `html.dark .thing { }` in that page's `<style>`.
+- **Radio** (`/radio/`, `radio/index.html`, playlist `_data/radio.yml`): standalone page, no site nav. Live = clock-synced position in the playlist. Linked from the nav pill, mobile menu, footer and About (#music), not from the landing page.
 - Default Tailwind border radii (`rounded-full` is a real pill). iOS-style corners are written explicitly, e.g. `rounded-[28px]`.
 
 ## Content is data
@@ -30,6 +32,8 @@ Don't hard-code content into HTML that belongs in these files.
 - `redirect_from:` in old posts keeps their old category-based URLs working. Don't remove it.
 - Allowed post categories live in **two** places: `_scripts/check_content.rb` and `.pages.yml`. Change both together.
 - New project styles: add a `{% when %}` branch in `project-card.html`, then add the style to `.pages.yml`, `check_content.rb` and the README table.
+- New Hugging Face scenes: add `_includes/scenes/<name>.html` (+ its CSS in `portfolio.html`), then add the name to the `scene` options in `.pages.yml`. The validator checks the file exists.
+- Check layouts at 360, 414, 768 and desktop. Phone-only clutter gets `hidden sm:…`.
 - Run `ruby _scripts/check_content.rb` and `bundle exec jekyll build` before you finish. CI (`.github/workflows/site-check.yml`) also runs html-proofer. It doesn't work on Windows (no libcurl), so rely on CI for that.
 - Only GitHub Pages whitelisted plugins work in production (see `_config.yml`).
 

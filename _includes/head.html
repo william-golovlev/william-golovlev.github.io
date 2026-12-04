@@ -1,6 +1,15 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#fdfbf7"/>
+<script>
+  /* Light/dark before first paint: the visitor's choice from the nav switch, else the device setting. */
+  (function () {
+    var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+    var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.querySelector('meta[name=theme-color]').content = dark ? '#0c0c0d' : '#fdfbf7';
+  })();
+</script>
 {% seo %}
 {% feed_meta %}
 <link rel="icon" type="image/png" href="{{ '/assets/will.png' | relative_url }}"/>
@@ -12,45 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
-<!-- Tailwind (Play CDN). This is the ONE shared config; every page gets it from here. -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
-<script>
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          "background": "#fdfbf7",
-          "surface": "#fdfbf7",
-          "surface-container-low": "#f5f3f3",
-          "surface-container": "#efeded",
-          "surface-container-high": "#e9e8e8",
-          "tertiary-fixed-dim": "#c6c6c6",
-          "primary": "#333333",
-          "on-primary": "#ffffff",
-          "secondary": "#705d00",
-          "secondary-container": "#fcd400",
-          "on-surface": "#1a1a1a",
-          "on-background": "#1a1a1a",
-          "on-surface-variant": "#444748",
-          "outline": "#747878",
-          "outline-variant": "#c4c7c7",
-          "error": "#ba1a1a",
-          "ink": "#1a1c1e"
-        },
-        fontFamily: {
-          headline: ["Plus Jakarta Sans", "sans-serif"],
-          body: ["Inter", "sans-serif"],
-          label: ["Inter", "sans-serif"],
-          mono: ["JetBrains Mono", "ui-monospace", "monospace"]
-        },
-        transitionTimingFunction: {
-          spring: "cubic-bezier(.2,.8,.2,1)"
-        }
-      }
-    }
-  }
-</script>
+<!-- Styles: prebuilt Tailwind (source: _tailwind/input.css + tailwind.config.js; `npm run css`, CI rebuilds on push).
+     The ?v= stamp busts the browser cache on every deploy. -->
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}"/>
 <style>
   body { font-family: 'Inter', sans-serif; line-height: 1.6; }
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }

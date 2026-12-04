@@ -31,21 +31,22 @@ links:
 experience:
   - title: AI Development Specialist
     company: RoadOne IntermodaLogistics
-    dates: 2026 – Present
+    dates: Aug 2026 – Present
     current: true
     highlights:
+      - Sole owner of AI initiatives for logistics operations, and the main technical contact for an external AI vendor (API integration requirements and data-sharing scope)
+      - Designing the data acquisition architecture with operations leadership, to capture the signals needed to train predictive models for dispatch and accounting
+      - Built a demo-stage ML.NET anomaly detection prototype on multi-variable dispatch data, kept on-premises so company data stays in-house
       - Won leadership buy-in for AI adoption after a year of research write-ups and live demos
-      - Built an on-premises ML.NET dispatch demo that keeps company data inside our own data center
-      - Own AI initiatives end to end, including system design, AI governance, stakeholder meetings and contractor management
     link: /blog/software-developer-to-ai-specialist/
     link_label: How I made the move
-  - title: Software Developer (Machine Learning)
+  - title: Software Developer
     company: RoadOne IntermodaLogistics
-    dates: Apr 2024 – 2026
+    dates: Apr 2024 – Aug 2026
     highlights:
-      - Architected and piloted an ML.NET predictive system for anomaly detection in dispatch data, to optimize trucking logistics and prevent revenue leakage
-      - Built an automated C# / SQL Server ingestion pipeline processing 5,000+ weekly records, eliminating manual validation for the accounting department
-      - Migrated five legacy VB.NET applications to C# for the company imaging suite and designed WinForms tools for dispatchers
+      - Eliminated 100% of manual validation for accounting with a C# / SQL Server ingestion pipeline processing 5,000+ weekly records
+      - Migrated five legacy VB.NET applications to C# and built WinForms tools for dispatcher data management
+      - Own the company imaging suite and IT support systems
   - title: AI Engineer Intern
     company: Nuubi
     dates: Sep 2023 – Dec 2023

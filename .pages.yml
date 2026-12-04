@@ -112,6 +112,24 @@ content:
       - name: writeup
         type: string
         description: "Optional blog post about it, e.g. /blog/fitxai-implementation/"
+      - name: space
+        type: string
+        description: "Hugging Face cards only: the Space id, e.g. william-ai-dev/fit-xai. Shows a live Running/Sleeping pill."
+      - name: scene
+        type: select
+        description: "Hugging Face cards only: animated banner instead of a screenshot. Leave empty for none."
+        options:
+          values: [rings, doc, chat]
+      - name: offline_note
+        type: string
+        description: "Fill in only if the demo is down on purpose, e.g. 'Demo paused · needs more CPU'. Replaces the live pill."
+      - name: case_study
+        type: object
+        description: "Optional. Adds a 'Case study' button. One or two honest sentences each. Use for your 2-3 best projects."
+        fields:
+          - { name: problem, type: text }
+          - { name: approach, type: text }
+          - { name: result, type: text }
       - name: source
         type: string
         description: "Optional link to the code, e.g. a GitHub repo. Shows a Source link."
@@ -216,3 +234,21 @@ content:
           - { name: issuer, type: string }
           - { name: year, type: string }
           - { name: credential_url, type: string, description: "Optional link to verify (Credly etc.)" }
+  - name: radio
+    label: Radio (Trillion FM)
+    type: file
+    path: _data/radio.yml
+    fields:
+      - { name: station, type: string, description: "Station name, shown on /radio/ and the About page" }
+      - { name: tagline, type: string, description: "Two short sentences, e.g. 'Chillout, Balearic and lounge. Always on.' The second one is shown in gold italics." }
+      - { name: artist, type: string }
+      - { name: artist_url, type: string }
+      - name: tracks
+        type: object
+        list: true
+        description: "Plays top to bottom, then loops. Everyone hears the same spot at the same time."
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: note, type: string, description: "e.g. Chillout mix" }
+          - { name: youtube, type: string, required: true, description: "The id from the YouTube link: youtube.com/watch?v=THIS_PART" }
+          - { name: length, type: string, required: true, description: "m:ss exactly as YouTube shows it, e.g. 3:30" }

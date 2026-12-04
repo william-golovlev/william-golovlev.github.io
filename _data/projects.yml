@@ -8,16 +8,47 @@
 #   pixel        Minecraft-style pixel art (SpigotMC plugins)
 #   plain        simple card with an emoji tile (use for anything else, e.g. GitHub repos)
 # featured: true makes the card full width (use for 1-2 projects max).
+# huggingface only:
+#   space: owner/space-name  -> shows a LIVE status pill (Running / Sleeping / offline)
+#   scene: rings | doc | chat -> animated illustration in the banner (files in _includes/scenes/)
+#   offline_note: "..."      -> always show this grey pill instead of the live status
 # category: one or more of ai, apps, games (used by the filter buttons).
 # accent: hex color for tags, hover glow and link color.
 # source: optional link to the code (shows a "Source" link).
+# case_study: optional; shows a "Case study" button that opens problem / approach / result.
+#   Keep each line to one or two sentences, and only claim what you can back up. Use it for your 2-3 best projects.
 # Screenshots: no field needed. Drop an image in assets/projects/screenshots/ named after the
 #   project (lowercase, dashes): fitxai.png, xai-doc-assistant.png, seed-oils-rag.png,
 #   rooted-remedies.png, synthzam.png, spellcombo.png. png/jpg/webp all work.
 
+- name: Rooted Remedies
+  style: app
+  featured: true
+  url: https://rooted-remedies.pages.dev/
+  link_label: Visit site
+  writeup: /blog/rooted/
+  icon: /assets/projects/rooted-remedies.webp
+  store_category: Health & Fitness
+  platforms:
+    - name: Android
+      status: live
+    - name: iOS
+      status: coming soon
+  accent: "#3f9a0e"
+  category: [apps]
+  tags: [Flutter, Firebase, Mobile]
+  description: >-
+    Natural remedies and wellness tips in a clean, simple mobile app. Built with Flutter and Firebase,
+    live on Google Play with iOS on the way.
+  case_study:
+    problem: Natural-remedy advice is scattered across blogs and forums, and hard to actually follow.
+    approach: A browsable library where every remedy has ingredients you can find locally, step-by-step instructions, and the traditional and scientific background. Bookmarks keep your favorites close. Built solo with Flutter and Firebase.
+    result: Shipped solo to Google Play. iOS is next.
+
 - name: FitXAI
   style: huggingface
-  featured: true
+  scene: rings
+  space: william-ai-dev/fit-xai
   url: https://huggingface.co/spaces/william-ai-dev/fit-xai
   link_label: Open Space
   host_label: Hugging Face Space
@@ -31,11 +62,18 @@
   description: >-
     A workout planner that explains itself. An ensemble model picks your plan, then SHAP shows
     which of your inputs drove each recommendation, so you're not just trusting a black box.
+  case_study:
+    problem: Fitness apps hand you a plan but never say why, so you can't tell if it fits you.
+    approach: A multi-output Random Forest predicts five parts of the plan together (split, training style, cardio, intensity, rest days) from eight inputs. SHAP then shows which inputs drove each choice, with one-hot features merged back into plain factors like "Equipment" or "Goal".
+    result: Live on Hugging Face. Every plan comes with the reasons behind it.
 
 - name: XAI Doc Assistant
   style: huggingface
+  scene: doc
+  space: william-ai-dev/xai-document-research
+  offline_note: Demo paused · needs more CPU than the free tier
   url: https://huggingface.co/spaces/william-ai-dev/xai-document-research
-  link_label: Open Space
+  link_label: View Space
   host_label: Hugging Face Space
   writeup: /blog/xai-architecture/
   emoji: "📚"
@@ -46,10 +84,12 @@
   tags: [RAG, Hybrid search, NLP]
   description: >-
     Research assistant for dense technical documents. Hybrid search finds the right passages,
-    and the explainability layer shows why they were picked.
+    and the explainability layer shows why they were picked. The write-up walks through the architecture.
 
 - name: Seed Oils RAG
   style: huggingface
+  scene: chat
+  space: william-ai-dev/Seed-Oil-Meta-Engine
   url: https://huggingface.co/spaces/william-ai-dev/Seed-Oil-Meta-Engine
   link_label: Open Space
   host_label: Hugging Face Space
@@ -65,24 +105,8 @@
     auto-merging retrieval keep context intact, and a similarity-score gate refuses to answer
     anything the studies don't support.
 
-- name: Rooted Remedies
-  style: app
-  url: https://rooted-remedies.pages.dev/
-  link_label: Visit site
-  writeup: /blog/rooted/
-  icon: /assets/projects/rooted-remedies.webp
-  store_category: Health & Fitness
-  platforms:
-    - name: Android
-      status: live
-    - name: iOS
-      status: coming soon
-  accent: "#3f9a0e"
-  category: [apps]
-  tags: [Flutter, Firebase, Mobile]
-  description: >-
-    Natural remedies and wellness tips in a clean, simple mobile app. Built with Flutter and Firebase.
-
+# NOTE (2026-12-04): SynthZam's backend doesn't work yet; it's kept for its looks. Fix the app or
+# remove this entry before pointing employers at it.
 - name: SynthZam
   style: neon
   url: https://trance-auditor.vercel.app/

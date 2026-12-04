@@ -91,9 +91,104 @@ description: "Projects by William Golovlev: explainable AI, RAG systems, audio M
   .shot-placeholder { position: relative; z-index: 1; border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px;
                       padding: 12px; margin-bottom: 20px; font-size: 12px; text-align: center; color: #555; background: rgba(255,255,255,.75); }
   .synth .shot-placeholder { color: #ccc; background: rgba(0,0,0,.4); }
+  /* ---- Hugging Face scenes (see _includes/scenes/) ---- */
+  .hf-banner.has-scene { height: 230px; padding: 0; }
+  .hf-banner.is-featured.has-scene { height: auto; min-height: 300px; }
+  .hf-badge { position: absolute; top: 12px; left: 12px; z-index: 2; }
+  .hf-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 9999px; background: #fff3d6; color: #8a5a00; }
+  .hf-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 9999px; background: rgba(0,0,0,.05); color: #666; }
+  .hf-status i { width: 7px; height: 7px; border-radius: 9999px; background: #bbb; }
+  .hf-status.running { background: rgba(52,199,89,.12); color: #1f7a38; } .hf-status.running i { background: #34c759; animation: pulse 2s infinite; }
+  .hf-status.sleeping { background: rgba(255,149,0,.12); color: #9a5a00; } .hf-status.sleeping i { background: #ff9500; }
+  .hf-status.offline { background: rgba(0,0,0,.05); color: #777; } .hf-status.offline i { background: #aeaeb2; }
+  .peek-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #555; padding: 4px 10px; border-radius: 9999px; background: rgba(0,0,0,.05); transition: background .2s, transform .2s; }
+  .peek-btn:hover { background: rgba(0,0,0,.1); } .peek-btn:active { transform: scale(.95); }
+
+  /* Rings (FitXAI) */
+  .scene-rings { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 26px;
+                 background: rgba(0,0,0,.82); box-shadow: 0 20px 40px -16px rgba(0,0,0,.5); }
+  .rings { width: 104px; height: 104px; transform: rotate(-90deg); flex-shrink: 0; }
+  .rings circle { fill: none; stroke-width: 11; stroke-linecap: round; }
+  .ring-bg { opacity: .2; }
+  .ring { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: ring-fill 1.4s cubic-bezier(.2,.8,.2,1) .3s forwards; }
+  .pcard:hover .ring { animation: ring-refill 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes ring-fill { to { stroke-dashoffset: calc(var(--len) * var(--to) / 100); } }
+  @keyframes ring-refill { 0% { stroke-dashoffset: var(--len); } 100% { stroke-dashoffset: calc(var(--len) * (var(--to) - 25) / 100); } }
+  .rings-legend i { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
+
+  /* Document (XAI Doc Assistant) */
+  .scene-doc { position: relative; z-index: 1; width: 78%; height: 100%; }
+  .doc-sheet { position: absolute; left: 6%; right: 18%; top: 34px; bottom: -14px; background: #fff; border-radius: 12px 12px 0 0; padding: 16px 16px 0;
+               box-shadow: 0 20px 40px -14px rgba(0,0,0,.45); transform: rotate(-2deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .pcard:hover .doc-sheet { transform: rotate(0deg) translateY(-6px); }
+  .doc-title { height: 9px; width: 55%; border-radius: 4px; background: #1c1c1e; margin-bottom: 12px; }
+  .doc-line { position: relative; height: 6px; border-radius: 3px; background: #e5e5ea; margin-bottom: 9px; overflow: hidden; }
+  .doc-line.hl::after { content: ""; position: absolute; inset: -2px 0; background: #ffd60a; border-radius: 3px; transform-origin: left; transform: scaleX(.0);
+                        animation: hl .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.4s + var(--d)); opacity: .85; }
+  .pcard:hover .doc-line.hl::after { animation: hl-again .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d); }
+  @keyframes hl { to { transform: scaleX(1); } }
+  @keyframes hl-again { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+  .doc-callout { position: absolute; right: -6%; top: 92px; width: 168px; padding: 9px 11px; border-radius: 14px; background: rgba(255,255,255,.95);
+                 box-shadow: 0 12px 28px -10px rgba(0,0,0,.4); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .pcard:hover .doc-callout { transform: translate(-4px,-6px); }
+  .doc-lens { position: absolute; left: 0; top: 16px; font-size: 34px !important; color: #fff; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .pcard:hover .doc-lens { transform: translate(40px, 50px); }
+
+  /* Chat (Seed Oils RAG) */
+  .scene-chat { position: relative; z-index: 1; width: 82%; display: flex; flex-direction: column; gap: 7px; padding-top: 18px; }
+  .bubble { max-width: 78%; padding: 8px 13px; border-radius: 18px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+  .bubble.me { align-self: flex-end; background: #007aff; color: #fff; border-bottom-right-radius: 6px; }
+  .bubble.them { align-self: flex-start; background: #e9e9eb; border-bottom-left-radius: 6px; }
+  .bubble.typing { display: flex; gap: 4px; padding: 11px 14px; }
+  .bubble.typing i { width: 7px; height: 7px; border-radius: 9999px; background: #8e8e93; animation: typing 1.2s infinite; }
+  .bubble.typing i:nth-child(2) { animation-delay: .15s; } .bubble.typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+  .sources { display: flex; flex-wrap: wrap; gap: 5px; }
+  .src { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 9999px; background: rgba(255,255,255,.88); color: #333;
+         opacity: 0; transform: translateY(6px); animation: src-in .5s cubic-bezier(.2,.8,.2,1) forwards; }
+  .src:nth-child(1) { animation-delay: .6s; } .src:nth-child(2) { animation-delay: .8s; } .src:nth-child(3) { animation-delay: 1s; }
+  @keyframes src-in { to { opacity: 1; transform: none; } }
+  .pcard:hover .bubble.me { transform: translateY(-2px); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+
+  /* Featured app (phone on the right) */
+  .phone-wrap.is-featured { margin: 0; height: 100%; min-height: 320px; padding-top: 34px; }
+  .phone-wrap.is-featured .phone { width: 200px; }
+
+  /* Preview sheet (iOS-style) */
+  #peek-sheet { border: 0; padding: 0; background: transparent; max-width: min(960px, 94vw); width: 100%; }
+  #peek-sheet::backdrop { background: rgba(0,0,0,.45); backdrop-filter: blur(6px); }
+  #peek-sheet[open] .sheet { animation: sheet-up .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
   /* iOS segmented control */
   .seg button { transition: color .2s, background .25s, box-shadow .25s; }
   .seg button[aria-pressed="true"] { background: #fff; color: #111; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.08); }
+  /* Case study disclosure (case_study: in _data/projects.yml) */
+  .case summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+    padding: 5px 12px; border-radius: 9999px; color: color-mix(in srgb, var(--accent) 80%, #000); background: color-mix(in srgb, var(--accent) 10%, transparent);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .case summary::-webkit-details-marker { display: none; }
+  .case summary:active { transform: scale(.96); }
+  .case .chev { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .case[open] .chev { transform: rotate(180deg); }
+  .case dl { margin-top: 12px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 6%, transparent); padding: 4px 14px; animation: case-in .4s cubic-bezier(.2,.8,.2,1); }
+  .case dl > div { padding: 10px 0; } .case dl > div + div { border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+  .case dt { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+  .case dd { font-size: 14px; line-height: 1.5; margin-top: 2px; opacity: .85; }
+  @keyframes case-in { from { opacity: 0; transform: translateY(-6px); } }
+  .synth .case summary { color: var(--accent); }
+  /* Dark mode (follows the device) */
+  html.dark .pcard { background: rgba(28,28,30,.82); box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 12px 32px -16px rgba(0,0,0,.6); }
+  html.dark .tag { color: color-mix(in srgb, var(--accent) 70%, #fff); background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  html.dark .hf-chip { background: rgba(255,204,0,.16); color: #ffd60a; }
+  html.dark .hf-status, html.dark .hf-status.offline { background: rgba(255,255,255,.08); color: #aeaeb2; }
+  html.dark .hf-status.running { background: rgba(48,209,88,.16); color: #30d158; }
+  html.dark .hf-status.sleeping { background: rgba(255,159,10,.16); color: #ff9f0a; }
+  html.dark .peek-btn { color: #d1d1d6; background: rgba(255,255,255,.08); }
+  html.dark .peek-btn:hover { background: rgba(255,255,255,.14); }
+  html.dark .shot-placeholder { color: #aeaeb2; background: rgba(255,255,255,.05); }
+  html.dark .shot-bar { background: #2c2c2e; }
+  html.dark .seg button[aria-pressed="true"] { background: #48484a; color: #fff; }
+  html.dark .case summary { color: color-mix(in srgb, var(--accent) 70%, #fff); background: color-mix(in srgb, var(--accent) 18%, transparent); }
 </style>
 
 <!-- Soft background blobs (the frosted cards blur these) -->
@@ -107,8 +202,8 @@ description: "Projects by William Golovlev: explainable AI, RAG systems, audio M
 <div class="max-w-5xl mx-auto px-6 md:px-8">
 
   <header class="mb-12">
-    <h1 class="text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter mb-6 leading-[1.1]">Portfolio</h1>
-    <p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl">
+    <h1 class="text-[2.75rem] sm:text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter mb-6 leading-[1.1]">Portfolio</h1>
+    <p class="text-lg md:text-xl text-on-surface-variant leading-relaxed max-w-2xl">
       Things I've built and shipped: explainable AI, retrieval systems, audio ML, a mobile app, and the Minecraft plugin that started it all. Most have a live demo and a write-up explaining how they work.
     </p>
   </header>
@@ -143,6 +238,52 @@ description: "Projects by William Golovlev: explainable AI, RAG systems, audio M
 </div>
 </main>
 
+
+<!-- Screenshot preview sheet (opened by "Preview" buttons) -->
+<dialog id="peek-sheet" aria-label="Project preview">
+  <div class="sheet rounded-[28px] bg-white p-3 shadow-2xl">
+    <div class="flex items-center justify-between px-3 py-2">
+      <span id="peek-title" class="font-headline font-bold"></span>
+      <button type="button" id="peek-close" class="rounded-full bg-black/5 hover:bg-black/10 w-8 h-8 grid place-items-center" aria-label="Close"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+    <img id="peek-img" alt="" class="w-full rounded-[20px]"/>
+  </div>
+</dialog>
+
+<script>
+  /* Live Hugging Face Space status (public API, CORS allowed for this site) */
+  (function () {
+    document.querySelectorAll('.hf-status[data-space]').forEach(function (el) {
+      var label = el.querySelector('span');
+      fetch('https://huggingface.co/api/spaces/' + el.dataset.space + '/runtime')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          var st = (d.stage || '').toUpperCase();
+          if (st === 'RUNNING') { el.classList.add('running'); label.textContent = 'Running'; }
+          else if (st === 'SLEEPING') { el.classList.add('sleeping'); label.textContent = 'Sleeping · wakes in ~1 min'; }
+          else if (st.indexOf('BUILD') === 0 || st === 'APP_STARTING') { el.classList.add('sleeping'); label.textContent = 'Starting up'; }
+          else { el.classList.add('offline'); label.textContent = el.dataset.note || 'Demo offline'; }
+        })
+        .catch(function () { el.remove(); });
+    });
+  })();
+  /* Preview sheet */
+  (function () {
+    var dlg = document.getElementById('peek-sheet');
+    if (!dlg || !dlg.showModal) return;
+    document.querySelectorAll('.peek-btn').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        document.getElementById('peek-img').src = b.dataset.shot;
+        document.getElementById('peek-img').alt = 'Screenshot of ' + b.dataset.title;
+        document.getElementById('peek-title').textContent = b.dataset.title;
+        dlg.showModal();
+      });
+    });
+    document.getElementById('peek-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
 <script>
   (function () {
     var buttons = document.querySelectorAll('.seg button');

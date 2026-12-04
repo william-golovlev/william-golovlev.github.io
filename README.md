@@ -19,13 +19,15 @@ Pages CMS is free. The forms only allow valid values (categories, card styles an
 ### Project card styles
 | style | Looks like | Use for |
 |---|---|---|
-| `huggingface` | emoji on a colorful gradient banner | Hugging Face Spaces |
+| `huggingface` | colorful banner; optional animated **scene** (rings, doc, chat) and a live Running/Sleeping pill from the **space** id | Hugging Face Spaces |
 | `app` | App Store listing with icon + GET button | mobile apps (upload a square icon) |
 | `neon` | dark card with a glowing waveform | web apps (Vercel etc.) |
 | `pixel` | Minecraft pixel art | Minecraft / SpigotMC plugins |
 | `plain` | simple emoji tile | anything else (GitHub repos, etc.) |
 
 Turn on **featured** to make a card full width. Use it for 1–2 projects.
+
+Demo down on purpose? Fill in **offline_note** (e.g. "Demo paused · needs more CPU") and it replaces the live pill.
 
 ### Project screenshots
 Drop an image into **`assets/projects/screenshots/`**, named after the project. It shows up on the card automatically, framed to match the card's style. No field to fill in.
@@ -44,6 +46,18 @@ Drop an image into **`assets/projects/screenshots/`**, named after the project. 
 - Show the app **doing something** (a result, an answer, a chart), not an empty start screen.
 - New project? The file name is its name in lowercase with dashes: "My Cool App" → `my-cool-app.png`.
 - Missing screenshots show a dashed placeholder only when you preview locally. The live site just leaves them out.
+
+### Radio (Trillion FM)
+Your music station lives at **/radio/**. Everyone who tunes in hears the same spot at the same time, like real radio.
+- **Add a track:** upload it to YouTube, then in Pages CMS open **Radio** → **tracks** → add one: the title, the id from the link (`youtube.com/watch?v=`**`THIS_PART`**) and the length exactly as YouTube shows it (e.g. `3:30`). The site check catches a pasted full link or a badly typed length.
+- Tracks play top to bottom, then loop. Station name, subtitle and tagline are in the same form.
+- Share `https://william-golovlev.github.io/radio/` with music people: it has no tech menu.
+
+### Case studies
+Any project can have a **case_study** (problem, approach, result). It shows as a "Case study" button on the card. Keep each part to one or two honest sentences.
+
+### Looks: dark mode and styles
+The site follows the visitor's phone/computer setting; the switch in the top bar lets them choose. The styles are one prebuilt file (`assets/css/site.css`). A robot ("Rebuild CSS" on the Actions tab) refreshes it automatically after every change, so you never need to touch it.
 
 ### Other common jobs
 - **Replace the resume:** on GitHub, open the `assets` folder, click *Add file → Upload files*, drop in a file named exactly `resume.pdf`, then commit.

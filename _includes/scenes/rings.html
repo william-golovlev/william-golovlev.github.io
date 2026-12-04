@@ -1,0 +1,21 @@
+{% comment %} FitXAI scene: iOS Fitness-style activity rings. Ring "fill" values are illustrative. Labels/chips match the app's real output fields. {% endcomment %}
+<div class="scene-rings" aria-hidden="true">
+  <svg viewBox="0 0 120 120" class="rings">
+    <circle class="ring-bg" cx="60" cy="60" r="50" stroke="#fa114f"/>
+    <circle class="ring" cx="60" cy="60" r="50" stroke="#fa114f" style="--len:314;--to:60"/>
+    <circle class="ring-bg" cx="60" cy="60" r="37" stroke="#a6ff00"/>
+    <circle class="ring" cx="60" cy="60" r="37" stroke="#a6ff00" style="--len:232;--to:75"/>
+    <circle class="ring-bg" cx="60" cy="60" r="24" stroke="#00f5ea"/>
+    <circle class="ring" cx="60" cy="60" r="24" stroke="#00f5ea" style="--len:151;--to:40"/>
+  </svg>
+  <div class="rings-legend">
+    <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1">Today's plan</div>
+    <div class="text-white font-headline font-bold text-lg leading-tight mb-2">Push · PPL split</div>
+    <div class="space-y-1 text-[11px] font-semibold">
+      <div class="flex items-center gap-2"><i style="background:#fa114f"></i><span class="text-white/80">Strength</span></div>
+      <div class="flex items-center gap-2"><i style="background:#a6ff00"></i><span class="text-white/80">Cardio · LISS</span></div>
+      <div class="flex items-center gap-2"><i style="background:#00f5ea"></i><span class="text-white/80">Recovery</span></div>
+    </div>
+    <div class="mt-3 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white/80">✦ Why? SHAP explains it</div>
+  </div>
+</div>

@@ -10,6 +10,7 @@
 {% assign external = true %}{% if p.url contains '://' %}{% else %}{% assign external = false %}{% endif %}
 {% capture main_link %}<a class="stretch" href="{% if external %}{{ p.url }}{% else %}{{ p.url | relative_url }}{% endif %}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.name }}</a>{% endcapture %}
 {% capture writeup %}{% if p.writeup %}<a class="above text-sm font-semibold opacity-70 hover:opacity-100 underline-offset-4 hover:underline" href="{{ p.writeup | relative_url }}">{% if p.featured %}Read the write-up{% else %}Write-up{% endif %}</a>{% endif %}{% endcapture %}
+{% capture casestudy %}{% if p.case_study %}<details class="case above mb-6"><summary><span class="material-symbols-outlined text-[18px]">auto_stories</span>Case study<span class="material-symbols-outlined chev text-[18px]">expand_more</span></summary><dl>{% for part in "problem,approach,result" | split: "," %}{% if p.case_study[part] %}<div><dt>{{ part | capitalize }}</dt><dd>{{ p.case_study[part] }}</dd></div>{% endif %}{% endfor %}</dl></details>{% endif %}{% endcapture %}
 {% capture tags %}{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endcapture %}
 {% capture go %}<span class="inline-flex items-center gap-1 text-sm font-semibold" style="color:{{ accent }}">{{ p.link_label | default: 'Open' }} <span class="material-symbols-outlined text-[18px] go go-ne">north_east</span></span>{% endcapture %}
 
@@ -23,38 +24,32 @@
 {% case p.style %}
 
 {% when 'huggingface' %}
+{% capture status %}{% if p.offline_note %}<span class="hf-status offline"><i></i><span>{{ p.offline_note }}</span></span>{% elsif p.space %}<span class="hf-status" data-space="{{ p.space }}"><i></i><span>Checking…</span></span>{% endif %}{% endcapture %}
+{% capture peek %}{% if shot and p.scene %}<button type="button" class="above peek-btn" data-shot="{{ shot | relative_url }}" data-title="{{ p.name | escape }}"><span class="material-symbols-outlined text-[16px]">visibility</span> Preview</button>{% endif %}{% endcapture %}
 <article class="pcard{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
   <div class="{% if p.featured %}grid md:grid-cols-[1fr_1.1fr]{% else %}flex flex-col flex-1{% endif %}">
-    <div class="hf-banner{% if p.featured %} is-featured{% endif %}{% if shot %} has-shot{% endif %}" style="background:linear-gradient(135deg,{{ p.gradient_from | default: '#ff9500' }},{{ p.gradient_to | default: '#ff2d55' }})">
-      {% if shot %}<span class="hf-badge">{{ p.emoji | default: '🤗' }}</span><div class="hf-shot">{{ frame }}</div>
+    <div class="hf-banner{% if p.featured %} is-featured{% endif %}{% if p.scene %} has-scene{% elsif shot %} has-shot{% endif %}" style="background:linear-gradient(135deg,{{ p.gradient_from | default: '#ff9500' }},{{ p.gradient_to | default: '#ff2d55' }})">
+      <span class="hf-badge">{{ p.emoji | default: '🤗' }}</span>
+      {% if p.scene %}{% capture scene_file %}scenes/{{ p.scene }}.html{% endcapture %}{% include {{ scene_file }} %}
+      {% elsif shot %}<div class="hf-shot">{{ frame }}</div>
       {% else %}<span class="hf-emoji">{{ p.emoji | default: '🤗' }}</span>{% if placeholder != '' %}<div class="absolute bottom-3 inset-x-6">{{ placeholder }}</div>{% endif %}{% endif %}
     </div>
     <div class="p-7{% if p.featured %} md:p-8{% endif %} flex flex-col flex-1">
-      <div class="flex items-center gap-2 mb-2 text-xs font-semibold text-zinc-500">
+      <div class="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold text-zinc-500">
         {% if p.featured %}<span class="font-bold uppercase tracking-wider" style="color:{{ accent }}">Featured</span><span class="text-zinc-300">·</span>{% endif %}
-        <span>🤗 {{ p.host_label | default: 'Hugging Face Space' }}</span>
+        <span class="hf-chip">🤗 {{ p.host_label | default: 'Hugging Face Space' }}</span>
+        {{ status }}
       </div>
       <h2 class="{% if p.featured %}text-2xl md:text-3xl font-extrabold{% else %}text-xl font-bold{% endif %} font-headline tracking-tight mb-2">{{ main_link }}</h2>
       <p class="{% if p.featured %}{% else %}text-sm {% endif %}text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
-      <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
-      <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+      <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>{{ casestudy }}
+      <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex items-center gap-4">{{ peek }}{{ writeup }}{{ source }}</span></div>
     </div>
   </div>
 </article>
 
 {% when 'app' %}
-<article class="pcard group{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
-  <div class="p-7 flex flex-col flex-1">
-    <div class="flex items-start gap-4 mb-5">
-      {% if p.icon %}<img src="{{ p.icon | relative_url }}" alt="{{ p.name }} app icon" width="88" height="88" class="tile tile-lg" loading="lazy"/>
-      {% else %}<div class="tile tile-lg text-4xl" style="background:{{ accent }}">{{ p.emoji | default: '📱' }}</div>{% endif %}
-      <div class="min-w-0 flex-1">
-        <h2 class="text-xl font-headline font-bold tracking-tight leading-tight">{{ main_link }}</h2>
-        <p class="text-sm text-zinc-500 mb-3">{{ p.store_category | default: 'App' }}</p>
-        <span class="inline-flex items-center rounded-full bg-[#007aff] px-5 py-1 text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true">GET</span>
-      </div>
-    </div>
-    {% if p.platforms %}
+{% capture platforms %}{% if p.platforms %}
     <div class="flex items-center gap-4 text-xs text-zinc-500 border-y border-black/5 py-3 mb-5">
       {% for pl in p.platforms %}
         {% if forloop.index > 1 %}<span class="h-3 w-px bg-black/10"></span>{% endif %}
@@ -66,11 +61,28 @@
         </span>
       {% endfor %}
     </div>
-    {% endif %}
-    {% if shot %}<div class="phone-wrap"><div class="phone"><img src="{{ shot | relative_url }}" alt="Screenshot of {{ p.name }}" loading="lazy"/></div></div>{% else %}{{ placeholder }}{% endif %}
-    <p class="text-sm text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
-    <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
-    <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+{% endif %}{% endcapture %}
+{% capture phone %}{% if shot %}<div class="phone-wrap{% if p.featured %} is-featured{% endif %}"><div class="phone"><img src="{{ shot | relative_url }}" alt="Screenshot of {{ p.name }}" loading="lazy"/></div></div>{% else %}{{ placeholder }}{% endif %}{% endcapture %}
+<article class="pcard group{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="{% if p.featured %}grid md:grid-cols-[1.15fr_1fr]{% else %}flex flex-col flex-1{% endif %}">
+    <div class="p-7{% if p.featured %} md:p-9{% endif %} flex flex-col flex-1">
+      {% if p.featured %}<span class="text-[11px] font-bold uppercase tracking-wider mb-4" style="color:{{ accent }}">Featured</span>{% endif %}
+      <div class="flex items-start gap-4 mb-5">
+        {% if p.icon %}<img src="{{ p.icon | relative_url }}" alt="{{ p.name }} app icon" width="88" height="88" class="tile tile-lg" loading="lazy"/>
+        {% else %}<div class="tile tile-lg text-4xl" style="background:{{ accent }}">{{ p.emoji | default: '📱' }}</div>{% endif %}
+        <div class="min-w-0 flex-1">
+          <h2 class="{% if p.featured %}text-2xl md:text-3xl font-extrabold{% else %}text-xl font-bold{% endif %} font-headline tracking-tight leading-tight">{{ main_link }}</h2>
+          <p class="text-sm text-zinc-500 mb-3">{{ p.store_category | default: 'App' }}</p>
+          <span class="inline-flex items-center rounded-full bg-[#007aff] px-5 py-1 text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true">GET</span>
+        </div>
+      </div>
+      {{ platforms }}
+      {% unless p.featured %}{{ phone }}{% endunless %}
+      <p class="{% if p.featured %}text-base{% else %}text-sm{% endif %} text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
+      <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>{{ casestudy }}
+      <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+    </div>
+    {% if p.featured %}<div class="relative">{{ phone }}</div>{% endif %}
   </div>
 </article>
 
@@ -90,7 +102,7 @@
     </div>
     {% if shot %}<div class="mb-5">{{ frame }}</div>{% else %}{{ placeholder }}{% endif %}
     <p class="text-sm text-white/75 leading-relaxed mb-5">{{ p.description }}</p>
-    <div class="flex flex-wrap gap-2 mb-6 font-mono uppercase">{{ tags }}</div>
+    <div class="flex flex-wrap gap-2 mb-6 font-mono uppercase">{{ tags }}</div>{{ casestudy }}
     <div class="mt-auto flex items-center justify-between gap-4 font-mono uppercase tracking-widest text-white/70">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
   </div>
 </article>
@@ -106,7 +118,7 @@
       <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-1" style="color:{{ accent }}"><span class="inline-block w-2 h-2" style="background:{{ accent }}"></span> {{ p.host_label | default: 'Minecraft plugin' }}</span>
       <h2 class="text-2xl font-headline font-extrabold tracking-tight mb-2" style="text-shadow:2px 2px 0 rgba(0,0,0,.08)">{{ main_link }}</h2>
       <p class="text-sm text-on-surface-variant leading-relaxed mb-4 max-w-xl">{{ p.description }}</p>
-      <div class="flex flex-wrap gap-2 mb-5">{{ tags }}</div>
+      <div class="flex flex-wrap gap-2 mb-5">{{ tags }}</div>{{ casestudy }}
       <div class="flex items-center gap-5 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
     </div>
     {% if shot %}<div class="{% if p.featured %}md:w-[38%]{% endif %} shrink-0">{{ frame }}</div>
@@ -122,7 +134,7 @@
     {% if p.host_label %}<span class="text-xs font-semibold text-zinc-500 mb-2">{{ p.host_label }}</span>{% endif %}
     <h2 class="text-xl font-headline font-bold tracking-tight mb-2">{{ main_link }}</h2>
     <p class="text-sm text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
-    <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
+    <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>{{ casestudy }}
     <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
   </div>
 </article>

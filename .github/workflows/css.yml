@@ -1,0 +1,39 @@
+# Rebuilds assets/css/site.css (Tailwind) whenever pages, posts or data change, and commits it
+# if it changed. This is what lets the site load one small CSS file instead of the Tailwind CDN,
+# without you ever running a build. Source: _tailwind/input.css + tailwind.config.js.
+# If it fails, the site still works with the last good site.css; new classes just won't style yet.
+
+name: Rebuild CSS
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "**.md", "**.yml", "**.svg", "_tailwind/**", "tailwind.config.js", "package*.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: css
+  cancel-in-progress: true
+
+jobs:
+  css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run css
+      - name: Commit site.css if it changed
+        run: |
+          if git diff --quiet -- assets/css/site.css; then echo "site.css is up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/css/site.css
+          git commit -m "Rebuild site.css"
+          git push
