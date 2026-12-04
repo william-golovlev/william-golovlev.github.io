@@ -11,48 +11,42 @@ redirect_from:
   - "/ai/ml/2026/01/14/ai-cheating.html"
 ---
 
-Last time I mentioned One-Hot Encoding and how to tell if your model actually works. Today let's talk about how models cheat—because they will, given any chance.
+[Last time]({% post_url 2026-01-13-nlp-pt-one4 %}) I covered embeddings and promised to get into how you tell if a model actually works. Short version: models cheat whenever you give them a chance. Here's how they do it and how to stop them.
 
-### One-Hot Encoding: The Simple Way
+### One-hot encoding: the simple way
 
-Last time I covered embeddings (the smart, multi-dimensional approach). Before that, we had one-hot encoding.
+Before embeddings, there was one-hot encoding. It's a giant checklist. Red, Blue, Green become `[1,0,0]`, `[0,1,0]`, `[0,0,1]`.
 
-Think of it as a giant checklist. Red, Blue, Green becomes `[1,0,0]`, `[0,1,0]`, `[0,0,1]`.
+It's simple, and it's dumb. Red is as different from Pink as it is from Tractor. No relationships, no nuance. And 10,000 categories means 10,000 columns, which gets expensive fast.
 
-It's simple but dumb. Red is as different from Pink as it is from Tractor. No relationships, no nuance. With 10,000 categories, you get 10,000 columns. Memory nightmare.
+It's fine for a handful of categories (say, a column with three possible values). For anything bigger, use embeddings.
 
-Use it for simple stuff. For anything complex, you want embeddings.
+### Stop splitting your data randomly
 
-### The Validation Trap: Stop Splitting Randomly
+This is where a lot of people mess up. You split data 80/20 into training and validation, and the default move is to shuffle randomly first.
 
-This is where everyone messes up. You split data 80-20 training/validation. Most people randomly shuffle.
+**Don't do that** with time series data (sales, stock prices, anything ordered by date).
 
-**Don't do that.**
+A random split lets the model cheat. It sees Tuesday, skips Wednesday, sees Thursday. When you ask it to predict Wednesday, it isn't predicting. It's interpolating between two days it already saw.
 
-If you have time series data (sales, stock prices), random splitting lets your model cheat. It sees Tuesday, skips Wednesday, sees Thursday. When asked to predict Wednesday? It's not predicting—it's interpolating because it saw Thursday's data.
+Split by time instead. Train on the first 18 months, validate on the last 6. Now the model has to predict a future it hasn't seen, which is the job you actually need it to do.
 
-Split chronologically instead. First 18 months train, last 6 months validate. Force the model to actually predict the future, not fill in gaps it already saw.
+### Accuracy lies
 
-### The One Metric Problem
+Everyone chases high accuracy. It feels good. But it can be badly misleading.
 
-Everyone chases high accuracy. It feels good. But accuracy lies.
+Say you build a detector for a disease that affects 1 in 1,000 people. A model that always answers "no disease" is 99.9% accurate. It also misses every sick person, which makes it useless.
 
-Build a disease detector for something affecting 1 in 1,000 people. A model that always says "no disease" is 99.9% accurate. Looks great on paper, completely useless in reality—it misses every sick person.
+So look at more than one number:
 
-#### Better Approaches
+- **Precision and recall.** Recall asks: of the real cases, how many did you catch? Precision asks: of the alarms you raised, how many were real? The "always no" model has a recall of zero, which exposes it immediately.
+- **Confusion matrix.** Shows exactly which classes the model mixes up.
+- **The eye test.** Pull up the rows it gets wrong and look for a pattern.
 
-Don't rely on accuracy alone:
+For forecasts, also plot predictions against actuals over time. If the model gets the overall trend wrong, a good average score won't save it.
 
-- **Precision/Recall**: Are you catching rare events? How many false alarms?
-- **Confusion Matrix**: Shows exactly where the model gets confused
-- **Eye Test**: Look at what it gets wrong. Any patterns?
+### The real lesson
 
-Also check if the model's predictions follow the right trends. Does it match the training data patterns?
+Training a model isn't just hitting run and watching the loss go down. It's setting up a test the model can't game. Give it a random split and a single metric, and it'll find the easiest path, which usually isn't real learning.
 
-### The Real Lesson
-
-Training models isn't just hitting run and watching loss decrease. It's about setting up fair tests the model can't cheat.
-
-Give a model random splits and one metric? It'll find the easiest path—which isn't real learning.
-
-It's like a student who memorizes a practice test. Ace it because they remember the questions. Give them the real test with different wording? Completely lost. They never understood the concepts, just memorized answers.
+It's like a student who memorizes the practice test. They ace it because they remember the questions. Give them the real exam with different wording and they're lost, because they never learned the material.

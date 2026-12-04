@@ -13,10 +13,10 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
     background: radial-gradient(circle at 50% 40%, #fff1c9, #ffd27a 40%, #ff9a5c 75%, transparent 76%); opacity: .55;
     transition: transform .8s cubic-bezier(.2,.8,.2,1); }
   .music-card:hover .music-sun { transform: translateY(-14px) scale(1.04); }
-  /* Jump chips */
-  .jump a { transition: background .2s, transform .2s; }
-  .jump a:hover { background: rgba(0,0,0,.08); } .jump a:active { transform: scale(.95); }
-  /* Scroll cue */
+  /* Scroll cue: pinned to the bottom of the screen until you reach the timeline */
+  .scroll-cue { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; translate: -50% 0;
+    transition: opacity .4s ease, translate .5s cubic-bezier(.2,.8,.2,1); }
+  .scroll-cue.gone { opacity: 0; translate: -50% 16px; pointer-events: none; }
   .scroll-cue span.material-symbols-outlined { animation: cue 1.8s cubic-bezier(.2,.8,.2,1) infinite; }
   @keyframes cue { 0%,100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(6px); opacity: 1; } }
   /* Timeline: line fills as you scroll, items fade/slide in (only when JS is on) */
@@ -49,23 +49,15 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
           </a>
         {% endfor %}
       </div>
-      <nav class="jump mt-8 flex flex-wrap items-center gap-2 text-sm" aria-label="Jump to section">
-        <span class="text-zinc-400 font-medium mr-1">Jump to</span>
-        <a href="#experience" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">🕒 Timeline</a>
-        <a href="#skills" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">🛠 Skills</a>
-        <a href="#education" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">🎓 Education</a>
-        <a href="#resume" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">📄 Resume</a>
-        <a href="#music" class="rounded-full bg-gradient-to-r from-[#ffedd5] to-[#fce7f3] px-3 py-1.5 font-semibold text-[#c2410c]">🎧 Music</a>
-      </nav>
     </div>
     <div class="lg:col-span-5 order-first lg:order-none">
       <div class="relative aspect-square w-28 sm:w-36 md:w-44 lg:w-full rounded-[28px] lg:rounded-[32px] overflow-hidden shadow-xl ring-1 ring-black/5">
         <img alt="William Golovlev" class="w-full h-full object-cover" src="{{ '/assets/pfp.png' | relative_url }}"/>
       </div>
     </div>
-    <a href="#experience" class="scroll-cue hidden lg:flex absolute bottom-0 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 hover:text-zinc-700 transition-colors">
+    <a href="#experience" id="scroll-cue" class="scroll-cue flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-xl ring-1 ring-black/5 shadow-lg pl-4 pr-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-600 hover:text-zinc-900 transition-colors">
       Timeline &amp; resume below
-      <span class="material-symbols-outlined">keyboard_arrow_down</span>
+      <span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
     </a>
   </section>
 
@@ -158,7 +150,7 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
         <div>
           <div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"><span class="w-1.5 h-1.5 rounded-full bg-[#ff453a]"></span>On air now</div>
           <h2 class="mt-3 text-3xl md:text-4xl font-headline font-extrabold tracking-tight">Off the clock, I make music.</h2>
-          <p class="mt-2 text-white/80 max-w-lg">Chillout and Balearic lounge with organic, acoustic textures. It plays around the clock on my own little radio station, {{ site.data.radio.station }}.</p>
+          <p class="mt-2 text-white/80 max-w-lg">Downtempo electronic music with organic, acoustic textures: Balearic, psychill, chillout trance and more. Tune in on my own little radio, {{ site.data.radio.name }}.</p>
         </div>
         <span class="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-white text-[#7c2d12] px-6 py-3 font-semibold shadow-lg group-hover:scale-105 transition-transform duration-300 ease-spring">
           <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">play_arrow</span> Tune in
@@ -173,6 +165,10 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
 <script>
   (function () {
     var items = document.querySelectorAll('.reveal');
+    // Hide the floating "Timeline & resume below" cue once the timeline is on screen (or you've scrolled past it)
+    var cue = document.getElementById('scroll-cue'), exp = document.getElementById('experience');
+    function cueCheck() { cue.classList.toggle('gone', exp.getBoundingClientRect().top < window.innerHeight * 0.85); }
+    cueCheck(); window.addEventListener('scroll', cueCheck, { passive: true }); window.addEventListener('resize', cueCheck);
     if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

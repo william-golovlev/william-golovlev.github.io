@@ -11,7 +11,7 @@ redirect_from:
   - "/ai/ml/2026/01/25/ai-loss-functions.html"
 ---
 
-In my last post, we looked at tensors and how they act as the memory of a machine learning model. Today, I want to talk about the "scorecard" that tells the model whether it's actually getting better or just guessing wildly. This is called the Loss Function.
+In my [last post]({% post_url 2026-01-25-tensors-explained %}) I covered tensors, the "memory" of a machine learning model. This one is about the scorecard that tells the model whether it's getting better or just guessing. That scorecard is the loss function.
 
 <div class="video-container">
   <iframe 
@@ -25,40 +25,42 @@ In my last post, we looked at tensors and how they act as the memory of a machin
   </iframe>
 </div>
 
-### The Dartboard Analogy
+### The dartboard analogy
 
-Imagine you're throwing darts at a board. You remember exactly how you threw the dart (the angle, the speed, the release), but there's one big problem: you don't know where the bullseye is.
+You're throwing darts. You remember exactly how you threw each one (angle, speed, release), but there's a catch: you can't see where the bullseye is.
 
-If you can't see the target, you can never get better. You might throw a dart and hit the wall, but without knowing how far you were from the center, you have no way to adjust your next throw. The loss is simply a single number that represents the distance between your guess and the perfect bullseye.
+You'll never improve that way. You hit the wall, but you don't know how far off you were, so you can't adjust the next throw. The loss fixes that. It's a single number for how far your throw landed from the bullseye.
 
-### Visualizing the Learning Process
+### Watching it learn
 
-To see this in action, I used the TensorFlow Playground, which is a great tool for visualizing how a model classifies data.
+To see this in action I used [TensorFlow Playground](https://playground.tensorflow.org/), which shows a model classifying points in real time.
 
-When you first start a model, it's neutral. It doesn't know which areas are "blue" and which are "orange." It usually starts with a "failing grade" of around 0.5 loss. As the model runs through "epochs" (which are just loops of training), you can see the colors on the screen becoming more crisp and defined. This means the loss is dropping, and the model is becoming more confident.
+A fresh model is neutral. It doesn't know which areas are "blue" and which are "orange," so it starts with a failing grade of around 0.5 loss. As it runs through epochs (loops over the training data), the colored regions on screen get sharper. That's the loss dropping as the model gets more confident.
 
-### The Problem with Learning Too Fast
+### Learning too fast
 
-You might think we should just set the "learning rate" to the maximum so the model learns instantly. However, if a model learns too fast, the math can become "explosive."
+You might think you should crank the learning rate to the max so the model learns instantly. Don't. If it learns too fast, the math blows up: the numbers get huge and stop making sense.
 
-The numbers start getting too large and stop making sense. It's better to start with a moderate learning rate so the model can smoothly find the right "shape" for the data rather than overshooting the target and crashing.
+A moderate learning rate lets the model settle into the right "shape" for the data instead of overshooting and crashing. If your loss suddenly jumps or turns into `NaN`, a too-high learning rate is the first thing to check.
 
-### How the Math Collapses
+### How it all collapses into one number
 
-As data travels through a neural network, it passes through different layers. I like to think of the weights in these layers as "radio knobs."
+Data passes through the network's layers, and each layer has weights. I think of those weights as radio knobs.
 
-The input data (like coordinates on a graph) gets multiplied and shifted by these knobs. Eventually, all that complex math collapses down into a single number: the loss.
+The input (say, coordinates on a graph) gets multiplied and shifted by those knobs. At the end, all of that gets boiled down to a single number, the loss. In my example:
 
-1. We take the model's prediction.
-2. We subtract the actual correct answer.
-3. We take the "absolute value" (because we only care how far off we were, not if we were too high or too low).
-4. We average those errors across all the data points to get one final score.
+1. Take the model's prediction.
+2. Subtract the correct answer.
+3. Take the absolute value, because we only care how far off we were, not whether we were too high or too low.
+4. Average those errors across all the data points.
 
-### The Rewind Button
+That recipe has a name: mean absolute error (MAE). Other loss functions square the error instead, but the idea is the same: one number, lower is better.
 
-Because tensors remember their history, we can hit a "rewind button" called `backward()`. This carries that error score back through every single operation and identifies which specific "knob" or weight was responsible for the mistake.
+### The rewind button
 
-In the next part of this series, we'll look at exactly how the model turns those knobs to fix itself and win the game of making perfect predictions.
+Because tensors remember their history, we can hit a rewind button called `backward()`. It carries the error back through every operation and works out how much each knob (weight) contributed to the mistake.
+
+[Next up]({% post_url 2026-01-26-ai-radio-knobs %}): how the model actually turns those knobs to fix itself.
 
 ---
 

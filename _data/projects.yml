@@ -15,8 +15,8 @@
 # category: one or more of ai, apps, games (used by the filter buttons).
 # accent: hex color for tags, hover glow and link color.
 # source: optional link to the code (shows a "Source" link).
-# case_study: optional; shows a "Case study" button that opens problem / approach / result.
-#   Keep each line to one or two sentences, and only claim what you can back up. Use it for your 2-3 best projects.
+# writeup: link to the blog post about it. Shows as "Case study" (with the screenshot shown at the top of that post).
+# Every card's main button says "Try it" (kept the same on purpose).
 # Screenshots: no field needed. Drop an image in assets/projects/screenshots/ named after the
 #   project (lowercase, dashes): fitxai.png, xai-doc-assistant.png, seed-oils-rag.png,
 #   rooted-remedies.png, synthzam.png, spellcombo.png. png/jpg/webp all work.
@@ -25,7 +25,6 @@
   style: app
   featured: true
   url: https://rooted-remedies.pages.dev/
-  link_label: Visit site
   writeup: /blog/rooted/
   icon: /assets/projects/rooted-remedies.webp
   store_category: Health & Fitness
@@ -40,17 +39,12 @@
   description: >-
     Natural remedies and wellness tips in a clean, simple mobile app. Built with Flutter and Firebase,
     live on Google Play with iOS on the way.
-  case_study:
-    problem: Natural-remedy advice is scattered across blogs and forums, and hard to actually follow.
-    approach: A browsable library where every remedy has ingredients you can find locally, step-by-step instructions, and the traditional and scientific background. Bookmarks keep your favorites close. Built solo with Flutter and Firebase.
-    result: Shipped solo to Google Play. iOS is next.
 
 - name: FitXAI
   style: huggingface
   scene: rings
   space: william-ai-dev/fit-xai
   url: https://huggingface.co/spaces/william-ai-dev/fit-xai
-  link_label: Open Space
   host_label: Hugging Face Space
   writeup: /blog/fitxai-implementation/
   emoji: "💪"
@@ -62,10 +56,6 @@
   description: >-
     A workout planner that explains itself. An ensemble model picks your plan, then SHAP shows
     which of your inputs drove each recommendation, so you're not just trusting a black box.
-  case_study:
-    problem: Fitness apps hand you a plan but never say why, so you can't tell if it fits you.
-    approach: A multi-output Random Forest predicts five parts of the plan together (split, training style, cardio, intensity, rest days) from eight inputs. SHAP then shows which inputs drove each choice, with one-hot features merged back into plain factors like "Equipment" or "Goal".
-    result: Live on Hugging Face. Every plan comes with the reasons behind it.
 
 - name: XAI Doc Assistant
   style: huggingface
@@ -73,7 +63,6 @@
   space: william-ai-dev/xai-document-research
   offline_note: Demo paused · needs more CPU than the free tier
   url: https://huggingface.co/spaces/william-ai-dev/xai-document-research
-  link_label: View Space
   host_label: Hugging Face Space
   writeup: /blog/xai-architecture/
   emoji: "📚"
@@ -91,7 +80,6 @@
   scene: chat
   space: william-ai-dev/Seed-Oil-Meta-Engine
   url: https://huggingface.co/spaces/william-ai-dev/Seed-Oil-Meta-Engine
-  link_label: Open Space
   host_label: Hugging Face Space
   writeup: /blog/hierarchical-rag/
   emoji: "🛢️"
@@ -110,7 +98,6 @@
 - name: SynthZam
   style: neon
   url: https://trance-auditor.vercel.app/
-  link_label: Launch app
   host_label: Vercel
   accent: "#00eab7"
   category: [ai, apps]
@@ -123,7 +110,6 @@
   style: pixel
   featured: true
   url: https://www.spigotmc.org/resources/spellcombo.117711/
-  link_label: View on SpigotMC
   host_label: SpigotMC plugin
   source: https://github.com/william-golovlev/MagicWandsPlugin
   accent: "#c46a00"

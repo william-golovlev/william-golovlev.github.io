@@ -47,14 +47,12 @@ Drop an image into **`assets/projects/screenshots/`**, named after the project. 
 - New project? The file name is its name in lowercase with dashes: "My Cool App" → `my-cool-app.png`.
 - Missing screenshots show a dashed placeholder only when you preview locally. The live site just leaves them out.
 
-### Radio (Trillion FM)
-Your music station lives at **/radio/**. Everyone who tunes in hears the same spot at the same time, like real radio.
-- **Add a track:** upload it to YouTube, then in Pages CMS open **Radio** → **tracks** → add one: the title, the id from the link (`youtube.com/watch?v=`**`THIS_PART`**) and the length exactly as YouTube shows it (e.g. `3:30`). The site check catches a pasted full link or a badly typed length.
-- Tracks play top to bottom, then loop. Station name, subtitle and tagline are in the same form.
-- Share `https://william-golovlev.github.io/radio/` with music people: it has no tech menu.
-
-### Case studies
-Any project can have a **case_study** (problem, approach, result). It shows as a "Case study" button on the card. Keep each part to one or two honest sentences.
+### Radio (Chillout FM)
+Your music lives at **/radio/**, with one station per style: Balearic, Psychill, Chillout Trance, Deep House and Velvet Lounge. Each has its own look. A station with no tracks shows "Coming soon" on the iPod.
+- **Add a track:** in Pages CMS open **Radio** → pick the station → **tracks** → add one. Give it a title and upload the **mp3** in the file field (it goes to `assets/radio/`). The YouTube id is optional and only adds a "watch" link.
+- Tracks play top to bottom and loop forever. The first time someone tunes in, it starts partway through a track, like real radio.
+- Link straight to one station: `https://william-golovlev.github.io/radio/#deep-house` (also `#balearic`, `#psychill`, `#chillout-trance`, `#velvet-lounge`).
+- Don't change a station's `id`; that's what picks its design. A new genre needs a new design in `radio/index.html` (ask a developer/AI).
 
 ### Looks: dark mode and styles
 The site follows the visitor's phone/computer setting; the switch in the top bar lets them choose. The styles are one prebuilt file (`assets/css/site.css`). A robot ("Rebuild CSS" on the Actions tab) refreshes it automatically after every change, so you never need to touch it.

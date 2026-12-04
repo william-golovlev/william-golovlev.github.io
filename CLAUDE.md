@@ -14,7 +14,8 @@ William Golovlev's personal site and blog. Jekyll on GitHub Pages, deployed from
 - Posts use `_layouts/post.html` (on top of default).
 - **Tailwind is prebuilt** into `assets/css/site.css` from `_tailwind/input.css` + `tailwind.config.js`. After adding new classes, run `npm install` (once) and `npm run css`. CI (`.github/workflows/css.yml`) also rebuilds and commits it on push, so a missed rebuild only delays styling. Never hand-edit `site.css`. Page-specific CSS goes in a `<style>` block inside that page.
 - **Dark mode:** `html.dark` (set before paint in `head.html` from the nav switch's saved choice, else the device setting). Colors are CSS variables, and zinc flips in dark, so `text-zinc-900` etc. just work. White surfaces, hairlines and dark buttons are remapped in `_tailwind/input.css`, scoped to `body.site` (not the landing page or radio). Add `keep-light` to a wrapper whose `bg-white` must stay white. Page-specific dark styles: `html.dark .thing { }` in that page's `<style>`.
-- **Radio** (`/radio/`, `radio/index.html`, playlist `_data/radio.yml`): standalone page, no site nav. Live = clock-synced position in the playlist. Linked from the nav pill, mobile menu, footer and About (#music), not from the landing page.
+- **Radio** (`/radio/`, `radio/index.html`, stations/playlists `_data/radio.yml`, audio `assets/radio/*.mp3`): standalone page, no site nav. Station looks are keyed by `id` (CSS + `{% case %}` scenes in the page; allowed ids also in `check_content.rb`). Audio-only `<audio>` (no YouTube embed). Linked from the nav pill, mobile menu, footer and About (#music), not from the landing page.
+- Project cards: one main link, always "Try it"; `writeup` shows as "Case study" (eye icon). The write-up post shows the project's screenshot (`_layouts/post.html`).
 - Default Tailwind border radii (`rounded-full` is a real pill). iOS-style corners are written explicitly, e.g. `rounded-[28px]`.
 
 ## Content is data

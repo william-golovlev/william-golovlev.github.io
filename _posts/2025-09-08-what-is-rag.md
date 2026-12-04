@@ -13,34 +13,36 @@ redirect_from:
 
 I'm planning to go deep on RAG in future posts, but here's the quick version to get you started.
 
-You've seen how models like GPT-4 can write code and answer questions. Impressive, but they have two huge problems: they hallucinate (make stuff up) and they're stuck in the past—no knowledge beyond their training date. 
+Models like GPT-4 can write code and answer questions, but they have two big problems: they hallucinate (make stuff up), and they're stuck in the past, with no knowledge beyond their training date.
 
-**RAG** fixes both problems.
+**RAG** helps with both.
 
 ### What RAG Actually Does
 
-Think of it this way: an LLM is a brilliant student who read every book in your library up to their training cutoff. RAG gives that student a library card and tells them to look up current info before answering.
+Picture an LLM as a brilliant student who read every book in the library up to their training cutoff. RAG hands that student a library card and says "look it up before you answer."
 
-RAG works in two steps:
+It works in two steps:
 
-1. **Search first:** When you ask something, it searches your documents or the web for relevant info
+1. **Search first:** when you ask something, the system searches your documents (or the web) for relevant passages.
 
-2. **Answer second:** It feeds that info to the LLM along with your question. Now the model has current data to work with
+2. **Answer second:** it passes those passages to the LLM along with your question, so the model answers from real, current data instead of memory.
 
-### Why This Matters
+Example: ask "what's our refund window?" and a RAG bot pulls the paragraph from your policy doc, then answers from that, instead of guessing.
 
-RAG is changing what's possible with AI:
+### Why It's Worth Using
 
-- **More accurate** - Give the model facts, it hallucinates less. Critical for business use.
+- **More accurate.** Give the model the facts and it hallucinates less. That matters a lot for business use.
 
-- **Current info** - LLMs are stuck at their training cutoff, RAG connects to today's data. News, stock prices, whatever.
+- **Current info.** The model is frozen at its training cutoff; RAG connects it to today's data. News, stock prices, whatever you index.
 
-- **Transparent** - RAG can show you its sources. You can verify what it's saying.
+- **Transparent.** RAG can show its sources, so you can check what it's saying.
 
-- **Cheap to customize** - Want an AI that knows your products? Connect it to your docs instead of retraining (which costs thousands).
+- **Cheap to customize.** Want an AI that knows your products? Point it at your docs instead of retraining a model (which costs thousands).
+
+RAG isn't magic, though: if the search step pulls the wrong passages, the answer will be wrong too. Retrieval quality is most of the work.
 
 ### Real World RAG
 
-Companies are building RAG systems now: customer service bots that actually know company policies, medical tools that read the latest research papers, legal assistants that reference case law.
+Companies are already shipping it: customer service bots that actually know company policy, medical tools that read the latest research, legal assistants that reference case law.
 
-RAG grounds LLMs in reality. Makes them factual instead of fictional. If you want to work in AI, understanding RAG is pretty much mandatory at this point.
+If you want to work in AI, RAG is one of the first things worth understanding.
