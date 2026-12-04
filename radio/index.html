@@ -1,0 +1,349 @@
+---
+layout: default
+bare: true
+permalink: /radio/
+title: Trillion FM · Chillout radio
+description: Chillout, Balearic and lounge music by WilliamTrillion, playing live around the clock. Tune in.
+body_class: "radio font-body antialiased text-white"
+image: https://i.ytimg.com/vi/B1lTzeN2yx0/hqdefault.jpg
+---
+{% comment %}
+  The radio. Standalone on purpose (no tech nav), so /radio/ can be shared with music people.
+  Look: 2000s chillout compilation (Ibiza sunset, soft bokeh, thin lowercase type, spinning CD)
+  with Apple accents (click-wheel controls, Dynamic Island "on air" pill, volume HUD).
+  Playlist: _data/radio.yml. "Live" = everyone hears the same spot, computed from the clock
+  (seconds since EPOCH, modulo the playlist length). Audio comes from YouTube embeds, which
+  must stay visible (YouTube's rules), hence the video window.
+{% endcomment %}
+{% assign r = site.data.radio %}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@200;300;500&display=swap" rel="stylesheet"/>
+<style>
+  body.radio { background: #160f22; min-height: 100svh; overflow-x: hidden; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  .thin { font-family: 'Jost', 'Inter', sans-serif; font-weight: 200; text-transform: lowercase; }
+
+  /* ---- Ibiza sunset, soft focus ---- */
+  .scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .sky { position: absolute; inset: 0 0 34% 0;
+    background: linear-gradient(180deg, #1d1433 0%, #3a2150 24%, #6e2f58 46%, #b9505d 66%, #ec8a5e 84%, #f9c27c 100%);
+    background-size: 100% 130%; animation: sky 40s ease-in-out infinite alternate; }
+  @keyframes sky { from { background-position: 0 0; } to { background-position: 0 100%; } }
+  .sun { position: absolute; left: 50%; bottom: 34%; width: min(70vw, 480px); aspect-ratio: 1; translate: -50% 50%; border-radius: 9999px;
+    background: radial-gradient(circle at 50% 40%, #fff4d6 0%, #ffd884 36%, #ffa063 70%, #ff7a64 100%);
+    box-shadow: 0 0 140px 50px rgba(255,160,100,.45), 0 0 320px 140px rgba(255,110,90,.22); filter: blur(1.5px);
+    animation: breathe 9s ease-in-out infinite; }
+  .playing .sun { animation-duration: 4.5s; }
+  @keyframes breathe { 50% { scale: 1.04; filter: blur(1.5px) brightness(1.08); } }
+  .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+    background: linear-gradient(180deg, #6a3a5c 0%, #33244a 35%, #18122a 100%); }
+  .sea::before { content: ""; position: absolute; left: 50%; top: 0; width: min(46vw, 300px); height: 80%; translate: -50% 0;
+    background: repeating-linear-gradient(180deg, rgba(255,205,140,.55) 0 3px, transparent 3px 11px);
+    -webkit-mask: radial-gradient(50% 100% at 50% 0%, #000 30%, transparent 75%); mask: radial-gradient(50% 100% at 50% 0%, #000 30%, transparent 75%);
+    animation: shimmer 3.5s ease-in-out infinite alternate; }
+  @keyframes shimmer { from { transform: scaleX(.85); opacity: .7; } to { transform: scaleX(1.1); opacity: 1; } }
+  .sea::after { content: ""; position: absolute; inset: 0; opacity: .22;
+    background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(255,255,255,.18) 14px 15px);
+    -webkit-mask: linear-gradient(transparent, #000 20%); mask: linear-gradient(transparent, #000 20%); }
+  /* 2000s lens bokeh drifting across the haze */
+  .bokeh i { position: absolute; border-radius: 9999px; filter: blur(2px); mix-blend-mode: screen; opacity: .35;
+    background: radial-gradient(circle, rgba(255,230,190,.9), rgba(255,180,140,.25) 60%, transparent 70%);
+    animation: drift 26s ease-in-out infinite alternate; }
+  .bokeh i:nth-child(1) { width: 90px; height: 90px; left: 8%; top: 22%; }
+  .bokeh i:nth-child(2) { width: 46px; height: 46px; left: 78%; top: 16%; animation-duration: 19s; }
+  .bokeh i:nth-child(3) { width: 140px; height: 140px; left: 70%; top: 48%; opacity: .2; animation-duration: 31s; }
+  .bokeh i:nth-child(4) { width: 30px; height: 30px; left: 24%; top: 58%; animation-duration: 17s; }
+  .bokeh i:nth-child(5) { width: 64px; height: 64px; left: 46%; top: 10%; opacity: .22; animation-duration: 23s; }
+  @keyframes drift { to { transform: translate(40px, -30px) scale(1.15); } }
+  .grain { position: absolute; inset: -50%; opacity: .1; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ---- Glass + iOS accents ---- */
+  .velvet { background: rgba(28, 18, 38, .5); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%);
+    border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 80px -20px rgba(10,5,20,.7); }
+  .island { background: #000; box-shadow: 0 8px 24px -8px rgba(0,0,0,.6); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .island .dot { width: 7px; height: 7px; border-radius: 9999px; background: #ff453a; animation: rec 1.8s infinite; }
+  @keyframes rec { 70% { box-shadow: 0 0 0 6px rgba(255,69,58,0); } 0% { box-shadow: 0 0 0 0 rgba(255,69,58,.7); } }
+  .mini-eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
+  .playing .mini-eq { display: flex; }
+  .mini-eq i { width: 2px; border-radius: 1px; background: #30d158; animation: eq .9s ease-in-out infinite alternate; }
+  .mini-eq i:nth-child(2) { animation-delay: -.3s; } .mini-eq i:nth-child(3) { animation-delay: -.6s; }
+  @keyframes eq { 0% { height: 25%; } 50% { height: 100%; } 100% { height: 45%; } }
+
+  .window { position: relative; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; }
+  .window #yt, .window iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .poster { position: absolute; inset: 0; transition: opacity .8s ease; }
+  .poster img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) sepia(.15); }
+  .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,190,120,.12), rgba(20,10,30,.5)); }
+  .tuned .poster { opacity: 0; }
+
+  /* Spinning CD, label = the track's thumbnail */
+  .cd { width: 58px; height: 58px; border-radius: 9999px; flex-shrink: 0; position: relative;
+    background: conic-gradient(from 0deg, #d9dde3, #f6e7ff, #c8f2ff, #fff6c9, #ffd3e6, #d9dde3, #e9fff2, #d9dde3);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 6px 16px -6px rgba(0,0,0,.6);
+    animation: spin 3.2s linear infinite; animation-play-state: paused; }
+  .playing .cd { animation-play-state: running; }
+  .cd::before { content: ""; position: absolute; inset: 17px; border-radius: 9999px; background: var(--label) center/cover; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  .cd::after { content: ""; position: absolute; inset: 26px; border-radius: 9999px; background: #1c1226; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .bar { height: 4px; border-radius: 9999px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #ffd884, #ff8a5b); transition: width 1s linear; }
+
+  /* Click wheel (2000s Apple). Center = play/pause, MENU = tracklist, sides = volume */
+  .wheel { position: relative; width: 168px; height: 168px; border-radius: 9999px; flex-shrink: 0; user-select: none;
+    background: radial-gradient(circle at 50% 30%, #ffffff, #e9e7ec 70%, #d9d6de);
+    box-shadow: inset 0 1px 1px #fff, inset 0 -2px 6px rgba(0,0,0,.12), 0 14px 30px -12px rgba(0,0,0,.55); }
+  .wheel button { position: absolute; display: grid; place-items: center; color: #7d7a85; transition: color .2s, transform .2s; }
+  .wheel button:hover { color: #3c3a42; } .wheel button:active { transform: scale(.88); }
+  .wheel .menu { top: 10px; left: 50%; translate: -50% 0; font: 700 11px/1 'Inter', sans-serif; letter-spacing: .12em; padding: 6px 10px; }
+  .wheel .left { left: 8px; top: 50%; translate: 0 -50%; padding: 8px; }
+  .wheel .right { right: 8px; top: 50%; translate: 0 -50%; padding: 8px; }
+  .wheel .down { bottom: 10px; left: 50%; translate: -50% 0; padding: 6px; }
+  .wheel .material-symbols-outlined { font-size: 20px; font-variation-settings: 'FILL' 1, 'wght' 500; }
+  .wheel .center { inset: 50% auto auto 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 9999px; color: #1c1226;
+    background: radial-gradient(circle at 50% 35%, #ffffff, #efedf2); box-shadow: inset 0 -2px 4px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.25); }
+  .wheel .center .material-symbols-outlined { font-size: 30px; }
+  .playing .wheel .center { box-shadow: inset 0 -2px 4px rgba(0,0,0,.08), 0 0 0 3px rgba(255,160,100,.55), 0 0 24px rgba(255,160,100,.6); }
+
+  /* iOS volume HUD */
+  .hud { position: fixed; left: 50%; top: 22px; translate: -50% -200%; opacity: 0; z-index: 50; transition: translate .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .hud.show { translate: -50% 0; opacity: 1; }
+  .hud .track { width: 120px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .hud .track span { display: block; height: 100%; background: #fff; border-radius: inherit; transition: width .2s; }
+
+  .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  #tracklist-box { transition: opacity .35s, transform .35s cubic-bezier(.2,.8,.2,1); }
+  #tracklist-box.closed { opacity: 0; transform: translateY(-8px); pointer-events: none; height: 0; overflow: hidden; margin: 0; }
+</style>
+
+<div class="scene" aria-hidden="true">
+  <div class="sky"></div><div class="sun"></div><div class="sea"></div>
+  <div class="bokeh"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain"></div>
+</div>
+
+<div class="hud velvet rounded-full px-4 py-2.5 flex items-center gap-3" id="hud" aria-hidden="true">
+  <span class="material-symbols-outlined text-[18px]" id="hud-icon" style="font-variation-settings:'FILL' 1">volume_up</span>
+  <span class="track"><span id="hud-level"></span></span>
+</div>
+
+<div id="station" class="relative z-10 min-h-[100svh] flex flex-col">
+  <header class="relative flex items-center justify-between px-5 sm:px-8 pt-5 sm:pt-6">
+    <a href="{{ '/radio/' | relative_url }}" class="thin text-2xl sm:text-3xl tracking-[0.18em]">{{ r.station }}</a>
+    <!-- Dynamic Island style "on air" pill -->
+    <div class="island hidden sm:flex absolute left-1/2 -translate-x-1/2 top-5 sm:top-6 items-center gap-2.5 rounded-full pl-3 pr-3.5 py-2 text-[11px] font-semibold">
+      <span class="dot"></span><span>On air</span><span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <button id="share" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition px-3.5 py-2 text-xs font-semibold">
+      <span class="material-symbols-outlined text-[18px]">ios_share</span><span id="share-label">Share</span>
+    </button>
+  </header>
+
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-8">
+    <div class="text-center mb-6 sm:mb-8 rise">
+      <div class="thin text-sm sm:text-base tracking-[0.35em] text-white/80">{{ r.volume | default: 'Chillout Sessions' }}</div>
+      <h1 class="serif text-[2.5rem] sm:text-6xl leading-[1.02] mt-3 text-white drop-shadow-[0_2px_20px_rgba(80,20,60,.5)]">{{ r.tagline | split: '.' | first }}.<br/><span class="italic text-[#ffdcac]">{{ r.tagline | split: '. ' | last }}</span></h1>
+      <p class="mt-3 text-sm text-white/70"><span id="vibe">Golden hour</span> · <span id="clock">&nbsp;</span></p>
+    </div>
+
+    <section class="velvet w-full max-w-md rounded-[30px] p-4 sm:p-5 rise" style="animation-delay:.12s" aria-label="Player">
+      <div class="window">
+        <div id="yt"></div>
+        <div class="poster"><img id="poster-img" alt="" src="https://i.ytimg.com/vi/{{ r.tracks.first.youtube }}/hqdefault.jpg"/></div>
+      </div>
+
+      <div class="px-1 pt-4">
+        <div class="flex items-center gap-3.5">
+          <span class="cd" id="cd" style="--label:url(https://i.ytimg.com/vi/{{ r.tracks.first.youtube }}/default.jpg)" aria-hidden="true"></span>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffb98a]">Now playing</div>
+            <div id="np-title" class="serif text-[1.6rem] leading-tight truncate">{{ r.tracks.first.title }}</div>
+            <div class="text-sm text-white/60 truncate"><a href="{{ r.artist_url }}" target="_blank" rel="noopener" class="hover:text-white">{{ r.artist }}</a> · <span id="np-note">{{ r.tracks.first.note }}</span></div>
+          </div>
+        </div>
+
+        <div class="mt-4 bar"><span id="progress"></span></div>
+        <div class="mt-1.5 flex justify-between text-[11px] font-medium text-white/50 tabular-nums">
+          <span id="t-now">0:00</span>
+          <span class="text-[#ff6b60] font-bold tracking-widest">● LIVE</span>
+          <span id="t-left">-0:00</span>
+        </div>
+
+        <div class="mt-5 flex flex-col items-center gap-3">
+          <div class="wheel" role="group" aria-label="Controls">
+            <button type="button" class="menu" id="w-menu" aria-label="Show or hide the tracklist">MENU</button>
+            <button type="button" class="left" id="w-voldown" aria-label="Volume down"><span class="material-symbols-outlined">fast_rewind</span></button>
+            <button type="button" class="right" id="w-volup" aria-label="Volume up"><span class="material-symbols-outlined">fast_forward</span></button>
+            <button type="button" class="down" id="w-play2" aria-hidden="true" tabindex="-1"><span class="material-symbols-outlined" style="font-size:16px">play_pause</span></button>
+            <button type="button" class="center" id="tune" aria-label="Tune in"><span class="material-symbols-outlined" id="tune-icon">play_arrow</span></button>
+          </div>
+          <div class="text-center">
+            <div id="status" class="text-sm font-semibold">Tune in</div>
+            <div class="text-xs text-white/50">Joins the stream live, like real radio. ⏪ ⏩ change the volume.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracklist-box" class="w-full max-w-md mt-5 rise" style="animation-delay:.24s" aria-label="Tracklist">
+      <div class="velvet rounded-[24px] px-5 py-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="thin text-base tracking-[0.25em] text-white/80">tracklist</h2>
+          <span class="text-[11px] text-white/40">{{ r.tracks.size }} track{% if r.tracks.size != 1 %}s{% endif %} · more soon</span>
+        </div>
+        <ol id="tracklist" class="divide-y divide-white/10">
+          {% for t in r.tracks %}
+          <li class="flex items-center gap-3 py-2.5" data-i="{{ forloop.index0 }}">
+            <span class="w-5 text-xs text-white/40 tabular-nums">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="flex-1 min-w-0 truncate text-sm"><span class="font-semibold">{{ t.title }}</span> <span class="text-white/50">· {{ t.note }}</span></span>
+            <span class="text-xs text-white/40 tabular-nums">{{ t.length }}</span>
+            <a href="https://www.youtube.com/watch?v={{ t.youtube }}" target="_blank" rel="noopener" class="text-white/50 hover:text-white" aria-label="Open {{ t.title }} on YouTube"><span class="material-symbols-outlined text-[18px]">open_in_new</span></a>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-5 pb-6 text-center text-[11px] text-white/45">
+    Music by {{ r.artist }} · <a href="{{ '/' | relative_url }}" class="hover:text-white/80">William Golovlev</a>
+  </footer>
+</div>
+
+<noscript><p class="relative z-10 text-center pb-8"><a class="underline" href="https://www.youtube.com/watch?v={{ r.tracks.first.youtube }}">Listen on YouTube</a></p></noscript>
+
+<script>
+(function () {
+  var TRACKS = [{% for t in r.tracks %}{ id: {{ t.youtube | jsonify }}, title: {{ t.title | jsonify }}, note: {{ t.note | jsonify }}, len: {{ t.length | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}];
+  TRACKS.forEach(function (t) { var p = String(t.len).split(':'); t.sec = (+p[0]) * 60 + (+p[1] || 0); });
+  var TOTAL = TRACKS.reduce(function (a, t) { return a + t.sec; }, 0);
+  var EPOCH = Date.UTC(2026, 0, 1) / 1000; // the station "went on air" here; never change it
+
+  var $ = function (id) { return document.getElementById(id); };
+  var body = document.body, player = null, ready = false, listening = false, pending = false, shown = -1;
+  var vol = 80; try { vol = +(localStorage.getItem('radio-vol') || 80); } catch (e) {}
+
+  function live() {
+    var t = ((Date.now() / 1000 - EPOCH) % TOTAL + TOTAL) % TOTAL;
+    for (var i = 0; i < TRACKS.length; i++) { if (t < TRACKS[i].sec) return { i: i, off: t }; t -= TRACKS[i].sec; }
+    return { i: 0, off: 0 };
+  }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function vibe(h) {
+    if (h < 5) return 'After hours';
+    if (h < 10) return 'Morning coffee';
+    if (h < 16) return 'Afternoon drift';
+    if (h < 20) return 'Golden hour';
+    return 'Late lounge';
+  }
+
+  function tick() {
+    var c = live(), tr = TRACKS[c.i];
+    if (shown !== c.i) {
+      shown = c.i;
+      $('np-title').textContent = tr.title; $('np-note').textContent = tr.note;
+      $('poster-img').src = 'https://i.ytimg.com/vi/' + tr.id + '/hqdefault.jpg';
+      $('cd').style.setProperty('--label', 'url(https://i.ytimg.com/vi/' + tr.id + '/default.jpg)');
+      [].forEach.call(document.querySelectorAll('#tracklist li'), function (li) { li.classList.toggle('text-[#ffd884]', +li.dataset.i === c.i); });
+    }
+    $('progress').style.width = (c.off / tr.sec * 100).toFixed(2) + '%';
+    $('t-now').textContent = fmt(c.off);
+    $('t-left').textContent = '-' + fmt(tr.sec - c.off);
+
+    if (listening && ready) {
+      var data = player.getVideoData && player.getVideoData();
+      var st = player.getPlayerState();
+      if (!data || data.video_id !== tr.id || st === YT.PlayerState.ENDED) {
+        player.loadVideoById({ videoId: tr.id, startSeconds: c.off });
+      } else if (st === YT.PlayerState.PLAYING && Math.abs(player.getCurrentTime() - c.off) > 5) {
+        player.seekTo(c.off, true); // stay in sync with everyone else
+      }
+    }
+  }
+
+  function clock() {
+    var d = new Date();
+    $('vibe').textContent = vibe(d.getHours());
+    $('clock').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' where you are';
+  }
+
+  function setUI(state) {
+    var on = state === 'playing';
+    body.classList.toggle('playing', on);
+    $('station').classList.toggle('tuned', state !== 'idle');
+    $('tune-icon').textContent = on ? 'pause' : 'play_arrow';
+    $('tune').setAttribute('aria-label', on ? 'Pause' : 'Tune in');
+    $('status').textContent = { idle: 'Tune in', loading: 'Tuning in…', playing: "You're listening live", paused: 'Paused · press play to rejoin live', blocked: 'Press play once more' }[state];
+  }
+
+  function tuneIn() {
+    listening = true;
+    if (!ready) { pending = true; setUI('loading'); return; }
+    var c = live(), tr = TRACKS[c.i];
+    var data = player.getVideoData && player.getVideoData();
+    if (!data || data.video_id !== tr.id) player.loadVideoById({ videoId: tr.id, startSeconds: c.off });
+    else { player.seekTo(c.off, true); player.playVideo(); }
+    player.unMute(); player.setVolume(vol);
+    setUI('loading');
+    setTimeout(function () { if (listening && player.getPlayerState() !== YT.PlayerState.PLAYING) setUI('blocked'); }, 4000);
+  }
+  function toggle() {
+    if (listening && body.classList.contains('playing')) { listening = false; player.pauseVideo(); setUI('paused'); }
+    else tuneIn();
+  }
+
+  var hudTimer;
+  function setVol(v) {
+    vol = Math.max(0, Math.min(100, v));
+    try { localStorage.setItem('radio-vol', vol); } catch (e) {}
+    if (ready) { player.setVolume(vol); if (vol > 0) player.unMute(); }
+    $('hud-level').style.width = vol + '%';
+    $('hud-icon').textContent = vol === 0 ? 'volume_off' : vol < 50 ? 'volume_down' : 'volume_up';
+    $('hud').classList.add('show'); clearTimeout(hudTimer);
+    hudTimer = setTimeout(function () { $('hud').classList.remove('show'); }, 1400);
+  }
+
+  $('tune').addEventListener('click', toggle);
+  $('w-play2').addEventListener('click', toggle);
+  $('w-volup').addEventListener('click', function () { setVol(vol + 10); });
+  $('w-voldown').addEventListener('click', function () { setVol(vol - 10); });
+  $('w-menu').addEventListener('click', function () { $('tracklist-box').classList.toggle('closed'); });
+
+  $('share').addEventListener('click', function () {
+    var data = { title: document.title, text: 'Chillout radio, always on', url: location.href.split('#')[0] };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    navigator.clipboard && navigator.clipboard.writeText(data.url).then(function () {
+      $('share-label').textContent = 'Link copied'; setTimeout(function () { $('share-label').textContent = 'Share'; }, 2000);
+    });
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    var c = live();
+    player = new YT.Player('yt', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: TRACKS[c.i].id,
+      playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, start: Math.floor(c.off) },
+      events: {
+        onReady: function () { ready = true; if (pending) { pending = false; tuneIn(); } },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING) { if (listening) setUI('playing'); else player.pauseVideo(); }
+          else if (e.data === YT.PlayerState.PAUSED && listening) { listening = false; setUI('paused'); }
+          else if (e.data === YT.PlayerState.ENDED) tick();
+        },
+        onError: function () { $('status').innerHTML = 'Player blocked. <a class="underline" href="https://www.youtube.com/watch?v=' + TRACKS[live().i].id + '">Listen on YouTube</a>'; }
+      }
+    });
+  };
+  var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+
+  clock(); tick();
+  setInterval(tick, 1000); setInterval(clock, 30000);
+  document.addEventListener('keydown', function (e) {
+    if (e.target !== document.body) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setVol(vol + 10); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setVol(vol - 10); }
+  });
+})();
+</script>

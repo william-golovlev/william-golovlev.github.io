@@ -17,6 +17,7 @@ body_class: "font-body text-on-surface antialiased min-h-screen relative bg-back
       radial-gradient(at 50% 0%, hsla(225,39%,30%,0.1) 0, transparent 50%),
       radial-gradient(at 100% 0%, hsla(339,49%,30%,0.1) 0, transparent 50%);
   }
+  html.dark body.landing { background-color: #0c0c0d; }
   .liquid-glass-dark {
     background: rgba(26, 28, 30, 0.55);
     backdrop-filter: blur(20px) saturate(160%);
@@ -27,38 +28,37 @@ body_class: "font-body text-on-surface antialiased min-h-screen relative bg-back
 </style>
 
 <!-- Pill nav -->
-<nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 md:px-6 py-2 md:py-3 rounded-full liquid-glass-dark flex items-center gap-4 md:gap-7">
-  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.2em] uppercase transition-colors" href="{{ '/blog/' | relative_url }}">Articles</a>
-  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.2em] uppercase transition-colors" href="{{ '/portfolio.html' | relative_url }}">Portfolio</a>
-  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.2em] uppercase transition-colors" href="{{ '/about.html' | relative_url }}">About</a>
-  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.2em] uppercase transition-colors" href="{{ '/contact.html' | relative_url }}">Contact</a>
-  <a href="{{ '/about.html' | relative_url }}" aria-label="About William"><img alt="" class="w-6 h-6 md:w-8 md:h-8 rounded-full border border-white/20 object-cover shadow-lg" src="{{ '/assets/pfp.png' | relative_url }}"/></a>
+<nav class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)] pl-4 pr-2 sm:px-6 py-2 md:py-3 rounded-full liquid-glass-dark flex items-center gap-3 sm:gap-5 md:gap-7 whitespace-nowrap">
+  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors" href="{{ '/blog/' | relative_url }}">Articles</a>
+  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors" href="{{ '/portfolio.html' | relative_url }}">Portfolio</a>
+  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors" href="{{ '/about.html' | relative_url }}">About</a>
+  <a class="text-white/60 hover:text-white text-[10px] md:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors" href="{{ '/contact.html' | relative_url }}">Contact</a>
+  <a href="{{ '/about.html' | relative_url }}" aria-label="About William" class="shrink-0"><img alt="" class="block w-7 h-7 md:w-8 md:h-8 min-w-[1.75rem] rounded-full border border-white/20 object-cover shadow-lg" src="{{ '/assets/pfp.png' | relative_url }}"/></a>
 </nav>
 
-<main class="min-h-screen w-full flex items-center justify-center p-6 pt-28 relative z-10">
-  <section class="max-w-xl w-full text-center flex flex-col items-center gap-10 p-10 md:p-12 rounded-[2.5rem] liquid-glass-dark">
+<main class="min-h-[100svh] w-full flex items-center justify-center px-4 sm:px-6 pt-20 pb-8 sm:pt-28 relative z-10">
+  <section class="max-w-xl w-full text-center flex flex-col items-center gap-7 sm:gap-10 px-6 py-8 sm:p-10 md:p-12 rounded-[2rem] sm:rounded-[2.5rem] liquid-glass-dark">
     <div class="relative group">
       <div class="absolute inset-0 bg-white/10 blur-2xl rounded-full scale-150 group-hover:scale-110 transition-transform duration-700"></div>
-      <img alt="" class="relative w-28 h-28 md:w-32 md:h-32 object-contain drop-shadow-2xl brightness-110" src="{{ '/assets/will.png' | relative_url }}"/>
+      <img alt="" class="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-2xl brightness-110" src="{{ '/assets/will.png' | relative_url }}"/>
     </div>
 
-    <div class="space-y-5">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tighter text-white font-headline">William Golovlev</h1>
+    <div class="space-y-4 sm:space-y-5">
+      <h1 class="text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl font-extrabold tracking-tighter text-white font-headline">William Golovlev</h1>
       <p class="text-xs font-semibold uppercase tracking-[0.3em] text-white/60">{{ me.current_role }}</p>
       <div class="w-12 h-px bg-white/20 mx-auto"></div>
       <p class="text-base md:text-lg text-white/75 leading-relaxed max-w-sm mx-auto">{{ me.headline }}</p>
     </div>
 
-    <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <a class="group relative flex items-center justify-center py-4 text-sm font-bold tracking-[0.2em] uppercase text-ink bg-white hover:bg-[#f2f2f2] active:scale-[.98] transition-all duration-300 rounded-2xl overflow-hidden" href="{{ '/blog/' | relative_url }}">
-        <span class="relative z-10">Read articles</span>
+    <div class="w-full">
+      <a class="group relative flex items-center justify-center w-full py-4 sm:py-5 text-sm font-bold tracking-[0.25em] uppercase text-ink bg-white hover:bg-[#f2f2f2] active:scale-[.98] transition-all duration-300 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(255,255,255,0.1)]" href="{{ '/blog/' | relative_url }}">
+        <span class="relative z-10">Enter Archive</span>
         <span class="absolute inset-0 bg-gradient-to-r from-white/0 via-black/5 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></span>
       </a>
-      <a class="flex items-center justify-center py-4 text-sm font-bold tracking-[0.2em] uppercase text-white bg-white/10 hover:bg-white/20 active:scale-[.98] ring-1 ring-white/15 transition-all duration-300 rounded-2xl" href="{{ '/portfolio.html' | relative_url }}">See projects</a>
     </div>
 
     {% if latest %}
-    <a href="{{ latest.url | relative_url }}" class="group w-full flex items-center gap-3 rounded-2xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 px-4 py-3 text-left transition-colors">
+    <a href="{{ latest.url | relative_url }}" class="group w-full hidden sm:flex items-center gap-3 rounded-2xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 px-4 py-3 text-left transition-colors">
       <span class="shrink-0 rounded-full bg-[#34c759]/20 text-[#7ee29a] text-[10px] font-bold uppercase tracking-widest px-2 py-0.5">Latest</span>
       <span class="text-sm text-white/80 truncate">{{ latest.title }}</span>
       <span class="material-symbols-outlined text-white/50 text-[18px] ml-auto group-hover:translate-x-1 transition-transform">arrow_forward</span>

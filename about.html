@@ -5,42 +5,78 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
 ---
 {% comment %} All content comes from _data/profile.yml. Edit that, not this file. {% endcomment %}
 {% assign me = site.data.profile %}
+<style>
+  html { scroll-behavior: smooth; }
+  .about-section { scroll-margin-top: 96px; }
+  .music-card { background: linear-gradient(160deg, #2c1d43 0%, #5a2a4f 40%, #a8475a 72%, #e7795c 100%); box-shadow: 0 24px 60px -24px rgba(168,71,90,.7); }
+  .music-sun { position: absolute; right: -40px; bottom: -110px; width: 260px; height: 260px; border-radius: 9999px;
+    background: radial-gradient(circle at 50% 40%, #fff1c9, #ffd27a 40%, #ff9a5c 75%, transparent 76%); opacity: .55;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .music-card:hover .music-sun { transform: translateY(-14px) scale(1.04); }
+  /* Jump chips */
+  .jump a { transition: background .2s, transform .2s; }
+  .jump a:hover { background: rgba(0,0,0,.08); } .jump a:active { transform: scale(.95); }
+  /* Scroll cue */
+  .scroll-cue span.material-symbols-outlined { animation: cue 1.8s cubic-bezier(.2,.8,.2,1) infinite; }
+  @keyframes cue { 0%,100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(6px); opacity: 1; } }
+  /* Timeline: line fills as you scroll, items fade/slide in (only when JS is on) */
+  .timeline { position: relative; }
+  .timeline-fill { position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: linear-gradient(#34c759, #007aff); border-radius: 2px; }
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .timeline .dot { transform: scale(.3); transition: transform .5s cubic-bezier(.34,1.56,.64,1) .15s; }
+  .js .timeline .in .dot { transform: scale(1); }
+</style>
+<script>document.documentElement.classList.add('js');</script>
 <main class="min-h-screen pt-32 pb-24">
 <div class="max-w-5xl mx-auto px-6 md:px-8">
 
   <!-- Intro -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+  <section class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16 lg:min-h-[calc(100svh-11rem)]">
     <div class="lg:col-span-7">
-      <span class="inline-flex items-center gap-2 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold text-zinc-600 mb-6">
+      <span class="inline-flex items-center gap-2 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold text-zinc-600 mb-5 lg:mb-6">
         <span class="w-2 h-2 rounded-full bg-[#34c759]"></span> {{ me.current_role }} · {{ me.current_company }}
       </span>
-      <h1 class="text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter mb-6 leading-[1.05]">William Golovlev</h1>
-      <p class="text-xl text-on-surface font-medium leading-snug mb-5">{{ me.headline }}</p>
-      <p class="text-lg text-on-surface-variant leading-relaxed mb-8">{{ me.bio }}</p>
-      <div class="flex flex-wrap gap-3">
+      <h1 class="text-[2.75rem] sm:text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter mb-6 leading-[1.05]">William Golovlev</h1>
+      <p class="text-lg md:text-xl text-on-surface font-medium leading-snug mb-5">{{ me.headline }}</p>
+      <p class="text-base md:text-lg text-on-surface-variant leading-relaxed mb-8">{{ me.bio }}</p>
+      <div class="flex flex-wrap gap-2 sm:gap-3">
         {% for l in me.links %}
           {% assign ext = false %}{% if l.url contains ':' %}{% assign ext = true %}{% endif %}
           <a href="{% if ext %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}" {% if ext or l.url contains '.pdf' %}target="_blank" rel="noopener me"{% endif %}
-             class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all active:scale-95 {% if forloop.first %}bg-zinc-900 text-white hover:bg-zinc-700{% else %}bg-white ring-1 ring-black/10 text-zinc-800 hover:ring-black/20{% endif %}">
+             class="inline-flex items-center gap-2 rounded-full px-3.5 py-2 sm:px-4 text-sm font-semibold transition-all active:scale-95 {% if forloop.first %}bg-zinc-900 text-white hover:bg-zinc-700{% else %}bg-white ring-1 ring-black/10 text-zinc-800 hover:ring-black/20{% endif %}">
             <span class="material-symbols-outlined text-[18px]">{{ l.icon | default: 'link' }}</span>{{ l.label }}
           </a>
         {% endfor %}
       </div>
+      <nav class="jump mt-8 flex flex-wrap items-center gap-2 text-sm" aria-label="Jump to section">
+        <span class="text-zinc-400 font-medium mr-1">Jump to</span>
+        <a href="#experience" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">🕒 Timeline</a>
+        <a href="#skills" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">🛠 Skills</a>
+        <a href="#education" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">🎓 Education</a>
+        <a href="#resume" class="rounded-full bg-black/[.04] px-3 py-1.5 font-semibold text-zinc-700">📄 Resume</a>
+        <a href="#music" class="rounded-full bg-gradient-to-r from-[#ffedd5] to-[#fce7f3] px-3 py-1.5 font-semibold text-[#c2410c]">🎧 Music</a>
+      </nav>
     </div>
-    <div class="lg:col-span-5">
-      <div class="relative aspect-square rounded-[32px] overflow-hidden shadow-xl ring-1 ring-black/5">
+    <div class="lg:col-span-5 order-first lg:order-none">
+      <div class="relative aspect-square w-28 sm:w-36 md:w-44 lg:w-full rounded-[28px] lg:rounded-[32px] overflow-hidden shadow-xl ring-1 ring-black/5">
         <img alt="William Golovlev" class="w-full h-full object-cover" src="{{ '/assets/pfp.png' | relative_url }}"/>
       </div>
     </div>
+    <a href="#experience" class="scroll-cue hidden lg:flex absolute bottom-0 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 hover:text-zinc-700 transition-colors">
+      Timeline &amp; resume below
+      <span class="material-symbols-outlined">keyboard_arrow_down</span>
+    </a>
   </section>
 
   <!-- Experience -->
-  <section class="mb-20">
+  <section id="experience" class="about-section mb-20">
     <h2 class="text-3xl font-headline font-bold text-on-surface mb-10">Experience</h2>
-    <ol class="relative border-l border-black/10 ml-2 space-y-10">
+    <ol class="timeline border-l border-black/10 ml-2 space-y-10">
+      <span class="timeline-fill" aria-hidden="true"></span>
       {% for job in me.experience %}
-      <li class="pl-8 relative">
-        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ring-background {% if job.current %}bg-[#34c759]{% else %}bg-zinc-300{% endif %}"></span>
+      <li class="pl-8 relative reveal">
+        <span class="dot absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ring-background {% if job.current %}bg-[#34c759]{% else %}bg-zinc-300{% endif %}"></span>
         <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-2">
           <h3 class="text-xl font-bold">{{ job.title }} <span class="font-normal text-zinc-500">· {{ job.company }}</span></h3>
           <span class="text-sm font-semibold text-zinc-500 tabular-nums">{{ job.dates }}</span>
@@ -57,7 +93,7 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
   </section>
 
   <!-- Education -->
-  <section class="mb-20">
+  <section id="education" class="about-section reveal mb-20">
     <h2 class="text-3xl font-headline font-bold text-on-surface mb-10">Education</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {% for e in me.education %}
@@ -70,7 +106,7 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
   </section>
 
   <!-- Skills -->
-  <section class="mb-20">
+  <section id="skills" class="about-section reveal mb-20">
     <h2 class="text-3xl font-headline font-bold text-on-surface mb-10">Skills</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {% for g in me.skills %}
@@ -85,7 +121,7 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
   </section>
 
   <!-- Certifications -->
-  <section class="mb-20">
+  <section id="certifications" class="about-section reveal mb-20">
     <h2 class="text-3xl font-headline font-bold text-on-surface mb-10">Certifications</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {% for c in me.certifications %}
@@ -101,18 +137,54 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
   </section>
 
   <!-- Resume -->
-  <section>
-    <div class="rounded-[28px] bg-zinc-900 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+  <section id="resume" class="about-section reveal">
+    <div class="keep-light rounded-[28px] bg-[#18181b] dark:ring-1 dark:ring-white/10 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
       <div>
         <h2 class="text-2xl font-headline font-bold mb-1">Resume</h2>
         <p class="text-white/60">Download the PDF, or read it below.</p>
       </div>
-      <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-white text-zinc-900 px-6 py-3 font-semibold hover:bg-zinc-200 active:scale-95 transition-all">
+      <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-white text-[#18181b] px-6 py-3 font-semibold hover:bg-[#e4e4e7] active:scale-95 transition-all">
         <span class="material-symbols-outlined text-[18px]">download</span> Download PDF
       </a>
     </div>
     <iframe src="{{ '/assets/resume.pdf' | relative_url }}" loading="lazy" class="hidden md:block w-full h-[800px] rounded-[24px] ring-1 ring-black/5 bg-white" title="William Golovlev resume"></iframe>
   </section>
 
+  <!-- Off the clock: links to the radio (/radio/, playlist in _data/radio.yml) -->
+  <section id="music" class="about-section reveal mt-20">
+    <a href="{{ '/radio/' | relative_url }}" class="music-card group relative block overflow-hidden rounded-[28px] p-8 md:p-10 text-white active:scale-[.99] transition-transform duration-300 ease-spring">
+      <span class="music-sun" aria-hidden="true"></span>
+      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"><span class="w-1.5 h-1.5 rounded-full bg-[#ff453a]"></span>On air now</div>
+          <h2 class="mt-3 text-3xl md:text-4xl font-headline font-extrabold tracking-tight">Off the clock, I make music.</h2>
+          <p class="mt-2 text-white/80 max-w-lg">Chillout and Balearic lounge with organic, acoustic textures. It plays around the clock on my own little radio station, {{ site.data.radio.station }}.</p>
+        </div>
+        <span class="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-white text-[#7c2d12] px-6 py-3 font-semibold shadow-lg group-hover:scale-105 transition-transform duration-300 ease-spring">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">play_arrow</span> Tune in
+        </span>
+      </div>
+    </a>
+  </section>
+
 </div>
 </main>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    // Timeline line fills with scroll progress
+    var tl = document.querySelector('.timeline'), fill = document.querySelector('.timeline-fill');
+    function update() {
+      var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
+      fill.style.height = (p * r.height) + 'px';
+    }
+    window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+  })();
+</script>

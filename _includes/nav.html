@@ -16,6 +16,11 @@
            class="{% if is_active %}text-zinc-900 border-b-2 border-zinc-900 pb-0.5{% else %}text-zinc-500 hover:text-zinc-900{% endif %} transition-colors duration-300"
            {% if is_active %}aria-current="page"{% endif %}>{{ parts[0] }}</a>
       {% endfor %}
+      {% include theme-switch.html %}
+      <a href="{{ '/radio/' | relative_url }}" class="radio-pill group relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[#c2410c] bg-gradient-to-r from-[#ffedd5] to-[#fce7f3] hover:from-[#fed7aa] hover:to-[#fbcfe8] active:scale-95 transition-all duration-300 ease-spring" title="Trillion FM: chillout radio by William">
+        <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-[#ff453a] animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-[#ff453a]"></span></span>
+        Radio
+      </a>
       <a href="https://linkedin.com/in/william-golovlev" target="_blank" rel="noopener"
          class="bg-zinc-900 hover:bg-zinc-700 active:scale-95 transition-all duration-300 ease-spring text-white px-5 py-2 rounded-full text-sm font-semibold">
         Connect
@@ -37,6 +42,8 @@
     {% assign parts = link | split: "|" %}
     <a href="{{ parts[1] | relative_url }}" class="text-3xl font-headline font-bold text-zinc-900">{{ parts[0] }}</a>
   {% endfor %}
+  <div class="flex items-center gap-3 text-lg font-headline font-bold text-zinc-900">Dark mode {% include theme-switch.html %}</div>
+  <a href="{{ '/radio/' | relative_url }}" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ffedd5] to-[#fce7f3] px-5 py-2 text-lg font-headline font-bold text-[#c2410c]"><span class="w-2 h-2 rounded-full bg-[#ff453a]"></span>Radio · chillout, live</a>
   <a href="https://linkedin.com/in/william-golovlev" target="_blank" rel="noopener" class="mt-4 bg-zinc-900 text-white px-8 py-3 rounded-full font-semibold">Connect on LinkedIn</a>
 </div>
 <script>
@@ -61,5 +68,32 @@
     openBtn.addEventListener('click', open);
     closeBtn.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.classList.contains('hidden')) close(); });
+  })();
+
+  // Light/dark switches (desktop nav + mobile menu). Saves the choice; until then, follows the device.
+  (function () {
+    var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var switches = document.querySelectorAll('.theme-switch');
+    function paint() {
+      var dark = root.classList.contains('dark');
+      [].forEach.call(switches, function (b) {
+        b.setAttribute('aria-checked', dark ? 'true' : 'false');
+        b.querySelector('.material-symbols-outlined').textContent = dark ? 'dark_mode' : 'light_mode';
+      });
+      document.querySelector('meta[name=theme-color]').content = dark ? '#0c0c0d' : '#fdfbf7';
+    }
+    function set(dark, save) {
+      root.classList.toggle('dark', dark);
+      if (save) { try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {} }
+      paint();
+    }
+    [].forEach.call(switches, function (b) {
+      b.addEventListener('click', function () { set(!root.classList.contains('dark'), true); });
+    });
+    mq.addEventListener && mq.addEventListener('change', function (e) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) set(e.matches, false);
+    });
+    paint();
   })();
 </script>

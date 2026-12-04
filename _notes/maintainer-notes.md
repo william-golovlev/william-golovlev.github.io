@@ -12,7 +12,9 @@ Last updated: 2026-12-04
 | `about.html` | Built entirely from `_data/profile.yml`. |
 | `contact.html`, `404.html` | Static pages on the default layout. |
 | `_layouts/default.html` | The only real layout. `post.html` sits on top of it. |
-| `_includes/head.html` | `{% seo %}`, feed meta, fonts, the single Tailwind config, GA4 (production only). |
+| `_includes/head.html` | `{% seo %}`, feed meta, fonts, `assets/css/site.css`, dark-mode boot script, GA4 (production only). |
+| `_tailwind/input.css`, `tailwind.config.js` | Source of `assets/css/site.css`: color tokens, dark-mode remaps, iOS switch. `npm run css`; CI rebuilds on push (`css.yml`). |
+| `radio/index.html`, `_data/radio.yml` | Trillion FM radio page and its playlist. |
 | `_includes/project-card.html` | One card per `style`: huggingface, app, neon, pixel, plain. |
 | `_includes/pixel-potion.svg` | Pixel art used by the `pixel` style. |
 | `assets/css/syntax.css` | Code highlighting (`rougify style monokai.sublime`). |
@@ -36,7 +38,7 @@ Last updated: 2026-12-04
 - **Mobile menu:** in `nav.html`. Escape closes it, and focus moves to the close button.
 
 ## Known issues / watch-outs
-1. The Tailwind Play CDN prints a console warning and compiles CSS in the browser. It works fine. See the roadmap if speed ever matters.
+1. `assets/css/site.css` is generated. If a new class doesn't style, it wasn't rebuilt yet: run `npm run css`, or wait for the "Rebuild CSS" Action. Content globs are in `tailwind.config.js`; classes built from Liquid strings must appear literally somewhere in those files.
 2. **html-proofer can't run on Windows** (ethon/libcurl). Use CI, or WSL.
 3. **Resume PDF is behind the site.** It still says "Software Developer (Machine Learning), April 2024 – Present". Update it to the AI Development Specialist role.
 4. The About page highlights come from the resume (2026-12-04). The old site had made-up generic bullets (e.g. "30% query speedup", "payment processing") and listed the Nuubi title as "Backend Developer Intern" instead of "AI Engineer Intern". Don't bring those back.
@@ -45,9 +47,25 @@ Last updated: 2026-12-04
 7. The ML basics series (tensors → loss → radio-knobs → gradients → NN from scratch) overlaps: radio-knobs already covers the gradient step and the full loop. A content decision for the owner.
 
 8. **Screenshots in this folder by Claude (2026-12-04):** fitxai, synthzam, and rooted-remedies (the website, not the app). FitXAI was captured by clicking "Generate Workout Plan" with the app's "store my data anonymously" box ticked, so FitXAI's data store probably has one test entry.
-9. **Seed Oils RAG demo refuses every question (seen 2026-12-04).** Even in-library questions (e.g. the Sydney Diet Heart re-evaluation) return "This inquiry falls outside the technical scope of the current library." The retriever is probably returning nothing (Pinecone index empty or expired, or a key problem), so the similarity gate rejects everything. Fix it in the seedoils-RAG project, then add `assets/projects/screenshots/seed-oils-rag.png`.
+9. **Hugging Face demos.**
+   - Seed Oils RAG: the owner says it works. Headless tests (2026-12-04) got "outside the technical scope" even for in-library questions. `seedoils-RAG/app.py` (~lines 59–75) returns that same message for *any* exception and for empty results, so real errors are hidden. Log the exception there before trusting the refusal. Note: the resume says it deliberately declines anything the indexed studies don't support (similarity gating), so strict refusals may be by design.
+   - XAI Doc Assistant: needs more CPU than the free tier. The card shows `offline_note` instead of a live pill.
+   - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (5)
+  - Prebuilt Tailwind (`site.css`) replaces the Play CDN; `css.yml` Action rebuilds and commits it.
+  - Dark mode with an iOS switch in the nav (saved per visitor, defaults to the device setting).
+  - Radio at `/radio/` (Trillion FM): 2000s chillout look, click-wheel controls, clock-synced "live" playback via YouTube embeds. Validated in `check_content.rb`, editable in Pages CMS.
+  - Articles page restyled like the App Store "Today" tab; Contact page rewritten as an iOS contact card.
+  - `case_study` field (problem/approach/result) on project cards; filled for Rooted Remedies and FitXAI.
+  - New resume (`assets/resume.pdf`) and About timeline synced to it.
+  - Radio caveat: on iPhone, YouTube embeds stop when the screen locks or the tab is backgrounded. A self-hosted audio file + Media Session API would fix it if wanted.
+- 2026-12-04 (4)
+  - Hugging Face cards: animated scenes (`scene:` → `_includes/scenes/*.html`), live status pill from the HF runtime API (`space:`), `offline_note`, Preview sheet when a screenshot exists.
+  - Rooted Remedies is the featured app; landing back to one "Enter Archive" button; About gets jump chips, scroll cue, animated timeline.
+  - Per-viewport sizing: landing (Latest link hidden below `sm`, tighter pill nav), About (small photo first below `lg`), blog/contact/post headers.
+  - `scene`/`space`/`offline_note` added to `.pages.yml` and `check_content.rb`.
 - 2026-12-04 (3)
   - Project screenshots, auto-detected and framed per style (browser frame, phone mockup, neon, pixel); dashed placeholders in local builds only.
   - `source` field; SpellCombo copy updated with real Spigot facts.

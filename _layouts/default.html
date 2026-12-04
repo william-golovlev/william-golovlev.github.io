@@ -4,12 +4,13 @@
   Front matter options:
     bare: true          -> no shared nav/footer (landing page draws its own)
     body_class: "..."   -> override <body> classes
+  Non-bare pages get the `site` class; dark-mode overrides in _tailwind/input.css are scoped to it.
 {% endcomment %}
-<html lang="en" class="light">
+<html lang="en">
 <head>
 {% include head.html %}
 </head>
-<body class="{{ page.body_class | default: 'bg-background text-on-surface font-body antialiased selection:bg-secondary-container/30' }}">
+<body class="{% unless page.bare %}site {% endunless %}{{ page.body_class | default: 'bg-background text-on-surface font-body antialiased selection:bg-secondary-container/30' }}">
 {% unless page.bare %}{% include nav.html %}{% endunless %}
 {{ content }}
 {% unless page.bare %}{% include footer.html %}{% endunless %}

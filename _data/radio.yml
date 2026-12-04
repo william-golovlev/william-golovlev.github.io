@@ -1,0 +1,15 @@
+# The radio station at /radio/. Edit in Pages CMS ("Radio") or here.
+# It plays like a live station: everyone who tunes in hears the same spot in the playlist,
+# based on the clock. To add a track: upload it to YouTube, then add an entry below.
+#   youtube: the id from the link (youtube.com/watch?v=THIS_PART)
+#   length:  the track length as m:ss, exactly as YouTube shows it (keeps everyone in sync)
+station: Trillion FM
+tagline: Chillout, Balearic and lounge. Always on.
+volume: Chillout Sessions · Vol. 1   # the "compilation CD" subtitle
+artist: WilliamTrillion
+artist_url: https://www.youtube.com/@williamtrillion992
+tracks:
+  - title: Seaside Chillin'
+    note: Chillout mix
+    youtube: B1lTzeN2yx0
+    length: "3:30"
