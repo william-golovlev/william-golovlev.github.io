@@ -266,6 +266,23 @@ theme_color: "#160f22"
   .mini-ctl .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
   .screen-away { aspect-ratio: 16/10; border-radius: 16px; display: grid; place-items: center; text-align: center; background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
 
+  /* Volume row (always visible) + muted state */
+  .vol { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 260px; }
+  .vol button { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px; color: #fff; background: rgba(255,255,255,.1); transition: background .2s, transform .2s; }
+  .vol button:hover { background: rgba(255,255,255,.2); } .vol button:active { transform: scale(.9); }
+  .vol input { flex: 1; height: 6px; border-radius: 9999px; appearance: none; -webkit-appearance: none; cursor: pointer;
+    background: linear-gradient(90deg, var(--a1), var(--a2)) 0 0 / var(--v, 80%) 100% no-repeat, rgba(255,255,255,.18); }
+  .vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 9999px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .vol input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 9999px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .vol .pct { width: 3.2em; text-align: right; font: 600 11px/1 'Inter', sans-serif; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+  .muted .vol .pct, .muted .vol button { color: #ff8a80; }
+  .mute-badge { position: absolute; right: 8px; top: 24px; z-index: 4; display: none; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: 9999px;
+    background: rgba(0,0,0,.6); font: 700 10px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+  .mute-badge .material-symbols-outlined { font-size: 13px; font-variation-settings: 'FILL' 1; }
+  .muted .mute-badge { display: inline-flex; animation: rise .4s cubic-bezier(.2,.8,.2,1); }
+  .muted #viz { opacity: .35; } #viz { transition: opacity .4s; }
+  .ios .vol { display: none; }
+
   /* Spinning CD */
   .cd { width: 54px; height: 54px; border-radius: 9999px; flex-shrink: 0; position: relative;
     background: conic-gradient(from 0deg, #d9dde3, #f6e7ff, #c8f2ff, #fff6c9, #ffd3e6, #d9dde3, #e9fff2, #d9dde3);
@@ -417,6 +434,7 @@ theme_color: "#160f22"
         {{ screens }}
         <div class="statusbar"><span id="sb-left">Now Playing</span><span class="flex items-center gap-1.5"><span id="sb-play" class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">pause</span><span class="battery"><i></i></span></span></div>
         <canvas id="viz" aria-hidden="true"></canvas>
+        <div class="mute-badge"><span class="material-symbols-outlined">volume_off</span>Muted</div>
         <div class="lcd-title" id="lcd-title">{{ R.stations.first.tracks.first.title }}</div>
         <div class="soon"><div><div class="thin text-xl tracking-[0.2em]" id="soon-name">&nbsp;</div><b>Coming soon</b></div></div>
         <div class="menu" aria-hidden="true">
@@ -450,7 +468,12 @@ theme_color: "#160f22"
           </div>
           <div class="text-center">
             <div id="status" class="text-sm font-semibold">&nbsp;</div>
-            <div class="text-xs text-white/50">Pick a station above or press MENU · spin the wheel for volume</div>
+            <div class="text-xs text-white/50" id="hint">Pick a station above or press MENU · spin the wheel for volume</div>
+          </div>
+          <div class="vol" aria-label="Volume">
+            <button type="button" id="vol-btn" aria-label="Mute"><span class="material-symbols-outlined text-[18px]" id="vol-icon" style="font-variation-settings:'FILL' 1">volume_up</span></button>
+            <input type="range" id="vol-range" min="0" max="100" step="1" value="80" aria-label="Volume"/>
+            <span class="pct" id="vol-pct">80%</span>
           </div>
         </div>
       </div>
@@ -561,6 +584,7 @@ document.getElementById('back').addEventListener('click', function (e) {
     var s = st();
     if (!s.tracks.length) { $('ipod').classList.remove('nudge'); void $('ipod').offsetWidth; $('ipod').classList.add('nudge'); setUI('soon'); return; }
     if (!audio.getAttribute('src')) { var first = !s.started; s.started = true; load(first ? Math.floor(Date.now() / 240000) % s.tracks.length : ti, first); }
+    if (vol === 0 && !iOS) setVol(lastVol); // pressing play while muted turns the sound back on
     wantPlay = true; setupViz(); setUI('loading');
     var p = audio.play(); if (p && p.catch) p.catch(function () { setUI('blocked'); });
   }
@@ -589,9 +613,9 @@ document.getElementById('back').addEventListener('click', function (e) {
     $('center-icon').textContent = on ? 'pause' : 'play_arrow';
     $('w-center').setAttribute('aria-label', on ? 'Pause' : 'Play');
     $('sb-play').textContent = on ? 'play_arrow' : 'pause';
-    $('island-text').textContent = on ? 'Playing · ' + st().name : 'On air';
+    $('island-text').textContent = on ? (vol === 0 ? 'Muted · ' : 'Playing · ') + st().name : 'On air';
     $('status').textContent = {
-      idle: st().tracks.length ? 'Press play to tune in' : st().name + ' is coming soon', loading: 'Tuning in…', playing: "You're listening",
+      idle: st().tracks.length ? 'Press play to tune in' : st().name + ' is coming soon', loading: 'Tuning in…', playing: vol === 0 ? 'Playing, but muted. Turn it up below' : "You're listening",
       paused: 'Paused', blocked: 'Press play once more', soon: st().name + ' is coming soon. Try another station.', error: "Couldn't load this track"
     }[state];
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
@@ -645,20 +669,37 @@ document.getElementById('back').addEventListener('click', function (e) {
 
   // ---------- Volume HUD ----------
   var hudTimer;
-  function setVol(v) {
-    vol = Math.max(0, Math.min(1, Math.round(v * 100) / 100)); audio.volume = vol;
+  var lastVol = vol > 0 ? vol : 0.6;
+  function paintVol() {
+    var pct = Math.round(vol * 100), icon = vol === 0 ? 'volume_off' : vol < 0.5 ? 'volume_down' : 'volume_up';
+    $('vol-range').value = pct; $('vol-range').style.setProperty('--v', pct + '%');
+    $('vol-pct').textContent = vol === 0 ? 'Muted' : pct + '%'; $('vol-icon').textContent = icon; $('hud-icon').textContent = icon;
+    $('vol-btn').setAttribute('aria-label', vol === 0 ? 'Unmute' : 'Mute');
+    $('hud-level').style.width = pct + '%';
+    body.classList.toggle('muted', vol === 0);
+    if (body.classList.contains('playing')) setUI('playing'); // refresh the status line
+  }
+  function setVol(v, quiet) {
+    vol = Math.max(0, Math.min(1, Math.round(v * 100) / 100)); try { audio.volume = vol; } catch (e) {}
+    if (vol > 0) lastVol = vol;
     try { localStorage.setItem('radio-volume', vol); } catch (e) {}
-    $('hud-level').style.width = vol * 100 + '%';
-    $('hud-icon').textContent = vol === 0 ? 'volume_off' : vol < 0.5 ? 'volume_down' : 'volume_up';
+    paintVol();
+    if (quiet) return;
     $('hud').classList.add('show'); clearTimeout(hudTimer); hudTimer = setTimeout(function () { $('hud').classList.remove('show'); }, 1300);
   }
+  $('vol-range').addEventListener('input', function () { setVol(this.value / 100, true); });
+  $('vol-btn').addEventListener('click', function () { setVol(vol === 0 ? lastVol : 0); });
+  if (iOS) { body.classList.add('ios'); $('hint').textContent = "Pick a station above or press MENU · use your phone's volume buttons"; }
+  paintVol();
   function step(d) { if (menuOpen) { menuSel = (menuSel + d + ST.length) % ST.length; paintMenu(); } else setVol(vol + d * 0.05); }
 
   // ---------- Click wheel ----------
   var wheel = $('wheel'), drag = null, spun = false;
   function angle(e) { var r = wheel.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
+  wheel.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   wheel.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('.w-center')) return;
+    if (e.button !== 0 || e.target.closest('.w-center')) return; // left button / touch only
+    if (iOS) return; // iPhone ignores page volume; the phone's buttons control it
     drag = { a: angle(e), acc: 0 }; spun = false;
   });
   window.addEventListener('pointermove', function (e) {

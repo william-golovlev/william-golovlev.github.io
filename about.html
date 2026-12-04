@@ -129,22 +129,8 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
     </div>
   </section>
 
-  <!-- Resume -->
-  <section id="resume" class="about-section reveal">
-    <div class="keep-light rounded-[28px] bg-[#18181b] dark:ring-1 dark:ring-white/10 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-      <div>
-        <h2 class="text-2xl font-headline font-bold mb-1">Resume</h2>
-        <p class="text-white/60"><span class="hidden md:inline">Read it below, or download the PDF.</span><span class="md:hidden">One page. Opens as a PDF.</span></p>
-      </div>
-      <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-white text-[#18181b] px-6 py-3 font-semibold hover:bg-[#e4e4e7] active:scale-95 transition-all">
-        <span class="material-symbols-outlined text-[18px]">download</span> Download PDF
-      </a>
-    </div>
-    <iframe src="{{ '/assets/resume.pdf' | relative_url }}#view=FitH" loading="lazy" class="hidden md:block w-full h-[800px] rounded-[24px] ring-1 ring-black/5 bg-white" title="William Golovlev resume"></iframe>
-  </section>
-
   <!-- Off the clock: links to the radio (/radio/, playlist in _data/radio.yml) -->
-  <section id="music" class="about-section reveal mt-20">
+  <section id="music" class="about-section reveal mb-20">
     <a href="{{ '/radio/' | relative_url }}" class="music-card group relative block overflow-hidden rounded-[28px] p-8 md:p-10 text-white active:scale-[.99] transition-transform duration-300 ease-spring">
       <span class="music-sun" aria-hidden="true"></span>
       <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -158,6 +144,20 @@ description: "About William Golovlev, AI Development Specialist: experience, ski
         </span>
       </div>
     </a>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume" class="about-section reveal">
+    <div class="keep-light rounded-[28px] bg-[#18181b] dark:ring-1 dark:ring-white/10 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+      <div>
+        <h2 class="text-2xl font-headline font-bold mb-1">Resume</h2>
+        <p class="text-white/60"><span class="hidden md:inline">Read it below, or download the PDF.</span><span class="md:hidden">One page. Opens as a PDF.</span></p>
+      </div>
+      <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-white text-[#18181b] px-6 py-3 font-semibold hover:bg-[#e4e4e7] active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-[18px]">download</span> Download PDF
+      </a>
+    </div>
+    <iframe src="{{ '/assets/resume.pdf' | relative_url }}#view=FitH" loading="lazy" class="hidden md:block w-full h-[800px] rounded-[24px] ring-1 ring-black/5 bg-white" title="William Golovlev resume"></iframe>
   </section>
 
 </div>
