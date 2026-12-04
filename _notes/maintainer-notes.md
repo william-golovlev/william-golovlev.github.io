@@ -53,6 +53,8 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (13)
+  - Radio volume UI: slider row under the wheel and top HUD removed. A glowing segmented ring around the click wheel (`.wheel-ring`, fill from `--vol` set in `paintVol()`) lights up while you spin, dim on hover. Status-bar `80%` is a button: tap to mute/unmute. Ring and % hidden on iPhone (page volume is read-only).
 - 2026-12-04 (12)
   - Radio: iPod status bar shows a live volume readout (speaker icon + `80%`, "Mute" in red at 0, painted in `paintVol()`; bars looked like a signal meter). Battery icon removed (the % read as battery level) instead of the play/pause icon, which was inverted (showed play while playing).
 - 2026-12-04 (11)
