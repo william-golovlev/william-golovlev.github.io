@@ -54,7 +54,7 @@ Last updated: 2026-12-04
 
 ## Changelog
 - 2026-12-04 (12)
-  - Radio: iPod status bar shows a live volume readout (speaker icon + `80%`, "Mute" in red at 0, painted in `paintVol()`; bars looked like a signal meter) instead of the play/pause icon, which was inverted (showed play while playing).
+  - Radio: iPod status bar shows a live volume readout (speaker icon + `80%`, "Mute" in red at 0, painted in `paintVol()`; bars looked like a signal meter). Battery icon removed (the % read as battery level) instead of the play/pause icon, which was inverted (showed play while playing).
 - 2026-12-04 (11)
   - Footer cut to one line: copyright, RSS, Eneko Iriso icon credit. Rule: nothing the nav or Contact already has.
   - Articles header icon: Eneko icon (`will.png`, same as landing), not the headshot; no longer a duplicate About link.
