@@ -53,6 +53,9 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (8)
+  - Radio: visible station chips above the iPod (the MENU list was the only way in, so nobody found the other stations). Chip swatches: `.sw-<id>` in `radio/index.html`; add one for a new station.
+  - Psychill scene redone as ambient deep space (nebula, drifting stars, planet rim), Solar Fields / Koan direction.
 - 2026-12-04 (7)
   - Radio crashed for anyone who had used the first version: it saved volume as 0-100 (`radio-vol`), and `audio.volume = 80` throws. Volume now lives in `radio-volume` (0-1, validated). First station is server-rendered so the page is never blank; Back is a real link.
   - Radio shows the track name (iPod screen, browser tab) instead of the artist.

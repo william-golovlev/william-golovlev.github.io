@@ -20,7 +20,7 @@ body_attrs: 'data-station="balearic"'
 <style>
   body.radio { background: var(--bg, #160f22); min-height: 100svh; overflow-x: hidden; transition: background-color 1s; }
   body[data-station="balearic"] { --bg: #160f22; --a1: #ffd884; --a2: #ff8a5b; --viz: 255,226,176; --label: #ffb98a; }
-  body[data-station="psychill"] { --bg: #0b0420; --a1: #ff7ae6; --a2: #7a5cff; --viz: 255,140,240; --label: #ff9ff0; }
+  body[data-station="psychill"] { --bg: #040814; --a1: #9ff5e6; --a2: #8f7bff; --viz: 160,245,230; --label: #a8f0e4; }
   body[data-station="chillout-trance"] { --bg: #02030f; --a1: #7ef9ff; --a2: #6c7bff; --viz: 140,250,255; --label: #8ff3ff; }
   body[data-station="deep-house"] { --bg: #07030a; --a1: #ffb070; --a2: #ff4d4d; --viz: 255,150,100; --label: #ffa077; }
   body[data-station="velvet-lounge"] { --bg: #0d0614; --a1: #f5c86b; --a2: #c2410c; --viz: 245,200,107; --label: #f5c86b; }
@@ -66,18 +66,22 @@ body_attrs: 'data-station="balearic"'
   @keyframes shimmer { from { transform: scaleX(.85); opacity: .7; } to { transform: scaleX(1.1); opacity: 1; } }
   .st-balearic .sea::after { content: ""; position: absolute; inset: 0; opacity: .22; background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(255,255,255,.18) 14px 15px); }
 
-  /* Psychill: slow fractal mandala in violet and teal */
-  .st-psychill .sky { inset: 0; background: radial-gradient(ellipse at 50% 45%, #3b1060 0%, #1d0838 45%, #0b0420 75%), #0b0420; }
-  .st-psychill .mandala { left: 50%; top: 45%; width: min(92cqw, 92cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 9999px;
-    background: repeating-conic-gradient(from 0deg, rgba(255,90,220,.5) 0 7.5deg, rgba(40,220,210,.35) 7.5deg 15deg, transparent 15deg 22.5deg);
-    -webkit-mask: radial-gradient(circle, transparent 8%, #000 18%, #000 40%, transparent 70%); mask: radial-gradient(circle, transparent 8%, #000 18%, #000 40%, transparent 70%);
-    filter: blur(1px); animation: spin 90s linear infinite, hue 24s ease-in-out infinite alternate; }
-  .st-psychill .mandala.b { width: min(64cqw, 64cqh); opacity: .7; animation-direction: reverse, alternate; animation-duration: 60s, 18s;
-    background: repeating-conic-gradient(from 10deg, rgba(120,90,255,.55) 0 10deg, transparent 10deg 20deg, rgba(255,200,120,.35) 20deg 30deg); }
-  .st-psychill .core { left: 50%; top: 45%; width: min(16cqw, 16cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 9999px;
-    background: radial-gradient(circle, #fff 0%, #ffb3f5 30%, rgba(255,90,220,0) 70%); animation: breathe 6s ease-in-out infinite; }
-  .playing .st-psychill .core { animation-duration: 3s; }
-  .st-psychill .fog { left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, rgba(16,90,100,.45)); }
+  /* Psychill: ambient deep space (Solar Fields / Koan territory). Drifting nebula, slow starfield, a planet's glowing rim */
+  .st-psychill .sky { inset: 0; background: radial-gradient(ellipse 120% 80% at 50% 100%, #0f3a4a 0%, #0a1a33 40%, #050a1c 70%, #02040c 100%); }
+  .st-psychill .neb { width: 70cqw; aspect-ratio: 1.6; border-radius: 9999px; filter: blur(6cqh); mix-blend-mode: screen; opacity: .55;
+    animation: nebula 40s ease-in-out infinite alternate; }
+  .st-psychill .neb.n1 { left: -8%; top: 4%; background: radial-gradient(closest-side, rgba(110,80,255,.8), rgba(60,40,180,.25) 60%, transparent); }
+  .st-psychill .neb.n2 { right: -12%; top: 18%; width: 60cqw; background: radial-gradient(closest-side, rgba(40,220,200,.65), rgba(20,120,140,.2) 60%, transparent); animation-duration: 52s; animation-direction: alternate-reverse; }
+  .st-psychill .neb.n3 { left: 26%; top: -10%; width: 44cqw; opacity: .35; background: radial-gradient(closest-side, rgba(255,140,220,.6), transparent); animation-duration: 34s; }
+  @keyframes nebula { to { transform: translate(6cqw, 3cqh) scale(1.18) rotate(8deg); filter: blur(6cqh) hue-rotate(-25deg); } }
+  .st-psychill .stars { inset: 0 0 30% 0; opacity: .8; animation: twinkle 7s ease-in-out infinite alternate, starfall 120s linear infinite; }
+  .st-psychill .stars.far { opacity: .45; scale: .6; animation-duration: 9s, 200s; }
+  @keyframes starfall { from { translate: 0 0; } to { translate: -6cqw 4cqh; } }
+  .st-psychill .planet { left: 50%; top: 74%; width: 190cqw; aspect-ratio: 1; translate: -50% 0; border-radius: 9999px;
+    background: radial-gradient(circle at 50% 0%, #0d2b3a 0%, #061421 18%, #02060d 40%);
+    box-shadow: 0 -0.6cqh 0 0 rgba(170,255,240,.55), 0 -2cqh 5cqh 0 rgba(80,220,230,.35), 0 -6cqh 16cqh 2cqh rgba(110,90,255,.25); animation: rim 10s ease-in-out infinite alternate; }
+  .playing .st-psychill .planet { animation-duration: 5s; }
+  @keyframes rim { to { box-shadow: 0 -0.6cqh 0 0 rgba(200,255,245,.75), 0 -2.5cqh 6cqh 0 rgba(80,220,230,.45), 0 -7cqh 20cqh 3cqh rgba(110,90,255,.3); } }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes hue { to { filter: blur(1px) hue-rotate(70deg); } }
 
@@ -199,6 +203,22 @@ body_attrs: 'data-station="balearic"'
     #hero { margin-bottom: 1rem; } #hero h1 { font-size: 2.6rem; margin-top: .4rem; } #hero p { margin-top: .4rem; }
     #station main { padding-top: .5rem; padding-bottom: 1rem; }
   }
+  /* Station picker (also reachable through the iPod MENU) */
+  .stations { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px 6px; scroll-snap-type: x proximity; }
+  .stations::-webkit-scrollbar { display: none; }
+  .stations > :first-child { margin-left: auto; } .stations > :last-child { margin-right: auto; } /* centered when it fits, scrolls when it doesn't */
+  .chip { flex-shrink: 0; scroll-snap-align: center; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 9999px;
+    font: 600 12px/1 'Inter', sans-serif; color: rgba(255,255,255,.75); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: background .25s, color .25s, transform .2s, border-color .25s; }
+  .chip:hover { background: rgba(255,255,255,.14); color: #fff; } .chip:active { transform: scale(.95); }
+  .chip[aria-pressed="true"] { background: rgba(255,255,255,.92); color: #1c1226; border-color: transparent; }
+  .chip .sw { width: 22px; height: 22px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  .chip small { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .sw-balearic { background: linear-gradient(180deg, #6e2f58, #ec8a5e 55%, #33244a 56%); }
+  .sw-psychill { background: radial-gradient(circle at 30% 30%, rgba(110,80,255,.9), transparent 60%), radial-gradient(circle at 75% 60%, rgba(40,220,200,.8), transparent 55%), #050a1c; }
+  .sw-chillout-trance { background: linear-gradient(180deg, #081236, #16346e 50%, #3a7bd5), linear-gradient(90deg, #00ffb4, #7a5aff); background-blend-mode: screen; }
+  .sw-deep-house { background: radial-gradient(circle at 50% 100%, #ff5a36, #7a1530 50%, #07030a); }
+  .sw-velvet-lounge { background: linear-gradient(180deg, #2a0f2a, #8a3a3a 60%, #14081a 61%); }
   .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 </style>
@@ -209,7 +229,7 @@ body_attrs: 'data-station="balearic"'
   <div class="layer st-{{ s.id }}{% if forloop.first %} on{% endif %}" data-for="{{ s.id }}">
     {% case s.id %}
     {% when 'balearic' %}<div class="sky"></div><div class="sun"></div><div class="sea"></div><div class="bokeh"><i></i><i></i><i></i><i></i></div>
-    {% when 'psychill' %}<div class="sky"></div><div class="stars"></div><div class="mandala"></div><div class="mandala b"></div><div class="core"></div><div class="fog"></div>
+    {% when 'psychill' %}<div class="sky"></div><div class="stars far"></div><div class="stars"></div><div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div><div class="planet"></div>
     {% when 'chillout-trance' %}<div class="sky"></div><div class="stars"></div><div class="aurora" style="top:4%"></div><div class="aurora"></div><div class="aurora"></div><div class="moon"></div><div class="tsea"></div>
     {% when 'deep-house' %}<div class="sky"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="orb"></div><div class="floor"></div>
     {% when 'velvet-lounge' %}<div class="sky"></div><div class="stars"></div><div class="moon"></div>
@@ -265,6 +285,10 @@ body_attrs: 'data-station="balearic"'
       <p class="mt-3 text-sm text-white/70"><span id="vibe">&nbsp;</span> · <span id="clock">&nbsp;</span></p>
     </div>
 
+    <nav class="stations w-full max-w-4xl mb-4 rise" style="animation-delay:.06s" aria-label="Stations">
+      {% for s in R.stations %}<button type="button" class="chip" data-i="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="sw sw-{{ s.id }}"></span>{{ s.name }}{% if s.tracks.size == 0 %}<small>soon</small>{% endif %}</button>{% endfor %}
+    </nav>
+
     <section id="ipod" class="velvet w-full max-w-md rounded-[30px] p-4 sm:p-5 rise" style="animation-delay:.12s" aria-label="Player">
       <div class="screen" id="screen">
         {{ scenes }}
@@ -303,7 +327,7 @@ body_attrs: 'data-station="balearic"'
           </div>
           <div class="text-center">
             <div id="status" class="text-sm font-semibold">&nbsp;</div>
-            <div class="text-xs text-white/50">MENU switches station · spin the wheel for volume</div>
+            <div class="text-xs text-white/50">Pick a station above or press MENU · spin the wheel for volume</div>
           </div>
         </div>
       </div>
@@ -368,6 +392,7 @@ document.getElementById('back').addEventListener('click', function (e) {
     $('soon-name').textContent = s.name;
     $('sb-left').textContent = s.tracks.length ? s.name : 'Coming soon';
     $('screen').classList.toggle('is-soon', !s.tracks.length);
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) { var on = +c.dataset.i === si; c.setAttribute('aria-pressed', on); if (on && c.scrollIntoView && opts.scroll) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
     $('tl-count').textContent = s.tracks.length ? s.tracks.length + ' track' + (s.tracks.length > 1 ? 's' : '') + ' · loops forever' : 'coming soon';
     $('tracklist').innerHTML = s.tracks.length ? s.tracks.map(function (t, k) {
       return '<li class="flex items-center gap-3 py-2.5 cursor-pointer" data-k="' + k + '"><span class="w-5 text-xs text-white/40 tabular-nums">' + ('0' + (k + 1)).slice(-2) + '</span>' +
@@ -518,6 +543,7 @@ document.getElementById('back').addEventListener('click', function (e) {
   function click(id, fn) { $(id).addEventListener('click', function (e) { if (spun) { e.preventDefault(); return; } fn(); }); }
   click('w-center', function () { if (menuOpen) { openMenu(false); selectStation(menuSel, { play: true }); } else toggle(); });
   click('w-menu', function () { openMenu(!menuOpen); });
+  [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.addEventListener('click', function () { openMenu(false); selectStation(+c.dataset.i, { play: true, scroll: true }); }); });
   click('w-prev', function () { if (menuOpen) step(-1); else skip(-1); });
   click('w-next', function () { if (menuOpen) step(1); else skip(1); });
   $('tracklist').addEventListener('click', function (e) { var li = e.target.closest('li[data-k]'); if (!li || e.target.closest('a')) return; st().started = true; load(+li.dataset.k, false); play(); });
