@@ -53,6 +53,8 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (12)
+  - Radio: iPod status bar shows a live volume meter (speaker icon + 5 bars, red when muted, painted in `paintVol()`) instead of the play/pause icon, which was inverted (showed play while playing).
 - 2026-12-04 (11)
   - Footer cut to one line: copyright, RSS, Eneko Iriso icon credit. Rule: nothing the nav or Contact already has.
   - Articles header icon: Eneko icon (`will.png`, same as landing), not the headshot; no longer a duplicate About link.
