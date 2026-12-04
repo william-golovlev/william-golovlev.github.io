@@ -160,6 +160,13 @@ theme_color: "#160f22"
                 repeating-linear-gradient(180deg, rgba(0,0,0,.08) 0 1px, transparent 1px 3px); }
   .statusbar { position: absolute; left: 0; right: 0; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding: 4px 9px;
     font: 600 10px/1.2 'Inter', sans-serif; color: #1b1b1b; background: linear-gradient(#f4f4f6, #d6d6dc); border-bottom: 1px solid #a9a9b3; }
+  .sb-vol { display: inline-flex; align-items: center; gap: 2px; }
+  .sb-bars { display: inline-flex; align-items: flex-end; gap: 1px; height: 9px; }
+  .sb-bars i { width: 2px; background: rgba(0,0,0,.18); border-radius: 1px; transition: background .2s; }
+  .sb-bars i:nth-child(1) { height: 3px; } .sb-bars i:nth-child(2) { height: 4.5px; } .sb-bars i:nth-child(3) { height: 6px; }
+  .sb-bars i:nth-child(4) { height: 7.5px; } .sb-bars i:nth-child(5) { height: 9px; }
+  .sb-bars i.on { background: #1b1b1b; }
+  .muted .sb-vol { color: #d93025; }
   .battery { width: 20px; height: 9px; border: 1px solid #333; border-radius: 2px; position: relative; padding: 1px; }
   .battery::after { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 3px; background: #333; border-radius: 0 1px 1px 0; }
   .battery i { display: block; height: 100%; width: 80%; background: linear-gradient(#7be27b, #2fae3f); }
@@ -432,7 +439,7 @@ theme_color: "#160f22"
     <section id="ipod" class="velvet w-full max-w-md rounded-[30px] p-4 sm:p-5 rise" style="animation-delay:.12s" aria-label="Player">
       <div class="screen" id="screen">
         {{ screens }}
-        <div class="statusbar"><span id="sb-left">Now Playing</span><span class="flex items-center gap-1.5"><span id="sb-play" class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">pause</span><span class="battery"><i></i></span></span></div>
+        <div class="statusbar"><span id="sb-left">Now Playing</span><span class="flex items-center gap-1.5"><span class="sb-vol" id="sb-vol" title="Volume"><span id="sb-vol-icon" class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">volume_up</span><span class="sb-bars"><i></i><i></i><i></i><i></i><i></i></span></span><span class="battery"><i></i></span></span></div>
         <canvas id="viz" aria-hidden="true"></canvas>
         <div class="mute-badge"><span class="material-symbols-outlined">volume_off</span>Muted</div>
         <div class="lcd-title" id="lcd-title">{{ R.stations.first.tracks.first.title }}</div>
@@ -612,7 +619,6 @@ document.getElementById('back').addEventListener('click', function (e) {
     body.classList.toggle('playing', on);
     $('center-icon').textContent = on ? 'pause' : 'play_arrow';
     $('w-center').setAttribute('aria-label', on ? 'Pause' : 'Play');
-    $('sb-play').textContent = on ? 'play_arrow' : 'pause';
     $('island-text').textContent = on ? (vol === 0 ? 'Muted · ' : 'Playing · ') + st().name : 'On air';
     $('status').textContent = {
       idle: st().tracks.length ? 'Press play to tune in' : st().name + ' is coming soon', loading: 'Tuning in…', playing: vol === 0 ? 'Playing, but muted. Turn it up below' : "You're listening",
@@ -676,6 +682,8 @@ document.getElementById('back').addEventListener('click', function (e) {
     $('vol-pct').textContent = vol === 0 ? 'Muted' : pct + '%'; $('vol-icon').textContent = icon; $('hud-icon').textContent = icon;
     $('vol-btn').setAttribute('aria-label', vol === 0 ? 'Unmute' : 'Mute');
     $('hud-level').style.width = pct + '%';
+    $('sb-vol-icon').textContent = icon; $('sb-vol').title = vol === 0 ? 'Muted' : 'Volume ' + pct + '%';
+    var lit = Math.ceil(vol * 5); [].forEach.call($('sb-vol').querySelectorAll('.sb-bars i'), function (b, i) { b.classList.toggle('on', i < lit); });
     body.classList.toggle('muted', vol === 0);
     if (body.classList.contains('playing')) setUI('playing'); // refresh the status line
   }
