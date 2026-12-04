@@ -70,9 +70,9 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.classList.contains('hidden')) close(); });
   })();
 
-  // Light/dark switches (desktop nav + mobile menu). Saves the choice; until then, follows the device.
+  // Light/dark switches (desktop nav + mobile menu). Light by default; the choice is saved per visitor.
   (function () {
-    var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var root = document.documentElement;
     var switches = document.querySelectorAll('.theme-switch');
     function paint() {
       var dark = root.classList.contains('dark');
@@ -89,10 +89,6 @@
     }
     [].forEach.call(switches, function (b) {
       b.addEventListener('click', function () { set(!root.classList.contains('dark'), true); });
-    });
-    mq.addEventListener && mq.addEventListener('change', function (e) {
-      var saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (!saved) set(e.matches, false);
     });
     paint();
   })();

@@ -53,6 +53,10 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (7)
+  - Radio crashed for anyone who had used the first version: it saved volume as 0-100 (`radio-vol`), and `audio.volume = 80` throws. Volume now lives in `radio-volume` (0-1, validated). First station is server-rendered so the page is never blank; Back is a real link.
+  - Radio shows the track name (iPod screen, browser tab) instead of the artist.
+  - Dark mode is opt-in only (nav switch); the device setting is ignored.
 - 2026-12-04 (6)
   - Radio → **Chillout FM** with 5 stations (Balearic live; Psychill, Chillout Trance, Deep House, Velvet Lounge "coming soon"), each with its own animated scene, shown full-screen and on the iPod screen.
   - Audio-only: `assets/radio/seaside-chillin.mp3` (converted from the owner's own YouTube upload) instead of a YouTube embed. Real spectrum visualizer via Web Audio (fake bars on iOS, where Web Audio would stop lock-screen playback). Media Session = lock-screen controls.
