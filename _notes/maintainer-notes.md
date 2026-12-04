@@ -53,6 +53,9 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (10)
+  - Radio volume: always-visible slider + mute button under the wheel; "Muted" badge on the iPod screen, dimmed visualizer, status/island say muted. Play while muted restores the last volume. Wheel drag is left-button/touch only (right-drag used to change volume). iPhone hides the slider (page volume is read-only there).
+  - About: music card moved above the resume, so Resume stays last (every Resume button jumps to `#resume`).
 - 2026-12-04 (9)
   - Resume buttons (About, footer, portfolio) go to `/about.html#resume` (in-page viewer + download) instead of opening the PDF in a new tab. Profile link url `#resume` is used as-is.
   - Blog index: "Read" pills are real links (`relative z-10`); hero card is `isolate` with `-z-10` image/overlay so its title link covers the whole card. Before, the pill sat above the stretched link and swallowed clicks.
