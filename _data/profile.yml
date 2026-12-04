@@ -24,9 +24,6 @@ links:
   - label: Hugging Face
     url: https://huggingface.co/william-ai-dev
     icon: smart_toy
-  - label: Email
-    url: mailto:williamgolovlev@gmail.com
-    icon: mail
 
 experience:
   - title: AI Development Specialist
