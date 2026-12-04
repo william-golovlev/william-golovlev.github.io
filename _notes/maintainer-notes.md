@@ -53,6 +53,10 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (11)
+  - Footer cut to one line: copyright, RSS, Eneko Iriso icon credit. Rule: nothing the nav or Contact already has.
+  - Articles header icon: Eneko icon (`will.png`, same as landing), not the headshot; no longer a duplicate About link.
+  - About: Email chip removed (it's on Contact). Portfolio CTA: Resume button removed (About has it).
 - 2026-12-04 (10)
   - Radio volume: always-visible slider + mute button under the wheel; "Muted" badge on the iPod screen, dimmed visualizer, status/island say muted. Play while muted restores the last volume. Wheel drag is left-button/touch only (right-drag used to change volume). iPhone hides the slider (page volume is read-only there).
   - About: music card moved above the resume, so Resume stays last (every Resume button jumps to `#resume`).
