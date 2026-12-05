@@ -75,7 +75,7 @@ education:
 
 skills:
   - group: AI & Machine Learning
-    items: [RAG, LangChain, LlamaIndex, PyTorch, ML.NET, Ragas, LangSmith, Vector search (ChromaDB, Pinecone), SHAP / explainable AI, Prompt engineering, LLM orchestration]
+    items: [RAG, LangChain, LlamaIndex, PyTorch, ML.NET, Ragas, LangSmith, "Vector search (ChromaDB, Pinecone)", SHAP / explainable AI, Prompt engineering, LLM orchestration]
   - group: Software Engineering
     items: [Python (NumPy, Pandas), C# / .NET, SQL, JavaScript, FastAPI, REST APIs, Flutter, Streamlit]
   - group: Cloud & Tools

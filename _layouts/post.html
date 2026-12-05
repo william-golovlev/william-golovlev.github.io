@@ -24,9 +24,6 @@ layout: default
     <h1 class="text-[2rem] sm:text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-on-surface mb-6 leading-tight">{{ page.title }}</h1>
 
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 mb-8 pb-6 border-b border-black/10">
-      <img src="{{ '/assets/pfp.png' | relative_url }}" alt="" class="w-7 h-7 rounded-full object-cover"/>
-      <a href="{{ '/about.html' | relative_url }}" class="font-semibold text-zinc-800 hover:underline">William Golovlev</a>
-      <span>·</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       <span class="hidden sm:inline">·</span>
       <span>{{ readtime }} min read</span>
@@ -83,7 +80,6 @@ layout: default
     <aside class="mt-12 rounded-[28px] bg-white/80 ring-1 ring-black/5 shadow-sm p-6 md:p-8 flex flex-col sm:flex-row gap-6 items-start">
       <img src="{{ '/assets/pfp.png' | relative_url }}" alt="William Golovlev" class="w-16 h-16 rounded-2xl object-cover"/>
       <div class="flex-1">
-        <p class="font-headline font-bold text-lg">Written by William Golovlev</p>
         <p class="text-on-surface-variant mb-4">{{ site.data.profile.current_role }} at {{ site.data.profile.current_company }}. {{ site.data.profile.headline }}</p>
         <div class="flex flex-wrap gap-2">
           <a href="{{ '/portfolio.html' | relative_url }}" class="rounded-full bg-zinc-900 text-white px-4 py-2 text-sm font-semibold hover:bg-zinc-700 active:scale-95 transition-all">See my projects</a>

@@ -1,0 +1,26 @@
+{% comment %}
+  Person structured data for Google (who the site is about: job, employer, photo, profiles).
+  Only on the home and About pages. Everything comes from _config.yml (author, social links)
+  and _data/profile.yml (role, company, first skills group), so there is nothing to edit here.
+{% endcomment %}
+{% assign me = site.data.profile %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ '/#person' | absolute_url | jsonify }},
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ site.logo | absolute_url | jsonify }},
+    "jobTitle": {{ me.current_role | jsonify }},
+    "worksFor": { "@type": "Organization", "name": {{ me.current_company | jsonify }} },
+    "description": {{ me.headline | jsonify }},
+    "email": {{ site.email | prepend: 'mailto:' | jsonify }},
+    "knowsAbout": {{ me.skills.first.items | jsonify }},
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+}
+</script>

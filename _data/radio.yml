@@ -8,7 +8,7 @@
 #   2. Add it under the station's tracks with its title and that file name.
 #   youtube: optional, the id from the YouTube link (youtube.com/watch?v=THIS_PART); adds a "watch" link.
 name: Chillout FM
-artist: WilliamTrillion
+artist: William Golovlev
 artist_url: https://www.youtube.com/@williamtrillion992
 
 stations:
