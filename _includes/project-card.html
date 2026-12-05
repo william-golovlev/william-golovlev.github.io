@@ -7,11 +7,13 @@
 {% assign p = include.p %}
 {% assign accent = p.accent | default: '#007aff' %}
 {% assign cats = p.category | join: ' ' | default: 'other' %}
-{% assign external = true %}{% if p.url contains '://' %}{% else %}{% assign external = false %}{% endif %}
-{% capture main_link %}<a class="stretch" href="{% if external %}{{ p.url }}{% else %}{{ p.url | relative_url }}{% endif %}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.name }}</a>{% endcapture %}
-{% capture writeup %}{% if p.writeup %}<a class="above inline-flex items-center gap-1 text-sm font-semibold opacity-70 hover:opacity-100 underline-offset-4 hover:underline" href="{{ p.writeup | relative_url }}"><span class="material-symbols-outlined text-[17px]">visibility</span>Case study</a>{% endif %}{% endcapture %}
+{% comment %} No public demo? Leave url empty: the card then opens the write-up and says "Read case study". {% endcomment %}
+{% assign href = p.url | default: p.writeup %}
+{% assign external = true %}{% if href contains '://' %}{% else %}{% assign external = false %}{% endif %}
+{% capture main_link %}<a class="stretch" href="{% if external %}{{ href }}{% else %}{{ href | relative_url }}{% endif %}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.name }}</a>{% endcapture %}
+{% capture writeup %}{% if p.writeup and p.url %}<a class="above inline-flex items-center gap-1 text-sm font-semibold opacity-70 hover:opacity-100 underline-offset-4 hover:underline" href="{{ p.writeup | relative_url }}"><span class="material-symbols-outlined text-[17px]">visibility</span>Case study</a>{% endif %}{% endcapture %}
 {% capture tags %}{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endcapture %}
-{% capture go %}<span class="inline-flex items-center gap-1 text-sm font-semibold" style="color:{{ accent }}">Try it <span class="material-symbols-outlined text-[18px] go go-ne">north_east</span></span>{% endcapture %}
+{% capture go %}<span class="inline-flex items-center gap-1 text-sm font-semibold" style="color:{{ accent }}">{% if p.url %}Try it <span class="material-symbols-outlined text-[18px] go go-ne">north_east</span>{% else %}Read case study <span class="material-symbols-outlined text-[18px] go">arrow_forward</span>{% endif %}</span>{% endcapture %}
 
 {% assign slug = p.name | slugify %}
 {% assign shot = nil %}
@@ -121,6 +123,21 @@
     </div>
     {% if shot %}<div class="{% if p.featured %}md:w-[38%]{% endif %} shrink-0">{{ frame }}</div>
     {% elsif placeholder != '' %}<div class="{% if p.featured %}md:w-[38%]{% endif %} shrink-0">{{ placeholder }}</div>{% endif %}
+  </div>
+</article>
+
+{% when 'sms' %}
+<article class="pcard{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="sms-banner">
+    <div class="sms-bar" aria-hidden="true"><div class="sms-avatar">{{ p.emoji | default: '📅' }}</div><div class="sms-who">Event Bot</div></div>
+    {% include sms-thread.html %}
+  </div>
+  <div class="p-7 flex flex-col flex-1">
+    <div class="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold"><span class="sms-chip"><i></i>{{ p.host_label | default: 'Text-message bot' }}</span></div>
+    <h2 class="text-xl font-bold font-headline tracking-tight mb-2">{{ main_link }}</h2>
+    <p class="text-sm text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
+    <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
+    <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
   </div>
 </article>
 

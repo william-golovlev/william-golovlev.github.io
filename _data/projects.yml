@@ -6,6 +6,7 @@
 #   app          App Store listing (uses icon image, store_category, platforms)
 #   neon         dark card with glowing waveform (good for Vercel/web apps)
 #   pixel        Minecraft-style pixel art (SpigotMC plugins)
+#   sms          text-message thread that plays on loop (the SMS Event Planner bot)
 #   plain        simple card with an emoji tile (use for anything else, e.g. GitHub repos)
 # featured: true makes the card full width (use for 1-2 projects max).
 # huggingface only:
@@ -16,7 +17,9 @@
 # accent: hex color for tags, hover glow and link color.
 # source: optional link to the code (shows a "Source" link).
 # writeup: link to the blog post about it. Shows as "Case study" (with the screenshot shown at the top of that post).
-# Every card's main button says "Try it" (kept the same on purpose).
+# url: the live demo. Every card's main button says "Try it".
+#   No public demo (private code, invite-only bot)? Leave url out and set writeup: the card
+#   then opens the write-up and says "Read case study". One of url / writeup is required.
 # Screenshots: no field needed. Drop an image in assets/projects/screenshots/ named after the
 #   project (lowercase, dashes): fitxai.png, xai-doc-assistant.png, seed-oils-rag.png,
 #   rooted-remedies.png, synthzam.png, spellcombo.png. png/jpg/webp all work.
@@ -93,18 +96,18 @@
     auto-merging retrieval keep context intact, and a similarity-score gate refuses to answer
     anything the studies don't support.
 
-# NOTE (2026-12-04): SynthZam's backend doesn't work yet; it's kept for its looks. Fix the app or
-# remove this entry before pointing employers at it.
-- name: SynthZam
-  style: neon
-  url: https://trance-auditor.vercel.app/
-  host_label: Vercel
-  accent: "#00eab7"
-  category: [ai, apps]
-  tags: [Audio ML, Demucs, LLM]
+- name: SMS Event Planner
+  style: sms
+  writeup: /blog/sms-event-planner/
+  host_label: Text-message bot
+  emoji: "📅"
+  accent: "#1fa64a"
+  category: [ai]
+  tags: [LLM agent, Twilio, FastAPI, Google Calendar]
   description: >-
-    Shazam for synth nerds. Drop in a track and it names the drum machines and synths behind
-    the sound, using Demucs stem separation and an LLM fast mode.
+    A group texts one number to plan events. An LLM pulls the details out of messy texts, plain Python
+    asks for what's missing, confirms, and puts it on a shared Google Calendar. RSVPs, reminders and an
+    approval queue included.
 
 - name: SpellCombo
   style: pixel
@@ -119,3 +122,16 @@
     One wand, many spells. Chain swings, pushes and twirls into combos to fire arcane arrows,
     call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
     first got me excited about programming.
+
+# NOTE (2026-12-04): SynthZam's backend doesn't work yet; it's kept for its looks. Fix the app or
+# remove this entry before pointing employers at it.
+- name: SynthZam
+  style: neon
+  url: https://trance-auditor.vercel.app/
+  host_label: Vercel
+  accent: "#00eab7"
+  category: [ai, apps]
+  tags: [Audio ML, Demucs, LLM]
+  description: >-
+    Shazam for synth nerds. Drop in a track and it names the drum machines and synths behind
+    the sound, using Demucs stem separation and an LLM fast mode.

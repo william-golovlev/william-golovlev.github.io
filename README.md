@@ -23,9 +23,12 @@ Pages CMS is free. The forms only allow valid values (categories, card styles an
 | `app` | App Store listing with icon + GET button | mobile apps (upload a square icon) |
 | `neon` | dark card with a glowing waveform | web apps (Vercel etc.) |
 | `pixel` | Minecraft pixel art | Minecraft / SpigotMC plugins |
+| `sms` | green text-message thread that plays on loop | the SMS Event Planner (text-message bots) |
 | `plain` | simple emoji tile | anything else (GitHub repos, etc.) |
 
 Turn on **featured** to make a card full width. Use it for 1–2 projects.
+
+No public demo (private code, invite-only bot)? Leave **Link** empty and fill in **writeup**. The card then opens the write-up and says "Read case study" instead of "Try it".
 
 Demo down on purpose? Fill in **offline_note** (e.g. "Demo paused · needs more CPU") and it replaces the live pill.
 
