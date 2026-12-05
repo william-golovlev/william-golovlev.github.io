@@ -11,6 +11,7 @@
   })();
 </script>
 {% seo %}
+{% if page.url == "/" or page.url == "/about.html" %}{% include person-schema.html %}{% endif %}
 {% feed_meta %}
 <link rel="icon" type="image/png" href="{{ '/assets/will.png' | relative_url }}"/>
 <link rel="apple-touch-icon" href="{{ page.app_icon | default: '/assets/will.png' | relative_url }}"/>

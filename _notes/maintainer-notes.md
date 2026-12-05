@@ -55,6 +55,12 @@ Last updated: 2026-12-04
 11. **Moonlick: released 2026-12-04.** Repo github.com/william-golovlev/Moonlick (AGPL-3.0, source public). Release "Moonlick v0.1.0" has tag `Update` (odd name, works; `releases/latest` resolves). Card `url` = releases/latest, `source` = repo, `writeup` /blog/moonlick/. Bugs go to GitHub Issues (post links there; no download/mailto buttons, the card's "Try it" is the download). Unverified by us: drag-to-DAW, offline preview sounds (see `../Moonlick/release/RELEASE_STEPS.md`).
 
 ## Changelog
+- 2026-12-04 (21)
+  - Moonlick hero `assets/blog-images/24.png` rebuilt at 1600x900 (= the post's 16:9 frame): full UI from `../Moonlick/docs/screenshot.png` inside a window frame on a gradient, so crops/rounded corners only hit the frame.
+  - "WilliamTrillion" removed (owner: temporary YouTube handle, not his name). Radio artist is now William Golovlev (`_data/radio.yml`, page title/description, manifest); `artist_url` still points at the YouTube channel.
+  - Posts: no author name in the byline or "Written by" in the end card (owner: the nav already shows his name). SEO author unchanged.
+  - SEO: `_includes/person-schema.html` (ProfilePage + Person JSON-LD: role, company, photo, sameAs profiles, skills) on `/` and `/about.html`, all from `_config.yml` + `_data/profile.yml`. Portfolio meta description updated. Fixed `profile.yml` skill "Vector search (ChromaDB, Pinecone)" being split at its comma (needs quotes in a [ ] list).
+  - Moonlick hero enlarged (window ~85% of the frame).
 - 2026-12-04 (20)
   - Blog hero is now a pinned post: front matter `pinned: true` (CMS toggle), push_pin icon + "Pinned"; falls back to newest ("New"). Hero post is skipped in the grid. Validator warns if more than one is pinned. Pinned now: SMS Event Planner.
   - Moonlick post expanded (dataset choice, Markov model as a tiny language model, generate-and-verify, MIR chord/key finding). Source: `../Moonlick/TECH.md` (owner's notes for write-ups). Build credit: owner led; AI coding agents used for implementation (owner asked: factual, professional, no bold tool name).

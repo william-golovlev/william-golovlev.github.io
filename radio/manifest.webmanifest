@@ -1,7 +1,7 @@
 {
   "name": "Chillout FM",
   "short_name": "Chillout FM",
-  "description": "Downtempo radio by WilliamTrillion: Balearic, psychill, chillout trance, deep house, velvet lounge.",
+  "description": "Downtempo radio by William Golovlev: Balearic, psychill, chillout trance, deep house, velvet lounge.",
   "start_url": "/radio/",
   "scope": "/radio/",
   "display": "standalone",
