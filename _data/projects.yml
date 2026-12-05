@@ -61,17 +61,20 @@
     asks for what's missing, confirms, and puts it on a shared Google Calendar. RSVPs, reminders and an
     approval queue included.
 
-- name: Mixpath
-  style: neon
-  url: https://mixpath.vercel.app
-  host_label: Vercel
-  accent: "#46d9b0"
+# Moonlick: free VST3, v0.1.0 released on GitHub (william-golovlev/Moonlick, AGPL-3.0). Bug reports: GitHub Issues.
+- name: Moonlick
+  style: plugin
+  url: https://github.com/william-golovlev/Moonlick/releases/latest
+  source: https://github.com/william-golovlev/Moonlick
+  writeup: /blog/moonlick/
+  host_label: Free VST3 plugin
+  accent: "#ff6b4a"
   category: [apps]
-  tags: [WebAssembly, Essentia.js, Simulated annealing]
+  tags: [JUCE, MIDI, Music theory]
   description: >-
-    Turn a folder of tracks into a DJ set that flows. It measures key, tempo and energy right in your
-    browser, then a simulated-annealing search finds the order with smooth key changes and an energy
-    curve that builds. On the sample library, key clashes drop from 14 to 0. Nothing is uploaded.
+    A MIDI idea generator for chill electronic and lounge music. Pick a genre and an instrument, hit
+    Generate, then drag the loop or a full song onto a track in your DAW. Note choices draw on
+    statistics from real jazz solos in the Weimar Jazz Database.
 
 - name: SpellCombo
   style: pixel
@@ -87,20 +90,17 @@
     call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
     first got me excited about programming.
 
-# Moonlick: free VST3, v0.1.0 released on GitHub (william-golovlev/Moonlick, AGPL-3.0). Bug reports: mailto button in the write-up.
-- name: Moonlick
-  style: plugin
-  url: https://github.com/william-golovlev/Moonlick/releases/latest
-  source: https://github.com/william-golovlev/Moonlick
-  writeup: /blog/moonlick/
-  host_label: Free VST3 plugin
-  accent: "#ff6b4a"
+- name: Mixpath
+  style: neon
+  url: https://mixpath.vercel.app
+  host_label: Vercel
+  accent: "#46d9b0"
   category: [apps]
-  tags: [JUCE, MIDI, Music theory]
+  tags: [WebAssembly, Essentia.js, Simulated annealing]
   description: >-
-    A MIDI idea generator for chill electronic and lounge music. Pick a genre and an instrument, hit
-    Generate, then drag the loop or a full song onto a track in your DAW. Note choices draw on
-    statistics from real jazz solos in the Weimar Jazz Database.
+    Turn a folder of tracks into a DJ set that flows. It measures key, tempo and energy right in your
+    browser, then a simulated-annealing search finds the order with smooth key changes and an energy
+    curve that builds. On the sample library, key clashes drop from 14 to 0. Nothing is uploaded.
 
 - name: Seed Oils RAG
   style: huggingface

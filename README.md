@@ -9,7 +9,7 @@ My personal site: https://william-golovlev.github.io
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
 2. Open the repo `william-golovlev/william-golovlev.github.io`. The first time, it will ask you to install the Pages CMS GitHub App. Allow it for this repo.
 3. On the left you'll see:
-   - **Blog posts**: write or edit articles. Click *New post*, fill in the form, then *Save*.
+   - **Blog posts**: write or edit articles. Click *New post*, fill in the form, then *Save*. Turn on **pinned** to put a post in the big card at the top of the blog (pin one at a time; with none pinned, the newest post goes there).
    - **Projects**: the Portfolio page. Add a project, pick a *style* (see below), then save.
    - **Profile & About page**: headline, bio, jobs, skills, certifications.
 4. Saving publishes the change. The live site updates in about 1–2 minutes.

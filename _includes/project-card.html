@@ -12,7 +12,7 @@
 {% assign external = true %}{% if href contains '://' %}{% else %}{% assign external = false %}{% endif %}
 {% comment %} Nothing to link to yet (no url, no writeup): the card shows its name and "Coming soon". {% endcomment %}
 {% capture main_link %}{% if href %}<a class="stretch" href="{% if external %}{{ href }}{% else %}{{ href | relative_url }}{% endif %}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endcapture %}
-{% capture writeup %}{% if p.writeup and p.url %}<a class="above inline-flex items-center gap-1 text-sm font-semibold opacity-70 hover:opacity-100 underline-offset-4 hover:underline" href="{{ p.writeup | relative_url }}"><span class="material-symbols-outlined text-[17px]">visibility</span>Case study</a>{% endif %}{% endcapture %}
+{% capture writeup %}{% if p.writeup and p.url %}<a class="above group/cs inline-flex items-center gap-1 text-sm font-semibold opacity-70 hover:opacity-100" href="{{ p.writeup | relative_url }}"><span class="material-symbols-outlined text-[17px]">visibility</span><span class="underline-offset-4 group-hover/cs:underline">Case study</span></a>{% endif %}{% endcapture %}
 {% capture tags %}{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endcapture %}
 {% capture go %}<span class="inline-flex items-center gap-1 text-sm font-semibold" style="color:{{ accent }}">{% if p.url %}Try it <span class="material-symbols-outlined text-[18px] go go-ne">north_east</span>{% elsif p.writeup == nil %}Coming soon <span class="material-symbols-outlined text-[18px]">schedule</span>{% else %}Read case study <span class="material-symbols-outlined text-[18px] go">arrow_forward</span>{% endif %}</span>{% endcapture %}
 

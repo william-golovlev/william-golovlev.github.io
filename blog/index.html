@@ -6,8 +6,9 @@ body_class: "bg-background text-on-surface font-body antialiased selection:bg-[#
 
 
 {% comment %}
-  Articles, styled like the App Store "Today" tab: big hero card for the newest post (page 1),
-  then rounded cards. Category colors: the `cat_colors` list below (add new categories there too).
+  Articles, styled like the App Store "Today" tab: big hero card on page 1 for the pinned post
+  (front matter `pinned: true`, the first one if several; the newest post if none), then rounded cards.
+  The hero post is left out of the grid so it isn't shown twice. Category colors: the `cat_colors` list below (add new categories there too).
 {% endcomment %}
 {% assign cat_colors = "AI/ML:#5856d6,AI Engineering:#007aff,AI Ethics:#ff2d55,Data Engineering:#34c759,Projects:#ff9500,Career & Tech:#af52de" | split: "," %}
 <style>
@@ -52,20 +53,18 @@ body_class: "bg-background text-on-surface font-body antialiased selection:bg-[#
 
 <!-- Posts Grid -->
 <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16">
-  {% for post in paginator.posts %}
+  {% assign pinned = site.posts | where: "pinned", true | first %}
+  {% assign hero = pinned | default: site.posts.first %}
+  {% if paginator.page == 1 and hero %}{% assign post = hero %}
   {% assign image_url = post.image | default: '/assets/blog-images/21.png' %}
   {% assign cat = post.category | default: 'AI/ML' %}
-  {% assign color = '#007aff' %}
-  {% for pair in cat_colors %}{% assign kv = pair | split: ":" %}{% if kv[0] == cat %}{% assign color = kv[1] %}{% endif %}{% endfor %}
   {% assign words = post.content | number_of_words %}{% assign readtime = words | divided_by: 200 | ceil %}{% if readtime == 0 %}{% assign readtime = 1 %}{% endif %}
-
-  {% if forloop.first and paginator.page == 1 %}
-  <!-- Hero: newest post -->
+  <!-- Hero: pinned post (or newest) -->
   <article class="today keep-light group relative isolate overflow-hidden bg-zinc-900 md:col-span-2 lg:col-span-3 min-h-[420px] md:min-h-[480px] flex items-end post-item">
     <img class="absolute inset-0 -z-10 w-full h-full object-cover" alt="" src="{{ image_url | relative_url }}"/>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/50 to-black/10"></div>
     <div class="p-6 sm:p-10 max-w-3xl">{% comment %} not positioned, so the title link covers the whole card {% endcomment %}
-      <div class="text-[11px] font-bold uppercase tracking-[0.15em] text-white/75">New · {{ cat }}</div>
+      <div class="inline-flex items-center gap-1.5 rounded-full bg-black/45 backdrop-blur-md ring-1 ring-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white/90">{% if pinned %}<span class="material-symbols-outlined text-[16px] rotate-45" style="font-variation-settings:'FILL' 1" aria-hidden="true">push_pin</span>Pinned{% else %}New{% endif %} · {{ cat }}</div>
       <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-headline font-extrabold tracking-tight leading-[1.08] text-white">
         <a href="{{ post.url | relative_url }}" class="after:absolute after:inset-0">{{ post.title }}</a>
       </h2>
@@ -76,7 +75,15 @@ body_class: "bg-background text-on-surface font-body antialiased selection:bg-[#
       </div>
     </div>
   </article>
-  {% else %}
+  {% endif %}
+  {% for post in paginator.posts %}
+  {% if post.url == hero.url %}{% continue %}{% endif %}
+  {% assign image_url = post.image | default: '/assets/blog-images/21.png' %}
+  {% assign cat = post.category | default: 'AI/ML' %}
+  {% assign color = '#007aff' %}
+  {% for pair in cat_colors %}{% assign kv = pair | split: ":" %}{% if kv[0] == cat %}{% assign color = kv[1] %}{% endif %}{% endfor %}
+  {% assign words = post.content | number_of_words %}{% assign readtime = words | divided_by: 200 | ceil %}{% if readtime == 0 %}{% assign readtime = 1 %}{% endif %}
+
   <article class="today group relative overflow-hidden bg-white flex flex-col post-item">
     <div class="aspect-[16/10] w-full overflow-hidden bg-zinc-100">
       <img class="w-full h-full object-cover" alt="" loading="lazy" src="{{ image_url | relative_url }}"/>
@@ -93,7 +100,6 @@ body_class: "bg-background text-on-surface font-body antialiased selection:bg-[#
       </div>
     </div>
   </article>
-  {% endif %}
   {% endfor %}
 </div>
 
