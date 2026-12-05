@@ -177,6 +177,37 @@ description: "Projects by William Golovlev: explainable AI, RAG systems, a DJ se
   .sms-thread .s5 { animation-name: sms5; } @keyframes sms5 { 0%,47% { opacity:0; transform:translateY(8px) scale(.96); } 52%,90% { opacity:1; transform:none; } 97%,100% { opacity:0; transform:translateY(-4px); } }
   .sms-thread .s6 { animation-name: sms6; } @keyframes sms6 { 0%,58% { opacity:0; transform:translateY(8px) scale(.96); } 63%,90% { opacity:1; transform:none; } 97%,100% { opacity:0; transform:translateY(-4px); } }
 
+
+  /* Plugin (Moonlick): mini plugin window, see _includes/moonlick-scene.html. Fonts/colors from Moonlick's mockup. */
+  .ml-banner { position: relative; padding: 22px 20px 0; height: 262px; overflow: hidden;
+               background: radial-gradient(90% 90% at 0% 0%, #ffc6a8 0%, transparent 60%), radial-gradient(90% 90% at 100% 100%, #cdbbff 0%, transparent 60%), #ffeadd; }
+  .ml-window { position: relative; background: #ffeadd; border-radius: 16px 16px 0 0; padding: 12px 14px 12px; color: #1e1a16;
+               box-shadow: 0 0 0 1px rgba(30,26,22,.08), 0 24px 44px -18px rgba(90,38,24,.45); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .pcard:hover .ml-window { transform: translateY(-5px); }
+  .ml-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .ml-logo { font-family: 'Fraunces', Georgia, serif; font-style: italic; }
+  .ml-logo { display: inline-flex; align-items: center; gap: 5px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .ml-meta, .ml-drag { font: 500 9.5px/1 'JetBrains Mono', ui-monospace, monospace; color: #6b5a4e; }
+  .ml-genres { display: flex; gap: 5px; margin-bottom: 9px; overflow: hidden; }
+  .ml-genres span { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 9px 6px 5px; border-radius: 8px;
+                    background: var(--c); color: var(--i); font: italic 600 10px/1.1 'Fraunces', Georgia, serif; }
+  .ml-genres span.sel { box-shadow: 0 0 0 2px #1e1a16; }
+  .ml-roll { position: relative; height: 92px; border-radius: 6px; overflow: hidden;
+             background: repeating-linear-gradient(180deg, rgba(255,107,74,.10) 0 8px, transparent 8px 16px), #fff3ec;
+             box-shadow: inset 0 0 0 1px rgba(30,26,22,.08); }
+  .ml-bar { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(30,26,22,.14); }
+  .ml-roll b { position: absolute; height: 5px; border-radius: 2px; background: #5a2618; animation: ml-note 4s linear infinite; animation-delay: calc(var(--x) * .04s - 4s); }
+  @keyframes ml-note { 0% { background: #ff6b4a; box-shadow: 0 0 8px #ff6b4a; } 12%,100% { background: #5a2618; box-shadow: none; } }
+  .ml-head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #ff6b4a; box-shadow: 0 0 6px #ff6b4a; animation: ml-sweep 4s linear infinite; }
+  @keyframes ml-sweep { from { left: 0; } to { left: 100%; } }
+  .ml-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .ml-gen { display: inline-flex; align-items: center; gap: 7px; font: italic 600 17px/1 'Fraunces', Georgia, serif; }
+  .ml-sun { width: 24px; height: 24px; border-radius: 9999px; display: grid; place-items: center; background: #ff6b4a; color: #fff; font-style: normal; font-size: 13px;
+            box-shadow: 0 6px 12px -4px rgba(255,107,74,.7); }
+  .ml-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 9999px; background: #ffeadd; color: #5a2618; }
+  .ml-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 9999px; background: rgba(255,149,0,.12); color: #9a5a00; }
+  .ml-status i { width: 7px; height: 7px; border-radius: 9999px; background: #ff9500; animation: pulse 2s infinite; }
+
   /* Featured app (phone on the right) */
   .phone-wrap.is-featured { margin: 0; height: 100%; min-height: 320px; padding-top: 34px; }
   .phone-wrap.is-featured .phone { width: 200px; }
@@ -197,8 +228,12 @@ description: "Projects by William Golovlev: explainable AI, RAG systems, a DJ se
   html.dark .sms-who { color: #d1d1d6; }
   html.dark .sms-b.bot { background: #3a3a3c; color: #fff; }
   html.dark .sms-chip { background: rgba(48,209,88,.16); color: #30d158; }
+  html.dark .ml-chip { background: rgba(255,198,168,.16); color: #ffc6a8; }
+  html.dark .ml-status { background: rgba(255,159,10,.16); color: #ff9f0a; }
   html.dark .seg button[aria-pressed="true"] { background: #48484a; color: #fff; }
 </style>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet"/>
 
 <!-- Soft background blobs (the frosted cards blur these) -->
 <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">

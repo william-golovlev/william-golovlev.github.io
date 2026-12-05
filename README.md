@@ -24,11 +24,14 @@ Pages CMS is free. The forms only allow valid values (categories, card styles an
 | `neon` | dark card with a glowing waveform | web apps (Vercel etc.) |
 | `pixel` | Minecraft pixel art | Minecraft / SpigotMC plugins |
 | `sms` | green text-message thread that plays on loop | the SMS Event Planner (text-message bots) |
+| `plugin` | mini audio-plugin window with a playing piano roll | Moonlick |
 | `plain` | simple emoji tile | anything else (GitHub repos, etc.) |
 
 Turn on **featured** to make a card full width. Use it for 1–2 projects.
 
 No public demo (private code, invite-only bot)? Leave **Link** empty and fill in **writeup**. The card then opens the write-up and says "Read case study" instead of "Try it".
+
+Not released yet? Fill in **status** (e.g. "In development") and leave Link and writeup empty. The card shows an orange pill and says "Coming soon". When it ships, add the Link and clear status.
 
 Demo down on purpose? Fill in **offline_note** (e.g. "Demo paused · needs more CPU") and it replaces the live pill.
 

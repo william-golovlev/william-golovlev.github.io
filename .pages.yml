@@ -99,9 +99,9 @@ content:
       - name: style
         type: select
         required: true
-        description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, sms = text-message thread (SMS bot), plain = simple emoji tile."
+        description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, sms = text-message thread (SMS bot), plugin = audio-plugin window (Moonlick), plain = simple emoji tile."
         options:
-          values: [huggingface, app, neon, pixel, sms, plain]
+          values: [huggingface, app, neon, pixel, sms, plugin, plain]
       - name: featured
         type: boolean
         description: Full-width card. Use for 1-2 projects at most.
@@ -109,6 +109,9 @@ content:
         label: Link
         type: string
         description: "The live demo. No public demo? Leave empty and fill in writeup: the card opens the write-up instead."
+      - name: status
+        type: string
+        description: "Not released yet? e.g. In development. Shows an orange pill; with no Link and no writeup the card says Coming soon."
       - name: host_label
         type: string
         description: "Where it lives, e.g. Hugging Face Space, Vercel, SpigotMC plugin."
