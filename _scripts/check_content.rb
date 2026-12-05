@@ -14,6 +14,7 @@ PROJECT_CATS = %w[ai apps games].freeze
 ROOT = File.expand_path("..", __dir__)
 errors = []
 warnings = []
+pinned = [] # posts with pinned: true (blog hero)
 
 def asset_exists?(path)
   return true if path.nil? || path.to_s.empty? || path.to_s.include?("://")
@@ -70,12 +71,15 @@ Dir[File.join(ROOT, "_posts", "*")].sort.each do |file|
   warnings << "#{where}: description is long (#{fm['description'].length} chars); Google cuts off around 160" if fm["description"].to_s.length > 200
   warnings << "#{where}: no tags" if fm["tags"].nil? || fm["tags"].empty?
   warnings << "#{where}: contains 'TODO'" if text.include?("TODO")
+  pinned << where if fm["pinned"] == true
 
   # Images referenced in the body
   text.scan(/!\[[^\]]*\]\((\/assets\/[^)\s]+)/).flatten.each do |img|
     errors << "#{where}: body image #{img} doesn't exist" unless asset_exists?(img)
   end
 end
+
+warnings << "#{pinned.size} posts are pinned (#{pinned.join(', ')}); only the first (newest) shows. Unpin the others." if pinned.size > 1
 
 # ---------- Projects ----------
 begin

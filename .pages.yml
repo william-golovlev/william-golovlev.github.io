@@ -77,6 +77,9 @@ content:
         type: string
         list: true
         description: A few short topics, e.g. RAG, PyTorch.
+      - name: pinned
+        type: boolean
+        description: Show this post in the big card at the top of the blog. Pin one post at a time (turn it off on the old one). With none pinned, the newest post is shown.
       - name: body
         label: Post
         type: rich-text
