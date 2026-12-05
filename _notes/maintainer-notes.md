@@ -46,14 +46,17 @@ Last updated: 2026-12-04
 6. Hugging Face Spaces go to sleep. The monthly CI check only flags 4xx errors, so a sleeping Space won't show as failing.
 7. The ML basics series (tensors → loss → radio-knobs → gradients → NN from scratch) overlaps: radio-knobs already covers the gradient step and the full loop. A content decision for the owner.
 
-8. **Screenshots in this folder by Claude (2026-12-04):** fitxai, synthzam, and rooted-remedies (the website, not the app). FitXAI was captured by clicking "Generate Workout Plan" with the app's "store my data anonymously" box ticked, so FitXAI's data store probably has one test entry.
+8. **Screenshots in this folder by Claude (2026-12-04):** fitxai and rooted-remedies (the website, not the app). FitXAI was captured by clicking "Generate Workout Plan" with the app's "store my data anonymously" box ticked, so FitXAI's data store probably has one test entry.
 9. **Hugging Face demos.**
    - Seed Oils RAG: the owner says it works. Headless tests (2026-12-04) got "outside the technical scope" even for in-library questions. `seedoils-RAG/app.py` (~lines 59–75) returns that same message for *any* exception and for empty results, so real errors are hidden. Log the exception there before trusting the refusal. Note: the resume says it deliberately declines anything the indexed studies don't support (similarity gating), so strict refusals may be by design.
    - XAI Doc Assistant: needs more CPU than the free tier. The card shows `offline_note` instead of a live pill.
-   - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`). The owner is having it rebuilt in a separate Claude session (2026-12-04); when that lands, update its card and remove the note. Moved to the end of the list so the 2-column grid has no hole.
+   - SynthZam was replaced by **Mixpath** (2026-12-04), rebuilt in `../trance_auditor/mixpath/` (own repo, not public yet, so no `source`). Live at mixpath.vercel.app. Screenshot `mixpath.webp` is the repo's `docs/screenshot.png`, cropped to 16:10. Card facts (14 → 0 key clashes, in-browser WASM, annealing) come from its README.
 10. **SMS Event Planner** has no public demo or code (owner's choice): `url` left empty, card opens the write-up. Its thread (`_includes/sms-thread.html`) and post copy use the bot's real reply strings from the private repo `agent.py`; if the bot's wording changes, update both. Thumbnail `assets/blog-images/23.png` was rendered from HTML with headless Edge.
 
 ## Changelog
+- 2026-12-04 (16)
+  - SynthZam → Mixpath (same `neon` card, accent `#46d9b0` from Mixpath's own CSS, new copy/tags/screenshot; `synthzam.webp` deleted). Category now `apps` only (no ML model in it).
+  - Portfolio order for variety: Rooted Remedies, SMS Event Planner, Mixpath, SpellCombo, Seed Oils RAG, FitXAI, XAI Doc Assistant.
 - 2026-12-04 (15)
   - New project SMS Event Planner: `sms` card style (green text thread on loop, CSS `.sms-*` in `portfolio.html`, markup `_includes/sms-thread.html`), case study `_posts/2026-12-04-sms-event-planner.md`, hero `assets/blog-images/23.png`.
   - Cards without `url` open `writeup` and say "Read case study" (`project-card.html`); validator needs `url` or `writeup`; `.pages.yml` Link no longer required; `post.html` hides the project box when there's no screenshot and no url.
