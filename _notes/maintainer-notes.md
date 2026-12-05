@@ -53,6 +53,9 @@ Last updated: 2026-12-04
    - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
 
 ## Changelog
+- 2026-12-04 (14)
+  - Articles header icon (`will.png`, right of the title) removed from `blog/index.html`.
+  - Radio volume: wheel ring replaced by a classic iPod on-screen bar (`.vol-hud` inside `#screen`, silver panel + glossy aqua fill, width from `--volw` set in `paintVol()`), slides up while spinning. Volume UI off on all touch devices (`noVol` = iOS or `pointer: coarse`, body class `novol`).
 - 2026-12-04 (13)
   - Radio volume UI: slider row under the wheel and top HUD removed. A glowing segmented ring around the click wheel (`.wheel-ring`, fill from `--vol` set in `paintVol()`) lights up while you spin, dim on hover. Status-bar `80%` is a button: tap to mute/unmute. Ring and % hidden on iPhone (page volume is read-only).
 - 2026-12-04 (12)
