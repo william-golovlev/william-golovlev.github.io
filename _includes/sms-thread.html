@@ -1,0 +1,12 @@
+{% comment %} SMS Event Planner card: a looping text thread. Bot lines are the bot's real reply text (agent.py). CSS in portfolio.html (.sms-*). {% endcomment %}
+<div class="sms-thread" aria-hidden="true">
+  <div class="sms-b me s1">game night sat 7 at sam's</div>
+  <div class="sms-b bot s2">Got it! I still need how long it will run.</div>
+  <div class="sms-b me s3">3 hrs</div>
+  <div class="sms-b bot s4">Please confirm the event details…<small>Reply 'Y' to confirm or 'N' to cancel.</small></div>
+  <div class="sms-b me s5">Y</div>
+  <div class="sms-event s6">
+    <div class="sms-cal"><b>SAT</b><span>5</span></div>
+    <div><div class="sms-t">Game Night <span class="sms-check">✓</span></div><div class="sms-s">7:00 PM · Sam's · on the calendar</div></div>
+  </div>
+</div>

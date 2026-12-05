@@ -50,9 +50,14 @@ Last updated: 2026-12-04
 9. **Hugging Face demos.**
    - Seed Oils RAG: the owner says it works. Headless tests (2026-12-04) got "outside the technical scope" even for in-library questions. `seedoils-RAG/app.py` (~lines 59–75) returns that same message for *any* exception and for empty results, so real errors are hidden. Log the exception there before trusting the refusal. Note: the resume says it deliberately declines anything the indexed studies don't support (similarity gating), so strict refusals may be by design.
    - XAI Doc Assistant: needs more CPU than the free tier. The card shows `offline_note` instead of a live pill.
-   - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`).
+   - SynthZam: backend doesn't work yet; kept for its looks (note in `_data/projects.yml`). The owner is having it rebuilt in a separate Claude session (2026-12-04); when that lands, update its card and remove the note. Moved to the end of the list so the 2-column grid has no hole.
+10. **SMS Event Planner** has no public demo or code (owner's choice): `url` left empty, card opens the write-up. Its thread (`_includes/sms-thread.html`) and post copy use the bot's real reply strings from the private repo `agent.py`; if the bot's wording changes, update both. Thumbnail `assets/blog-images/23.png` was rendered from HTML with headless Edge.
 
 ## Changelog
+- 2026-12-04 (15)
+  - New project SMS Event Planner: `sms` card style (green text thread on loop, CSS `.sms-*` in `portfolio.html`, markup `_includes/sms-thread.html`), case study `_posts/2026-12-04-sms-event-planner.md`, hero `assets/blog-images/23.png`.
+  - Cards without `url` open `writeup` and say "Read case study" (`project-card.html`); validator needs `url` or `writeup`; `.pages.yml` Link no longer required; `post.html` hides the project box when there's no screenshot and no url.
+  - `sms` added to `check_content.rb`, `.pages.yml`, README table. SynthZam moved after SpellCombo.
 - 2026-12-04 (14)
   - Articles header icon (`will.png`, right of the title) removed from `blog/index.html`.
   - Radio volume: wheel ring replaced by a classic iPod on-screen bar (`.vol-hud` inside `#screen`, silver panel + glossy aqua fill, width from `--volw` set in `paintVol()`), slides up while spinning. Volume UI off on all touch devices (`noVol` = iOS or `pointer: coarse`, body class `novol`).
