@@ -1,0 +1,27 @@
+{% comment %}
+  Moonlick card art: a mini plugin window. Genre names/colors and fonts come from Moonlick's own mockup
+  (Moonlick/design/mockup.html, GENRES). Notes light up as the playhead passes (--x = left %). CSS: .ml-* in portfolio.html.
+{% endcomment %}
+<div class="ml-window" aria-hidden="true">
+  <div class="ml-top">
+    <span class="ml-logo"><svg width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>moonlick</span>
+    <span class="ml-meta">108 BPM · A minor</span>
+  </div>
+  <div class="ml-genres">
+    <span class="sel" style="--c:#ffc6a8;--i:#5a2618">Balearic</span>
+    <span style="--c:#c6ddb4;--i:#23402a">Downtempo</span>
+    <span style="--c:#cdbbff;--i:#2c1d6b">Psychill</span>
+    <span style="--c:#ffdf8e;--i:#5a3a00">Lounge Jazz</span>
+    <span style="--c:#efd3ae;--i:#4f2a10">Organic House</span>
+  </div>
+  <div class="ml-roll">
+    <i class="ml-bar" style="left:25%"></i><i class="ml-bar" style="left:50%"></i><i class="ml-bar" style="left:75%"></i>
+    {% assign notes = "3,70,7|8,30,5|14,42,5|19,22,6|27,82,7|33,18,5|39,34,5|45,26,4|52,78,8|58,14,5|64,38,6|70,24,5|77,62,7|83,30,5|88,46,5|94,20,4" | split: "|" %}
+    {% for n in notes %}{% assign v = n | split: "," %}<b style="--x:{{ v[0] }};left:{{ v[0] }}%;top:{{ v[1] }}%;width:{{ v[2] }}%"></b>{% endfor %}
+    <i class="ml-head"></i>
+  </div>
+  <div class="ml-foot">
+    <span class="ml-gen"><span class="ml-sun">✺</span>Generate</span>
+    <span class="ml-drag">Loop · drag onto a track</span>
+  </div>
+</div>

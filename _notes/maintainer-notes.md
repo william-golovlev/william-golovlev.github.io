@@ -52,8 +52,21 @@ Last updated: 2026-12-04
    - XAI Doc Assistant: needs more CPU than the free tier. The card shows `offline_note` instead of a live pill.
    - SynthZam was replaced by **Mixpath** (2026-12-04), rebuilt in `../trance_auditor/mixpath/` (own repo, not public yet, so no `source`). Live at mixpath.vercel.app. Screenshot `mixpath.webp` is the repo's `docs/screenshot.png`, cropped to 16:10. Card facts (14 → 0 key clashes, in-browser WASM, annealing) come from its README.
 10. **SMS Event Planner** has no public demo or code (owner's choice): `url` left empty, card opens the write-up. Its thread (`_includes/sms-thread.html`) and post copy use the bot's real reply strings from the private repo `agent.py`; if the bot's wording changes, update both. Thumbnail `assets/blog-images/23.png` was rendered from HTML with headless Edge.
+11. **Moonlick: released 2026-12-04.** Repo github.com/william-golovlev/Moonlick (AGPL-3.0, source public). Release "Moonlick v0.1.0" has tag `Update` (odd name, works; `releases/latest` resolves). Card `url` = releases/latest, `source` = repo, `writeup` /blog/moonlick/ (mailto bug button). Unverified by us: drag-to-DAW, offline preview sounds (see `../Moonlick/release/RELEASE_STEPS.md`).
 
 ## Changelog
+- 2026-12-04 (19)
+  - Radio desktop (>=1024px): iPod left, station directory right (`.dir` in `radio/index.html`, SomaFM-style list: 58px swatch, name, subtitle + headline, "ON AIR"). Panel height = iPod height (JS `fit()`); stations scroll inside it, tracklist takes the rest (min 150px) and scrolls; playing station scrolled into view (`showOn()`). No page scroll down to 1280x720 (short screens hide `#hint`, shrink the wheel). Below 1024px `.dir` is `display: contents` and CSS `order` keeps the old stack.
+  - Easter egg: footer "view as plain text" (desktop only) toggles `body.textmode`, an old-web netlabel look for the panel; saved in localStorage `radio-textmode`.
+  - Header: more space between Back and the title (smaller title on phones so 360px does not truncate).
+  - Moonlick live: links point at the real repo, `source` link added, post says the source is open (AGPL-3.0).
+- 2026-12-04 (18)
+  - Moonlick release prep: card switched from `status` to `url` (GitHub releases) + `writeup`; post `_posts/2026-12-04-moonlick.md` with Download and "Report a bug" (mailto williamgolovlev@gmail.com, pre-filled ticket) buttons; hero `24.png` (the plugin UI). No `moonlick.webp` screenshot on purpose: it would repeat the hero in the post's project box.
+- 2026-12-04 (17)
+  - Moonlick (audio plugin, not compiled yet) added as a foundation: `plugin` card style, art in `_includes/moonlick-scene.html` (genre names/colors and Fraunces font from `../Moonlick/design/mockup.html`), CSS `.ml-*` + Fraunces `<link>` in `portfolio.html`.
+  - New optional `status` field: pill on the card; with no url/writeup the card says "Coming soon" and isn't a link. Added to validator, `.pages.yml`, README.
+  - Card text is one system: titles, chips, tags and the Try it / Case study row use the same font and size on every card (neon lost its mono/uppercase, Moonlick its serif title). Style comes from color and art, not fonts.
+  - Order: Rooted Remedies, SMS Event Planner, Mixpath, SpellCombo, Moonlick, Seed Oils RAG, FitXAI, XAI Doc Assistant (6 half cards, even).
 - 2026-12-04 (16)
   - SynthZam → Mixpath (same `neon` card, accent `#46d9b0` from Mixpath's own CSS, new copy/tags/screenshot; `synthzam.webp` deleted). Category now `apps` only (no ML model in it).
   - Portfolio order for variety: Rooted Remedies, SMS Event Planner, Mixpath, SpellCombo, Seed Oils RAG, FitXAI, XAI Doc Assistant.

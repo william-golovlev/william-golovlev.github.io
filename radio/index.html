@@ -328,6 +328,80 @@ theme_color: "#160f22"
   .sw-chillout-trance { background: linear-gradient(180deg, #081236, #16346e 50%, #3a7bd5), linear-gradient(90deg, #00ffb4, #7a5aff); background-blend-mode: screen; }
   .sw-deep-house { background: radial-gradient(circle at 50% 100%, #ff5a36, #7a1530 50%, #07030a); }
   .sw-velvet-lounge { background: linear-gradient(180deg, #2a0f2a, #8a3a3a 60%, #14081a 61%); }
+  /* Station directory panel (.dir). Phones/tablets: no box of its own, so hero, stations, iPod, tracklist stack as before. */
+  .dir { display: contents; }
+  .dir .masthead, .dir .rule, .chip .desc, .tm-wrap { display: none; }
+  @media (max-width: 1023.98px) { #hero { order: 1; } nav.stations { order: 2; } #ipod { order: 3; } section[aria-label="Tracklist"] { order: 4; } }
+  /* Desktop: iPod left, directory right, same height, no page scroll. Lists scroll inside the panel, never grow it. */
+  @media (min-width: 1024px) {
+    #station main { flex-direction: row; align-items: center; justify-content: center; gap: 48px; padding-top: .5rem; padding-bottom: .5rem; }
+    #ipod { width: min(400px, calc((100vh - 140px) / 1.62)); max-width: none; flex-shrink: 0; margin: 0; }
+    #ipod .wheel { zoom: clamp(.8, calc((100vh - 500px) / 400px), 1); }
+    .tm-wrap { display: inline; }
+    .hint-where { font-size: 0; } .hint-where::before { content: "on the right"; font-size: 12px; }
+    #station footer { padding-bottom: .9rem; }
+    @media (max-height: 760px) { #hint { display: none; } #ipod .wheel { zoom: .72; } }
+    .dir { display: flex; flex-direction: column; width: 440px; flex-shrink: 0; position: relative; isolation: isolate;
+      font-family: Verdana, Tahoma, sans-serif; color: #f1e9f5; animation: rise .9s cubic-bezier(.2,.8,.2,1) .2s both; }
+    .dir > * { flex-shrink: 0; }
+    .dir::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; /* soft dark fade so busy scenes stay readable */
+      background: radial-gradient(closest-side, rgba(8,4,14,.88), rgba(8,4,14,.7) 75%, transparent); filter: blur(10px); }
+    .dir .masthead { display: block; font: 700 11px/1 Verdana, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--label); margin-bottom: 10px; }
+    .dir #hero { margin: 0; text-align: left; animation: none; }
+    .dir #hero #subtitle, .dir #hero p { display: none; }
+    .dir #hero h1 { font-size: 1.7rem; line-height: 1.15; margin-top: 0; filter: none; }
+    .dir .rule { display: block; height: 1px; background: rgba(255,255,255,.22); margin: 16px 0 6px; }
+    .dir nav.stations { flex: 0 1 auto; min-height: 0; width: auto; max-width: none; margin: 0; padding: 0; animation: none;
+      flex-direction: column; flex-wrap: nowrap; gap: 0; overflow-x: hidden; overflow-y: auto; position: relative; scroll-snap-type: none;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+    .dir .stations > * { margin: 0 !important; }
+    .dir .chip { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 58px 1fr auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center;
+      padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,.12); font: 700 14px/1.2 Verdana, sans-serif; color: #fff; transition: background .2s; }
+    .dir .chip:hover { background: rgba(255,255,255,.06); }
+    .dir .chip:focus-visible { outline: 2px solid var(--label); outline-offset: -2px; }
+    .dir .chip .sw { grid-row: 1 / span 2; width: 58px; height: 58px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+    .dir .chip small { grid-column: 3; grid-row: 1; font: 700 9px/1 Verdana, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.45); opacity: 1; }
+    .dir .chip .desc { display: block; grid-column: 2 / span 2; grid-row: 2; font: 400 11.5px/1.4 Verdana, sans-serif; color: rgba(255,255,255,.65); margin-top: 3px; }
+    .dir .chip .desc b { font-weight: 400; color: var(--label); }
+    .dir .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--label) 16%, transparent); color: #fff; }
+    .dir .chip[aria-pressed="true"] small { display: none; }
+    .dir .chip[aria-pressed="true"]::after { content: "▶ ON AIR"; grid-column: 3; grid-row: 1; font: 700 9px/1 Verdana, sans-serif; letter-spacing: .12em; color: var(--label); }
+    .dir section[aria-label="Tracklist"] { flex: 1 1 0; min-height: 150px; width: auto; max-width: none; margin: 0; display: flex; flex-direction: column; animation: none; }
+    .dir section[aria-label="Tracklist"] > .velvet { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 14px; padding: 0;
+      background: none; box-shadow: none; border: 0; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .dir section[aria-label="Tracklist"] h2 { font: 700 11px/1 Verdana, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+    .dir #tracklist { flex: 1; min-height: 0; overflow-y: auto; font-family: Verdana, sans-serif; font-size: 12px;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+
+    /* Easter egg (footer "view as plain text"): a plain old-web netlabel page instead */
+    .textmode .dir { background: rgba(8,6,12,.82); border: 1px solid rgba(255,255,255,.25); padding: 18px 22px; font: 13px/1.55 'Courier New', monospace; color: #d9d4c7; }
+    .textmode .dir::before { display: none; }
+    .textmode .dir .masthead { font: 13px/1.4 'Courier New', monospace; letter-spacing: .35em; text-transform: lowercase; color: rgba(217,212,199,.6);
+      padding-bottom: 8px; border-bottom: 1px dashed rgba(217,212,199,.35); margin-bottom: 10px; }
+    .textmode .dir #hero #subtitle { display: block; font: 13px 'Courier New', monospace; letter-spacing: 0; color: #9fd36a; }
+    .textmode .dir #hero #subtitle::before { content: "now broadcasting: "; color: rgba(217,212,199,.55); }
+    .textmode .dir #hero h1 { font: 700 20px/1.3 'Courier New', monospace; color: #fff; margin-top: 6px; text-shadow: none; }
+    .textmode .dir #hero h1 #accent { font-style: normal; color: #9fd36a !important; }
+    .textmode .dir .rule { height: 0; background: none; border-top: 1px dashed rgba(217,212,199,.35); margin: 12px 0 8px; }
+    .textmode .dir nav.stations { mask-image: none; }
+    .textmode .dir nav.stations::before { content: "== stations =="; display: block; color: #ffcc66; margin-bottom: 4px; }
+    .textmode .dir .chip { display: block; padding: 0; border: 0; font: 13px/1.5 'Courier New', monospace; color: #8ab8ff; background: none; }
+    .textmode .dir .chip .sw, .textmode .dir .chip .desc b { display: none; }
+    .textmode .dir .chip .nm { text-decoration: underline; text-underline-offset: 3px; }
+    .textmode .dir .chip::before { content: "[ ] "; color: #d9d4c7; white-space: pre; }
+    .textmode .dir .chip[aria-pressed="true"]::before { content: "[x] "; color: #9fd36a; }
+    .textmode .dir .chip[aria-pressed="true"] { color: #9fd36a; }
+    .textmode .dir .chip[aria-pressed="true"]::after { content: none; }
+    .textmode .dir .chip:hover .nm { color: #fff; }
+    .textmode .dir .chip small { font: 12px 'Courier New', monospace; letter-spacing: 0; text-transform: lowercase; color: rgba(217,212,199,.45); margin-left: 1ch; }
+    .textmode .dir .chip small::before { content: "("; } .textmode .dir .chip small::after { content: ")"; }
+    .textmode .dir .chip .desc { display: block; padding-left: 4ch; margin: 0 0 4px; font: 12px/1.4 'Courier New', monospace; color: rgba(217,212,199,.55); }
+    .textmode .dir section[aria-label="Tracklist"] > .velvet { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(217,212,199,.35); }
+    .textmode .dir section[aria-label="Tracklist"] h2 { font: 13px 'Courier New', monospace; letter-spacing: 0; text-transform: none; color: #ffcc66; }
+    .textmode .dir section[aria-label="Tracklist"] h2::before { content: "== "; } .textmode .dir section[aria-label="Tracklist"] h2::after { content: " =="; }
+    .textmode .dir #tracklist { font-family: 'Courier New', monospace; font-size: 13px; mask-image: none; }
+    .textmode .dir #tracklist > * { border-color: rgba(217,212,199,.15); }
+  }
   .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 </style>
@@ -392,9 +466,9 @@ theme_color: "#160f22"
 
 <div id="station" class="relative z-10 min-h-[100svh] flex flex-col">
   <header class="relative flex items-center justify-between gap-3 px-4 sm:px-8 pt-5 sm:pt-6">
-    <div class="flex items-center gap-3 min-w-0">
+    <div class="flex items-center gap-4 sm:gap-7 min-w-0">
       <a href="{{ '/' | relative_url }}" id="back" class="aqua shrink-0" aria-label="Go back"><span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 700">chevron_left</span><span>Back</span></a>
-      <span class="thin text-2xl sm:text-3xl tracking-[0.16em] truncate">{{ R.name }}</span>
+      <span class="thin text-xl sm:text-3xl tracking-[0.14em] sm:tracking-[0.16em] truncate">{{ R.name }}</span>
     </div>
     <div class="island hidden md:flex absolute left-1/2 -translate-x-1/2 top-5 sm:top-6 items-center gap-2.5 rounded-full pl-3 pr-3.5 py-2 text-[11px] font-semibold">
       <span class="dot"></span><span id="island-text">On air</span>
@@ -413,16 +487,6 @@ theme_color: "#160f22"
   </header>
 
   <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-8">
-    <div id="hero" class="text-center mb-6 sm:mb-8 rise">
-      <div id="subtitle" class="thin text-sm sm:text-base tracking-[0.35em] text-white/80">{{ R.stations.first.subtitle }}</div>
-      <h1 class="serif text-[2.4rem] sm:text-6xl leading-[1.04] mt-3 text-white drop-shadow-[0_2px_20px_rgba(20,5,30,.5)]"><span id="headline">{{ R.stations.first.headline }}</span><br/><span id="accent" class="italic" style="color: var(--a1)">{{ R.stations.first.accent }}</span></h1>
-      <p class="mt-3 text-sm text-white/70"><span id="vibe">&nbsp;</span> · <span id="clock">&nbsp;</span></p>
-    </div>
-
-    <nav class="stations w-full max-w-4xl mb-4 rise" style="animation-delay:.06s" aria-label="Stations">
-      {% for s in R.stations %}<button type="button" class="chip" data-i="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="sw sw-{{ s.id }}"></span>{{ s.name }}{% if s.tracks.size == 0 %}<small>soon</small>{% endif %}</button>{% endfor %}
-    </nav>
-
     <section id="ipod" class="velvet w-full max-w-md rounded-[30px] p-4 sm:p-5 rise" style="animation-delay:.12s" aria-label="Player">
       <div class="screen" id="screen">
         {{ screens }}
@@ -463,11 +527,24 @@ theme_color: "#160f22"
           </div>
           <div class="text-center">
             <div id="status" class="text-sm font-semibold">&nbsp;</div>
-            <div class="text-xs text-white/50" id="hint">Pick a station above or press MENU · spin the wheel for volume</div>
+            <div class="text-xs text-white/50" id="hint">Pick a station <span class="hint-where">above</span> or press MENU · spin the wheel for volume</div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="dir" id="dir">
+      <div class="masthead">{{ R.name }} · stations</div>
+    <div id="hero" class="text-center mb-6 sm:mb-8 rise">
+      <div id="subtitle" class="thin text-sm sm:text-base tracking-[0.35em] text-white/80">{{ R.stations.first.subtitle }}</div>
+      <h1 class="serif text-[2.4rem] sm:text-6xl leading-[1.04] mt-3 text-white drop-shadow-[0_2px_20px_rgba(20,5,30,.5)]"><span id="headline">{{ R.stations.first.headline }}</span><br/><span id="accent" class="italic" style="color: var(--a1)">{{ R.stations.first.accent }}</span></h1>
+      <p class="mt-3 text-sm text-white/70"><span id="vibe">&nbsp;</span> · <span id="clock">&nbsp;</span></p>
+    </div>
+
+    <div class="rule" aria-hidden="true"></div>
+    <nav class="stations w-full max-w-4xl mb-4 rise" style="animation-delay:.06s" aria-label="Stations">
+      {% for s in R.stations %}<button type="button" class="chip" data-i="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="sw sw-{{ s.id }}"></span><span class="nm">{{ s.name }}</span>{% if s.tracks.size == 0 %}<small>soon</small>{% endif %}<span class="desc"><b>{{ s.subtitle }}</b> {{ s.headline }}</span></button>{% endfor %}
+    </nav>
 
     <section class="w-full max-w-md mt-5 rise" style="animation-delay:.24s" aria-label="Tracklist">
       <div class="velvet rounded-[24px] px-5 py-4">
@@ -478,10 +555,11 @@ theme_color: "#160f22"
         <ol id="tracklist" class="divide-y divide-white/10"></ol>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="px-5 pb-6 text-center text-[11px] text-white/45">
-    Music by {{ R.artist }} · <a href="{{ '/' | relative_url }}" class="hover:text-white/80">William Golovlev</a>
+    Music by {{ R.artist }} · <a href="{{ '/' | relative_url }}" class="hover:text-white/80">William Golovlev</a><span class="tm-wrap"> · <button type="button" id="textmode" class="underline underline-offset-2 hover:text-white/80" title="An old-web look for the station list">view as plain text</button></span>
   </footer>
 </div>
 
@@ -513,6 +591,20 @@ document.getElementById('back').addEventListener('click', function (e) {
   function vibe(h) { return h < 5 ? 'After hours' : h < 10 ? 'Morning coffee' : h < 16 ? 'Afternoon drift' : h < 20 ? 'Golden hour' : 'Late lounge'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function st() { return ST[si]; }
+  // Desktop (>=1024px): station panel beside the iPod, same height. Long lists scroll inside it.
+  var wide = matchMedia('(min-width: 1024px)'), dir = $('dir'), navEl = document.querySelector('nav.stations');
+  function fit() { dir.style.height = wide.matches ? $('ipod').offsetHeight + 'px' : ''; showOn(); }
+  function showOn() { // keep the playing station visible inside the list
+    if (!wide.matches) return; var on = navEl.querySelector('[aria-pressed="true"]'); if (!on) return;
+    var top = on.offsetTop - navEl.offsetTop, bottom = top + on.offsetHeight;
+    if (top < navEl.scrollTop || bottom > navEl.scrollTop + navEl.clientHeight) navEl.scrollTop = Math.max(0, top - navEl.clientHeight / 2 + on.offsetHeight / 2);
+  }
+  addEventListener('resize', fit); if (wide.addEventListener) wide.addEventListener('change', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe($('ipod'));
+  // Footer easter egg: old-web plain-text look for the panel (remembered)
+  function textMode(on) { body.classList.toggle('textmode', on); $('textmode').textContent = on ? 'back to normal' : 'view as plain text'; try { localStorage.setItem('radio-textmode', on ? '1' : ''); } catch (e) {} setTimeout(fit, 0); }
+  $('textmode').addEventListener('click', function () { textMode(!body.classList.contains('textmode')); });
+  try { if (localStorage.getItem('radio-textmode')) textMode(true); } catch (e) {}
   function tr() { return st().tracks[ti]; }
 
   // ---------- Station ----------
@@ -530,7 +622,8 @@ document.getElementById('back').addEventListener('click', function (e) {
     $('soon-name').textContent = s.name;
     $('sb-left').textContent = s.tracks.length ? s.name : 'Coming soon';
     $('screen').classList.toggle('is-soon', !s.tracks.length);
-    [].forEach.call(document.querySelectorAll('.chip'), function (c) { var on = +c.dataset.i === si; c.setAttribute('aria-pressed', on); if (on && c.scrollIntoView && opts.scroll) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) { var on = +c.dataset.i === si; c.setAttribute('aria-pressed', on); if (on && c.scrollIntoView && opts.scroll && !wide.matches) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+    showOn();
     $('tl-count').textContent = s.tracks.length ? s.tracks.length + ' track' + (s.tracks.length > 1 ? 's' : '') + ' · loops forever' : 'coming soon';
     $('tracklist').innerHTML = s.tracks.length ? s.tracks.map(function (t, k) {
       return '<li class="flex items-center gap-3 py-2.5 cursor-pointer" data-k="' + k + '"><span class="w-5 text-xs text-white/40 tabular-nums">' + ('0' + (k + 1)).slice(-2) + '</span>' +
@@ -678,7 +771,7 @@ document.getElementById('back').addEventListener('click', function (e) {
     $('screen').classList.add('adjusting'); clearTimeout(hudTimer); hudTimer = setTimeout(function () { $('screen').classList.remove('adjusting'); }, 1300);
   }
   $('sb-vol').addEventListener('click', function () { if (!noVol) setVol(vol === 0 ? lastVol : 0); });
-  if (noVol) { body.classList.add('novol'); $('hint').textContent = "Pick a station above or press MENU · use your device's volume buttons"; }
+  if (noVol) { body.classList.add('novol'); $('hint').innerHTML = 'Pick a station <span class="hint-where">above</span> or press MENU · use your device&rsquo;s volume buttons'; }
   paintVol();
   function step(d) { if (menuOpen) { menuSel = (menuSel + d + ST.length) % ST.length; paintMenu(); } else setVol(vol + d * 0.05); }
 

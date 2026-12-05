@@ -8,7 +8,7 @@ require "yaml"
 require "date"
 
 CATEGORIES = ["AI/ML", "AI Engineering", "AI Ethics", "Data Engineering", "Projects", "Career & Tech"].freeze
-STYLES = %w[huggingface app neon pixel sms plain].freeze
+STYLES = %w[huggingface app neon pixel sms plugin plain].freeze
 PROJECT_CATS = %w[ai apps games].freeze
 
 ROOT = File.expand_path("..", __dir__)
@@ -83,7 +83,7 @@ begin
   projects.each_with_index do |p, i|
     where = "_data/projects.yml ##{i + 1} (#{p['name'] || 'no name'})"
     %w[name style description].each { |k| errors << "#{where}: missing '#{k}'" if p[k].to_s.strip.empty? }
-    errors << "#{where}: needs a 'url' (live demo) or a 'writeup' (case study)" if p["url"].to_s.strip.empty? && p["writeup"].to_s.strip.empty?
+    errors << "#{where}: needs a 'url' (live demo), a 'writeup' (case study), or a 'status' (e.g. In development)" if p["url"].to_s.strip.empty? && p["writeup"].to_s.strip.empty? && p["status"].to_s.strip.empty?
     errors << "#{where}: style '#{p['style']}' must be one of #{STYLES.join(', ')}" if p["style"] && !STYLES.include?(p["style"])
     Array(p["category"]).each do |c|
       errors << "#{where}: category '#{c}' must be one of #{PROJECT_CATS.join(', ')}" unless PROJECT_CATS.include?(c)
