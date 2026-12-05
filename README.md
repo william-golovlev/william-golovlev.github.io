@@ -41,7 +41,7 @@ Drop an image into **`assets/projects/screenshots/`**, named after the project. 
 | XAI Doc Assistant | `xai-doc-assistant.png` | ⬜ needed (the Space was asleep) |
 | Seed Oils RAG | `seed-oils-rag.png` | ⬜ needed (the Space was asleep) |
 | Rooted Remedies | `rooted-remedies.png` | ✅ added (website). Replace it with a real **app** screenshot (portrait phone) |
-| SynthZam | `synthzam.png` | ✅ added. Better: a result screen after scanning a track |
+| Mixpath | `mixpath.webp` | ✅ added (set view from the sample library) |
 | SpellCombo | `spellcombo.png` | ⬜ needed (in-game shot of a spell going off) |
 
 - `.png`, `.jpg` and `.webp` all work. **To replace a screenshot, delete the old file first** (e.g. delete `fitxai.webp` before adding `fitxai.png`), so there is only one per project.

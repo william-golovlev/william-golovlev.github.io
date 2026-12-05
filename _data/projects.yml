@@ -9,6 +9,7 @@
 #   sms          text-message thread that plays on loop (the SMS Event Planner bot)
 #   plain        simple card with an emoji tile (use for anything else, e.g. GitHub repos)
 # featured: true makes the card full width (use for 1-2 projects max).
+# Order: keep an even number of normal cards between featured ones, or the 2-column grid leaves a hole.
 # huggingface only:
 #   space: owner/space-name  -> shows a LIVE status pill (Running / Sleeping / offline)
 #   scene: rings | doc | chat -> animated illustration in the banner (files in _includes/scenes/)
@@ -22,7 +23,7 @@
 #   then opens the write-up and says "Read case study". One of url / writeup is required.
 # Screenshots: no field needed. Drop an image in assets/projects/screenshots/ named after the
 #   project (lowercase, dashes): fitxai.png, xai-doc-assistant.png, seed-oils-rag.png,
-#   rooted-remedies.png, synthzam.png, spellcombo.png. png/jpg/webp all work.
+#   rooted-remedies.png, mixpath.png, spellcombo.png. png/jpg/webp all work.
 
 - name: Rooted Remedies
   style: app
@@ -42,6 +43,63 @@
   description: >-
     Natural remedies and wellness tips in a clean, simple mobile app. Built with Flutter and Firebase,
     live on Google Play with iOS on the way.
+
+- name: SMS Event Planner
+  style: sms
+  writeup: /blog/sms-event-planner/
+  host_label: Text-message bot
+  emoji: "📅"
+  accent: "#1fa64a"
+  category: [ai]
+  tags: [LLM agent, Twilio, FastAPI, Google Calendar]
+  description: >-
+    A group texts one number to plan events. An LLM pulls the details out of messy texts, plain Python
+    asks for what's missing, confirms, and puts it on a shared Google Calendar. RSVPs, reminders and an
+    approval queue included.
+
+- name: Mixpath
+  style: neon
+  url: https://mixpath.vercel.app
+  host_label: Vercel
+  accent: "#46d9b0"
+  category: [apps]
+  tags: [WebAssembly, Essentia.js, Simulated annealing]
+  description: >-
+    Turn a folder of tracks into a DJ set that flows. It measures key, tempo and energy right in your
+    browser, then a simulated-annealing search finds the order with smooth key changes and an energy
+    curve that builds. On the sample library, key clashes drop from 14 to 0. Nothing is uploaded.
+
+- name: SpellCombo
+  style: pixel
+  featured: true
+  url: https://www.spigotmc.org/resources/spellcombo.117711/
+  host_label: SpigotMC plugin
+  source: https://github.com/william-golovlev/MagicWandsPlugin
+  accent: "#c46a00"
+  category: [games]
+  tags: [Java, Spigot API, Minecraft 1.21]
+  description: >-
+    One wand, many spells. Chain swings, pushes and twirls into combos to fire arcane arrows,
+    call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
+    first got me excited about programming.
+
+- name: Seed Oils RAG
+  style: huggingface
+  scene: chat
+  space: william-ai-dev/Seed-Oil-Meta-Engine
+  url: https://huggingface.co/spaces/william-ai-dev/Seed-Oil-Meta-Engine
+  host_label: Hugging Face Space
+  writeup: /blog/hierarchical-rag/
+  emoji: "🛢️"
+  gradient_from: "#facc15"
+  gradient_to: "#22c55e"
+  accent: "#b58a00"
+  category: [ai]
+  tags: [RAG, LlamaIndex, Pinecone, LlamaParse]
+  description: >-
+    Ask questions about the peer-reviewed research on seed oils. Hierarchical node parsing and
+    auto-merging retrieval keep context intact, and a similarity-score gate refuses to answer
+    anything the studies don't support.
 
 - name: FitXAI
   style: huggingface
@@ -77,61 +135,3 @@
   description: >-
     Research assistant for dense technical documents. Hybrid search finds the right passages,
     and the explainability layer shows why they were picked. The write-up walks through the architecture.
-
-- name: Seed Oils RAG
-  style: huggingface
-  scene: chat
-  space: william-ai-dev/Seed-Oil-Meta-Engine
-  url: https://huggingface.co/spaces/william-ai-dev/Seed-Oil-Meta-Engine
-  host_label: Hugging Face Space
-  writeup: /blog/hierarchical-rag/
-  emoji: "🛢️"
-  gradient_from: "#facc15"
-  gradient_to: "#22c55e"
-  accent: "#b58a00"
-  category: [ai]
-  tags: [RAG, LlamaIndex, Pinecone, LlamaParse]
-  description: >-
-    Ask questions about the peer-reviewed research on seed oils. Hierarchical node parsing and
-    auto-merging retrieval keep context intact, and a similarity-score gate refuses to answer
-    anything the studies don't support.
-
-- name: SMS Event Planner
-  style: sms
-  writeup: /blog/sms-event-planner/
-  host_label: Text-message bot
-  emoji: "📅"
-  accent: "#1fa64a"
-  category: [ai]
-  tags: [LLM agent, Twilio, FastAPI, Google Calendar]
-  description: >-
-    A group texts one number to plan events. An LLM pulls the details out of messy texts, plain Python
-    asks for what's missing, confirms, and puts it on a shared Google Calendar. RSVPs, reminders and an
-    approval queue included.
-
-- name: SpellCombo
-  style: pixel
-  featured: true
-  url: https://www.spigotmc.org/resources/spellcombo.117711/
-  host_label: SpigotMC plugin
-  source: https://github.com/william-golovlev/MagicWandsPlugin
-  accent: "#c46a00"
-  category: [games]
-  tags: [Java, Spigot API, Minecraft 1.21]
-  description: >-
-    One wand, many spells. Chain swings, pushes and twirls into combos to fire arcane arrows,
-    call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
-    first got me excited about programming.
-
-# NOTE (2026-12-04): SynthZam's backend doesn't work yet; it's kept for its looks. Fix the app or
-# remove this entry before pointing employers at it.
-- name: SynthZam
-  style: neon
-  url: https://trance-auditor.vercel.app/
-  host_label: Vercel
-  accent: "#00eab7"
-  category: [ai, apps]
-  tags: [Audio ML, Demucs, LLM]
-  description: >-
-    Shazam for synth nerds. Drop in a track and it names the drum machines and synths behind
-    the sound, using Demucs stem separation and an LLM fast mode.
