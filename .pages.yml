@@ -102,9 +102,9 @@ content:
       - name: style
         type: select
         required: true
-        description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, sms = text-message thread (SMS bot), plugin = audio-plugin window (Moonlick), plain = simple emoji tile."
+        description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, sms = text-message thread (SMS bot), plugin = audio-plugin window (Moonlick), map = sea with islands + phone screenshot (TasteMap), plain = simple emoji tile."
         options:
-          values: [huggingface, app, neon, pixel, sms, plugin, plain]
+          values: [huggingface, app, neon, pixel, sms, plugin, map, plain]
       - name: featured
         type: boolean
         description: Full-width card. Use for 1-2 projects at most.

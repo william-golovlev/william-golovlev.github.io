@@ -25,9 +25,10 @@ Pages CMS is free. The forms only allow valid values (categories, card styles an
 | `pixel` | Minecraft pixel art | Minecraft / SpigotMC plugins |
 | `sms` | green text-message thread that plays on loop | the SMS Event Planner (text-message bots) |
 | `plugin` | mini audio-plugin window with a playing piano roll | Moonlick |
+| `map` | sea with two islands and a phone screenshot (from `assets/projects/screenshots/`) | TasteMap (web apps with a map look) |
 | `plain` | simple emoji tile | anything else (GitHub repos, etc.) |
 
-Turn on **featured** to make a card full width. Use it for 1–2 projects.
+Turn on **featured** to make a card full width. Use it for up to 3 projects, with an even number of normal cards between them.
 
 No public demo (private code, invite-only bot)? Leave **Link** empty and fill in **writeup**. The card then opens the write-up and says "Read case study" instead of "Try it".
 

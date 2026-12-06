@@ -7,9 +7,10 @@
 #   neon         dark card with glowing waveform (good for Vercel/web apps)
 #   pixel        Minecraft-style pixel art (SpigotMC plugins)
 #   plugin       mini audio-plugin window with a piano roll (Moonlick)
+#   map          sea with islands and a phone screenshot (TasteMap)
 #   sms          text-message thread that plays on loop (the SMS Event Planner bot)
 #   plain        simple card with an emoji tile (use for anything else, e.g. GitHub repos)
-# featured: true makes the card full width (use for 1-2 projects max).
+# featured: true makes the card full width (up to 3; keep an even number of normal cards between them).
 # Order: keep an even number of normal cards between featured ones, or the 2-column grid leaves a hole.
 # huggingface only:
 #   space: owner/space-name  -> shows a LIVE status pill (Running / Sleeping / offline)
@@ -27,7 +28,7 @@
 #   isn't clickable and says "Coming soon" (for projects that aren't released yet).
 # Screenshots: no field needed. Drop an image in assets/projects/screenshots/ named after the
 #   project (lowercase, dashes): fitxai.png, xai-doc-assistant.png, seed-oils-rag.png,
-#   rooted-remedies.png, mixpath.png, spellcombo.png. png/jpg/webp all work.
+#   rooted-remedies.png, mixpath.png, spellcombo.png, tastemap.webp. png/jpg/webp all work.
 
 - name: Rooted Remedies
   style: app
@@ -61,7 +62,7 @@
     asks for what's missing, confirms, and puts it on a shared Google Calendar. RSVPs, reminders and an
     approval queue included.
 
-# Moonlick: free VST3, v0.1.0 released on GitHub (william-golovlev/Moonlick, AGPL-3.0). Bug reports: GitHub Issues.
+# Moonlick: free VST3, v0.2.0 released on GitHub (william-golovlev/Moonlick, AGPL-3.0). Bug reports: GitHub Issues.
 - name: Moonlick
   style: plugin
   url: https://github.com/william-golovlev/Moonlick/releases/latest
@@ -76,19 +77,20 @@
     Generate, then drag the loop or a full song onto a track in your DAW. Note choices draw on
     statistics from real jazz solos in the Weimar Jazz Database.
 
-- name: SpellCombo
-  style: pixel
+# TasteMap: static web app on Cloudflare (repo william-golovlev/MovieTastes is private, so no source link). No write-up yet.
+- name: TasteMap
+  style: map
   featured: true
-  url: https://www.spigotmc.org/resources/spellcombo.117711/
-  host_label: SpigotMC plugin
-  source: https://github.com/william-golovlev/MagicWandsPlugin
-  accent: "#c46a00"
-  category: [games]
-  tags: [Java, Spigot API, Minecraft 1.21]
+  url: https://movietastes.williamgolovlev.workers.dev/
+  icon: /assets/projects/tastemap.svg
+  host_label: Web app · works offline
+  accent: "#e8603c"
+  category: [ai, apps]
+  tags: [TF-IDF, UMAP, k-means, Vanilla JS, PWA]
   description: >-
-    One wand, many spells. Chain swings, pushes and twirls into combos to fire arcane arrows,
-    call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
-    first got me excited about programming.
+    Movie, TV and anime picks from a map of your own taste. Tap a few favorites and it groups them into
+    islands, then ranks 29,000 titles in milliseconds and says why each one fits. Runs entirely on your
+    device: no account, no server, no tracking.
 
 - name: Mixpath
   style: neon
@@ -119,6 +121,20 @@
     Ask questions about the peer-reviewed research on seed oils. Hierarchical node parsing and
     auto-merging retrieval keep context intact, and a similarity-score gate refuses to answer
     anything the studies don't support.
+
+- name: SpellCombo
+  style: pixel
+  featured: true
+  url: https://www.spigotmc.org/resources/spellcombo.117711/
+  host_label: SpigotMC plugin
+  source: https://github.com/william-golovlev/MagicWandsPlugin
+  accent: "#c46a00"
+  category: [games]
+  tags: [Java, Spigot API, Minecraft 1.21]
+  description: >-
+    One wand, many spells. Chain swings, pushes and twirls into combos to fire arcane arrows,
+    call down lightning or summon a beast. 700+ downloads on SpigotMC, and a throwback to what
+    first got me excited about programming.
 
 - name: FitXAI
   style: huggingface
