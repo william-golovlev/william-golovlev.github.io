@@ -32,7 +32,7 @@ Don't hard-code content into HTML that belongs in these files.
 - Post URLs are `/blog/:slug/`. That rule is set under `defaults` in `_config.yml` and applies to posts only; pages keep `.html` URLs. Never rename a published post file; it changes the URL.
 - `redirect_from:` in old posts keeps their old category-based URLs working. Don't remove it.
 - Allowed post categories live in **two** places: `_scripts/check_content.rb` and `.pages.yml`. Change both together.
-- `sms` style (SMS Event Planner) draws its thread from `_includes/sms-thread.html`; `plugin` style (Moonlick) from `_includes/moonlick-scene.html`. `status` with no url/writeup = unreleased card ("Coming soon", not clickable).
+- `sms` style (SMS Event Planner) draws its thread from `_includes/sms-thread.html`; `plugin` style (Moonlick) from `_includes/moonlick-scene.html`; `map` style (TasteMap) is the sea/islands panel with the phone screenshot (`.tm-*` CSS). `status` with no url/writeup = unreleased card ("Coming soon", not clickable).
 - New project styles: add a `{% when %}` branch in `project-card.html`, then add the style to `.pages.yml`, `check_content.rb` and the README table.
 - New Hugging Face scenes: add `_includes/scenes/<name>.html` (+ its CSS in `portfolio.html`), then add the name to the `scene` options in `.pages.yml`. The validator checks the file exists.
 - Check layouts at 360, 414, 768 and desktop. Phone-only clutter gets `hidden sm:…`.

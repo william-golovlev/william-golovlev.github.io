@@ -157,6 +157,33 @@
   </div>
 </article>
 
+{% when 'map' %}
+{% comment %} TasteMap: the app's own sea-and-islands look, phone screenshot floating on the water. CSS: .tm-* in portfolio.html. {% endcomment %}
+{% capture sea %}<div class="tm-sea{% if p.featured %} is-featured{% endif %}" aria-hidden="true">
+  <span class="tm-wave" style="left:10%;top:22%">~</span><span class="tm-wave" style="left:78%;top:14%">~</span><span class="tm-wave" style="left:16%;top:70%">~</span><span class="tm-wave" style="left:84%;top:62%">~</span>
+  <span class="tm-isle a"></span><span class="tm-isle b"></span>
+  {% if shot %}<div class="phone"><img src="{{ shot | relative_url }}" alt="" loading="lazy"/></div>{% endif %}
+</div>{% endcapture %}
+<article class="pcard{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
+  <div class="{% if p.featured %}grid md:grid-cols-[1.15fr_1fr]{% else %}flex flex-col flex-1{% endif %}">
+    {% unless p.featured %}{{ sea }}{% endunless %}
+    <div class="p-7{% if p.featured %} md:p-9{% endif %} flex flex-col flex-1">
+      <div class="flex items-center gap-4 mb-4">
+        {% if p.icon %}<img src="{{ p.icon | relative_url }}" alt="{{ p.name }} icon" width="64" height="64" class="tile" loading="lazy"/>
+        {% else %}<div class="tile text-3xl" style="background:#bfe7f6">{{ p.emoji | default: '🗺️' }}</div>{% endif %}
+        <div class="min-w-0">
+          <h2 class="{% if p.featured %}text-2xl md:text-3xl font-extrabold{% else %}text-xl font-bold{% endif %} font-headline tracking-tight leading-tight">{{ main_link }}</h2>
+          <span class="tm-chip mt-1 text-xs font-semibold">{{ p.host_label | default: 'Web app' }}</span>
+        </div>
+      </div>
+      <p class="{% if p.featured %}text-base{% else %}text-sm{% endif %} text-on-surface-variant leading-relaxed mb-5">{{ p.description }}</p>
+      <div class="flex flex-wrap gap-2 mb-6">{{ tags }}</div>
+      <div class="mt-auto flex items-center justify-between gap-4 text-zinc-600">{{ go }}<span class="flex gap-4">{{ writeup }}{{ source }}</span></div>
+    </div>
+    {% if p.featured %}{{ sea }}{% endif %}
+  </div>
+</article>
+
 {% else %}
 <article class="pcard{% if p.featured %} md:col-span-2{% endif %}" style="--accent:{{ accent }}" data-cat="{{ cats }}">
   <div class="p-7 flex flex-col flex-1">

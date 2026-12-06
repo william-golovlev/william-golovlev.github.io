@@ -1,7 +1,7 @@
 # Maintainer notes
 
 Short reference for anyone working on the site (people or AI). Update it whenever you change something it describes.
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Map
 | Path | What |
@@ -15,7 +15,7 @@ Last updated: 2026-12-04
 | `_includes/head.html` | `{% seo %}`, feed meta, fonts, `assets/css/site.css`, dark-mode boot script, GA4 (production only). |
 | `_tailwind/input.css`, `tailwind.config.js` | Source of `assets/css/site.css`: color tokens, dark-mode remaps, iOS switch. `npm run css`; CI rebuilds on push (`css.yml`). |
 | `radio/index.html`, `_data/radio.yml`, `assets/radio/` | Chillout FM: 5 themed stations, iPod UI, mp3 playback. |
-| `_includes/project-card.html` | One card per `style`: huggingface, app, neon, pixel, plain. |
+| `_includes/project-card.html` | One card per `style`: huggingface, app, neon, pixel, sms, plugin, map, plain. |
 | `_includes/pixel-potion.svg` | Pixel art used by the `pixel` style. |
 | `assets/css/syntax.css` | Code highlighting (`rougify style monokai.sublime`). |
 | `assets/projects/` | Project icons (Rooted Remedies icon taken from the app's Play Store icon). |
@@ -51,10 +51,16 @@ Last updated: 2026-12-04
    - Seed Oils RAG: the owner says it works. Headless tests (2026-12-04) got "outside the technical scope" even for in-library questions. `seedoils-RAG/app.py` (~lines 59–75) returns that same message for *any* exception and for empty results, so real errors are hidden. Log the exception there before trusting the refusal. Note: the resume says it deliberately declines anything the indexed studies don't support (similarity gating), so strict refusals may be by design.
    - XAI Doc Assistant: needs more CPU than the free tier. The card shows `offline_note` instead of a live pill.
    - SynthZam was replaced by **Mixpath** (2026-12-04), rebuilt in `../trance_auditor/mixpath/` (own repo, not public yet, so no `source`). Live at mixpath.vercel.app. Screenshot `mixpath.webp` is the repo's `docs/screenshot.png`, cropped to 16:10. Card facts (14 → 0 key clashes, in-browser WASM, annealing) come from its README.
-10. **SMS Event Planner** has no public demo or code (owner's choice): `url` left empty, card opens the write-up. Its thread (`_includes/sms-thread.html`) and post copy use the bot's real reply strings from the private repo `agent.py`; if the bot's wording changes, update both. Thumbnail `assets/blog-images/23.png` was rendered from HTML with headless Edge.
-11. **Moonlick: released 2026-12-04.** Repo github.com/william-golovlev/Moonlick (AGPL-3.0, source public). Release "Moonlick v0.1.0" has tag `Update` (odd name, works; `releases/latest` resolves). Card `url` = releases/latest, `source` = repo, `writeup` /blog/moonlick/. Bugs go to GitHub Issues (post links there; no download/mailto buttons, the card's "Try it" is the download). Unverified by us: drag-to-DAW, offline preview sounds (see `../Moonlick/release/RELEASE_STEPS.md`).
+10. **SMS Event Planner** has no public demo or code (owner's choice): `url` left empty, card opens the write-up. Its thread (`_includes/sms-thread.html`) and post copy use the bot's real reply strings from the private repo `agent.py`; if the bot's wording changes, update both. Thumbnail `assets/blog-images/23.png` is rendered from `_notes/sms-banner.html` (headless Edge, 1200x630). It has no words on purpose: the blog hero and post title sit on top of it.
+11. **Moonlick: released 2026-12-04.** Repo github.com/william-golovlev/Moonlick (AGPL-3.0, source public). Release "Moonlick v0.1.0" has tag `Update` (odd name, works; `releases/latest` resolves). Card `url` = releases/latest, `source` = repo, `writeup` /blog/moonlick/. Bugs go to GitHub Issues (post links there; no download/mailto buttons, the card's "Try it" is the download). Unverified by us: drag-to-DAW, offline preview sounds (see `../Moonlick/release/RELEASE_STEPS.md`). Its UI is `../Moonlick/design/mockup.html` running in WebView2, so captures of the real app match the mockup. v0.2.0 (2026-12-05) colors the UI per genre; the hero is a real capture of the standalone (`build/Moonlick_artefacts/Release/Standalone/Moonlick.exe`, Psychill selected) with its Windows title bar.
+12. **TasteMap** (added 2026-12-05): movie/TV/anime recommender, `../Movie Recommendations/`. Live at movietastes.williamgolovlev.workers.dev; repo william-golovlev/MovieTastes is private (no `source`). `map` card style (`.tm-*` in `portfolio.html`), icon `assets/projects/tastemap.svg` = the app's `app/icons/icon.svg`. Screenshot `tastemap.webp` = real phone capture (390x844 @2x) after picking 10 favorites on first run. Card facts come from `docs/ARTICLE-NOTES.md`. No write-up yet: the owner wants any post dated a different week from the others so the blog doesn't look mass-produced.
 
 ## Changelog
+- 2026-12-05 (22)
+  - Moonlick hero `24.png` rebuilt from a real capture of v0.2.0 (real Windows title bar; the old one had a made-up Mac title bar).
+  - SMS Event Planner thumbnail `23.png` re-rendered with no words (its headline clashed with the hero/post title). Source `_notes/sms-banner.html`.
+  - Blog hero pill: "Pinned" only (no category); unpinned fallback still shows "New · category".
+  - New project TasteMap: new `map` card style, featured. Order: Rooted Remedies (F), SMS, Moonlick, TasteMap (F), Mixpath, Seed Oils RAG, SpellCombo (F), FitXAI, XAI Doc Assistant (2 half cards between featured ones). Validator now warns above 3 featured (was 2). `map` added to `check_content.rb`, `.pages.yml`, README.
 - 2026-12-04 (21)
   - Moonlick hero `assets/blog-images/24.png` rebuilt at 1600x900 (= the post's 16:9 frame): full UI from `../Moonlick/docs/screenshot.png` inside a window frame on a gradient, so crops/rounded corners only hit the frame.
   - "WilliamTrillion" removed (owner: temporary YouTube handle, not his name). Radio artist is now William Golovlev (`_data/radio.yml`, page title/description, manifest); `artist_url` still points at the YouTube channel.

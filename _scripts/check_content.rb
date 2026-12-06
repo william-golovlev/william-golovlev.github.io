@@ -8,7 +8,7 @@ require "yaml"
 require "date"
 
 CATEGORIES = ["AI/ML", "AI Engineering", "AI Ethics", "Data Engineering", "Projects", "Career & Tech"].freeze
-STYLES = %w[huggingface app neon pixel sms plugin plain].freeze
+STYLES = %w[huggingface app neon pixel sms plugin map plain].freeze
 PROJECT_CATS = %w[ai apps games].freeze
 
 ROOT = File.expand_path("..", __dir__)
@@ -124,7 +124,7 @@ begin
     end
   end
   featured = projects.count { |p| p["featured"] }
-  warnings << "_data/projects.yml: #{featured} featured projects; 1-2 looks best" if featured > 2
+  warnings << "_data/projects.yml: #{featured} featured projects; 3 at most looks best" if featured > 3
 rescue Psych::SyntaxError => e
   errors << "_data/projects.yml isn't valid YAML: #{e.message.lines.first.strip}"
 end
