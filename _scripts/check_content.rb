@@ -61,6 +61,7 @@ Dir[File.join(ROOT, "_posts", "*")].sort.each do |file|
   end
   errors << "#{where}: use 'category:' (one), not 'categories:'" if fm.key?("categories")
   errors << "#{where}: image #{fm['image']} doesn't exist" unless asset_exists?(fm["image"])
+  errors << "#{where}: thumb #{fm['thumb']} doesn't exist" if fm["thumb"] && !asset_exists?(fm["thumb"])
   if fm["date"]
     begin
       fm["date"].is_a?(String) ? DateTime.parse(fm["date"]) : fm["date"]

@@ -3,6 +3,7 @@ title: "SMS Event Planner: Planning Events by Group Text"
 date: 2026-11-29 12:00:00 -0800
 description: "A text-message bot that turns messy group texts into Google Calendar events. The LLM only extracts JSON; plain Python makes every decision."
 image: /assets/blog-images/23.png
+thumb: /assets/blog-images/23-thumb.png
 category: "AI Engineering"
 pinned: true
 tags: ["LLM agents", "Twilio", "FastAPI", "Google Calendar", "Python"]

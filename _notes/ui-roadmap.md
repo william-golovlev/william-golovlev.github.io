@@ -31,3 +31,11 @@ Ordered by value for the effort. Tick items off with a date.
 - [x] Radio: self-hosted audio + Media Session
 - [ ] Radio: tracks for Psychill, Chillout Trance, Deep House, Velvet Lounge
 - [ ] Per-post social images (1200×630) with the title on them, for nicer link previews.
+
+## Performance (ideas, not done, 2026-12-06)
+- Nav: `backdrop-blur-xl` on the fixed nav re-blurs on every scroll frame. Swap for a near-opaque solid background.
+- Portfolio: always-on loops (SMS thread, Moonlick piano roll + playhead, TasteMap waves, pulsing dots that animate `box-shadow`). Option: play only while the card is on screen (IntersectionObserver), or freeze them.
+- Radio iPod screen scenes still loop (rain, palm, boat, spin). Option: animate only while playing.
+- Fonts: 3 Google families + the full variable Material Symbols font on every page. Trim weights; subset icons with `&icon_names=`.
+- Blog images are 1200x630 PNGs (~300 KB each). Convert to WebP.
+- Optional "reduce motion" toggle next to dark mode.

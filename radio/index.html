@@ -37,6 +37,9 @@ theme_color: "#160f22"
   /* ---------- Scenes (used full-screen AND inside the iPod screen; sized with container units) ---------- */
   .scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
   .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; overflow: hidden; }
+  /* Full-page scene is a still picture: its looping animations (blurred, blended, under the glass panel) lagged slow PCs.
+     The iPod screen scenes (.sc-*) still move. Delete this rule to bring the page motion back. */
+  .scene *, .scene *::before, .scene *::after { animation: none !important; }
   .layer.on { opacity: 1; }
   .layer > * { position: absolute; }
   .grain { position: absolute; inset: -50%; opacity: .1; mix-blend-mode: overlay;
@@ -717,14 +720,16 @@ document.getElementById('back').addEventListener('click', function (e) {
       audio.addEventListener('play', function () { ctx.resume(); });
     } catch (e) { analyser = null; }
   }
-  var level = 0;
+  var level = 0, blank = false, vizCol = '', vizFor = '';
   function draw(t) {
+    var on = body.classList.contains('playing'); level += ((on ? 1 : 0) - level) * 0.06;
+    if (!on && level <= 0.01) { if (blank) return; blank = true; } else blank = false; // paused: clear once, then do nothing per frame
     var w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
     if (canvas.width !== w * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    var on = body.classList.contains('playing'); level += ((on ? 1 : 0) - level) * 0.06;
     if (level > 0.01) {
-      var n = 24, gap = 2, bw = (w - gap * (n - 1)) / n, col = getComputedStyle(body).getPropertyValue('--viz').trim() || '255,255,255';
+      if (vizFor !== body.dataset.station) { vizFor = body.dataset.station; vizCol = getComputedStyle(body).getPropertyValue('--viz').trim() || '255,255,255'; } // style read once per station, not every frame
+      var n = 24, gap = 2, bw = (w - gap * (n - 1)) / n, col = vizCol;
       if (analyser) analyser.getByteFrequencyData(bins);
       for (var i = 0; i < n; i++) {
         var v = analyser ? bins[Math.min(bins.length - 1, Math.floor(i * bins.length / n * 0.8))] / 255

@@ -68,6 +68,12 @@ content:
         options:
           media: blog_images
           extensions: [png, jpg, jpeg, webp]
+      - name: thumb
+        type: image
+        description: Optional. Picture for the Articles page only (use one without words, since the title is written over it). Empty = uses the header image.
+        options:
+          media: blog_images
+          extensions: [png, jpg, jpeg, webp]
       - name: category
         type: select
         required: true
