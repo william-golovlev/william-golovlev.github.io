@@ -1,6 +1,6 @@
 {% comment %} Top nav for every page except the landing page. Active link is picked from page.url. {% endcomment %}
 {% assign nav_links = "Articles|/blog/,Portfolio|/portfolio.html,About|/about.html,Contact|/contact.html" | split: "," %}
-<nav class="fixed top-0 w-full z-50 bg-white/90 border-b border-black/5">{% comment %} no backdrop blur: it re-renders every scroll frame (slow PCs) {% endcomment %}
+<nav class="fixed top-0 w-full z-50 bg-white border-b border-black/5">{% comment %} solid, no backdrop blur: it re-renders every scroll frame (slow PCs) {% endcomment %}
   <div class="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-8 py-4">
     <a class="flex items-center gap-3 text-lg md:text-xl font-bold tracking-tighter text-zinc-900 font-headline" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/pfp.png' | relative_url }}" alt="" class="w-8 h-8 rounded-full object-cover ring-1 ring-black/10"/>

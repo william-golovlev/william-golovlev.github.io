@@ -57,6 +57,9 @@ Last updated: 2026-12-06
 13. **Performance (slow-CPU owner PC, 2026-12-06).** Rules: no hover lift/zoom on cards (hover = title underline only), no `backdrop-filter` on things that scroll or sit over animation, radio page scene is a still (`.scene * { animation: none }`), radio visualizer does no work while paused and reads `--viz` once per station. Also (round 2, same day): nav has no blur (solid `bg-white/90`); looping card art (`.pcard`, `.sms-banner`, `.post-tile`) pauses off screen (`.offscreen`, script in `_layouts/default.html`); iPod screen scenes pause unless playing; footer "Less motion" switch (`html.calm`, localStorage `motion`); icon font is a subset (`icon_list` in `head.html`, profile.yml link icons auto-added; `check_content.rb` errors on an icon missing from the list); blog images have `.webp` twins (`_scripts/webp.py`, used via `_includes/webp.html` on the Articles page and post headers; link previews keep the PNG; a new PNG without a twin still works, just bigger).
 
 ## Changelog
+- 2026-12-06 (26)
+  - Nav fully solid (`bg-white`; /90 read as too see-through).
+  - Card art never loops: SMS thread plays once (6.5s) and keeps the full thread; Moonlick playhead sweeps once; pulses/typing dots/waves run 2-3 times then rest. Owner rule: an animation ends on its final frame, not the first.
 - 2026-12-06 (25) (owner OK'd; revert this commit if disliked, round 24 is separate)
   - Nav blur removed; off-screen card animations pause; iPod screen still when not playing; footer "Less motion" switch; HF ring shows filled when animations are off.
   - Icon font subset via `icon_names` (~1 MB → ~10 KB); validator checks icon names.

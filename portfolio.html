@@ -18,6 +18,7 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
     overflow: hidden;
     transition: transform .15s cubic-bezier(.2,.8,.2,1);
   }
+  /* Card art animations play ONCE (when scrolled into view) and stop on their last frame; nothing loops. */
   /* No hover lift or hover animations (slow PCs lagged); hover only underlines the title */
   .pcard:hover .stretch { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
   .pcard:active { transform: scale(.985); transition-duration: .15s; }
@@ -55,7 +56,7 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
       repeating-linear-gradient(90deg, #79c05a 0 7px, #5d9b3a 7px 14px, #8fd16a 14px 21px) 0 0 / 100% 6px no-repeat,
       repeating-linear-gradient(90deg, #866043 0 7px, #9b7653 7px 14px, #79553a 14px 21px) 0 6px / 100% 8px no-repeat; }
   @keyframes twinkle { 50% { opacity: .2; } }
-  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #34c759; box-shadow: 0 0 0 0 rgba(52,199,89,.6); animation: pulse 2s infinite; }
+  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #34c759; box-shadow: 0 0 0 0 rgba(52,199,89,.6); animation: pulse 2s 3; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 6px rgba(52,199,89,0); } 100% { box-shadow: 0 0 0 0 rgba(52,199,89,0); } }
   /* Screenshots (see _includes/project-card.html) */
   .shot-frame { position: relative; z-index: 1; border-radius: 12px; overflow: hidden; background: #fff;
@@ -88,7 +89,7 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
   .hf-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 9999px; background: #fff3d6; color: #8a5a00; }
   .hf-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 9999px; background: rgba(0,0,0,.05); color: #666; }
   .hf-status i { width: 7px; height: 7px; border-radius: 9999px; background: #bbb; }
-  .hf-status.running { background: rgba(52,199,89,.12); color: #1f7a38; } .hf-status.running i { background: #34c759; animation: pulse 2s infinite; }
+  .hf-status.running { background: rgba(52,199,89,.12); color: #1f7a38; } .hf-status.running i { background: #34c759; animation: pulse 2s 3; }
   .hf-status.sleeping { background: rgba(255,149,0,.12); color: #9a5a00; } .hf-status.sleeping i { background: #ff9500; }
   .hf-status.offline { background: rgba(0,0,0,.05); color: #777; } .hf-status.offline i { background: #aeaeb2; }
 
@@ -125,7 +126,7 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
   .bubble.me { align-self: flex-end; background: #007aff; color: #fff; border-bottom-right-radius: 6px; }
   .bubble.them { align-self: flex-start; background: #e9e9eb; border-bottom-left-radius: 6px; }
   .bubble.typing { display: flex; gap: 4px; padding: 11px 14px; }
-  .bubble.typing i { width: 7px; height: 7px; border-radius: 9999px; background: #8e8e93; animation: typing 1.2s infinite; }
+  .bubble.typing i { width: 7px; height: 7px; border-radius: 9999px; background: #8e8e93; animation: typing 1.2s 3; }
   .bubble.typing i:nth-child(2) { animation-delay: .15s; } .bubble.typing i:nth-child(3) { animation-delay: .3s; }
   @keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
   .sources { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -155,9 +156,9 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
              background: repeating-linear-gradient(180deg, rgba(255,107,74,.10) 0 8px, transparent 8px 16px), #fff3ec;
              box-shadow: inset 0 0 0 1px rgba(30,26,22,.08); }
   .ml-bar { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(30,26,22,.14); }
-  .ml-roll b { position: absolute; height: 5px; border-radius: 2px; background: #5a2618; animation: ml-note 4s linear infinite; animation-delay: calc(var(--x) * .04s - 4s); }
+  .ml-roll b { position: absolute; height: 5px; border-radius: 2px; background: #5a2618; animation: ml-note 4s linear 1 both; animation-delay: calc(var(--x) * .04s); }
   @keyframes ml-note { 0% { background: #ff6b4a; box-shadow: 0 0 8px #ff6b4a; } 12%,100% { background: #5a2618; box-shadow: none; } }
-  .ml-head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #ff6b4a; box-shadow: 0 0 6px #ff6b4a; animation: ml-sweep 4s linear infinite; }
+  .ml-head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #ff6b4a; box-shadow: 0 0 6px #ff6b4a; animation: ml-sweep 4s linear 1 both; }
   @keyframes ml-sweep { from { left: 0; } to { left: 100%; } }
   .ml-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
   .ml-gen { display: inline-flex; align-items: center; gap: 7px; font: italic 600 17px/1 'Fraunces', Georgia, serif; }
@@ -165,7 +166,7 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
             box-shadow: 0 6px 12px -4px rgba(255,107,74,.7); }
   .ml-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 9999px; background: #ffeadd; color: #5a2618; }
   .ml-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 9999px; background: rgba(255,149,0,.12); color: #9a5a00; }
-  .ml-status i { width: 7px; height: 7px; border-radius: 9999px; background: #ff9500; animation: pulse 2s infinite; }
+  .ml-status i { width: 7px; height: 7px; border-radius: 9999px; background: #ff9500; animation: pulse 2s 3; }
 
   /* Map (TasteMap): sea + islands from the app's own map, phone screenshot on top. Colors from TasteMap's icon.svg / app.css. */
   .tm-sea { position: relative; height: 250px; overflow: hidden; display: flex; justify-content: center; padding-top: 22px;
@@ -173,7 +174,7 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
   .tm-sea.is-featured { height: 100%; min-height: 340px; padding-top: 36px; }
   .tm-sea .phone { position: relative; z-index: 1; width: 176px; }
   .tm-sea.is-featured .phone { width: 210px; }
-  .tm-wave { position: absolute; color: rgba(255,255,255,.9); font: 700 22px/1 system-ui, sans-serif; animation: tm-bob 4s ease-in-out infinite; }
+  .tm-wave { position: absolute; color: rgba(255,255,255,.9); font: 700 22px/1 system-ui, sans-serif; animation: tm-bob 4s ease-in-out 2; }
   .tm-wave:nth-child(2n) { animation-delay: -2s; }
   @keyframes tm-bob { 50% { transform: translateY(-4px); } }
   .tm-isle { position: absolute; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; box-shadow: 0 0 0 7px #f8e7c3, 0 0 0 16px rgba(255,255,255,.45); }
