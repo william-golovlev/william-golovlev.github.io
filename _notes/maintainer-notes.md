@@ -57,6 +57,8 @@ Last updated: 2026-12-06
 13. **Performance (slow-CPU owner PC, 2026-12-06).** Rules: no hover lift/zoom on cards (hover = title underline only), no `backdrop-filter` on things that scroll or sit over animation, radio page scene is a still (`.scene * { animation: none }`), radio visualizer does no work while paused and reads `--viz` once per station. Also (round 2, same day): nav has no blur (solid `bg-white/90`); looping card art (`.pcard`, `.sms-banner`, `.post-tile`) pauses off screen (`.offscreen`, script in `_layouts/default.html`); iPod screen scenes pause unless playing; footer "Less motion" switch (`html.calm`, localStorage `motion`); icon font is a subset (`icon_list` in `head.html`, profile.yml link icons auto-added; `check_content.rb` errors on an icon missing from the list); blog images have `.webp` twins (`_scripts/webp.py`, used via `_includes/webp.html` on the Articles page and post headers; link previews keep the PNG; a new PNG without a twin still works, just bigger).
 
 ## Changelog
+- 2026-12-06 (28)
+  - Radio visualizer: bars ease toward the audio level (fast up ~45ms, slow down ~160ms, frame-rate independent) and peak caps hold ~280ms then fall with gravity (`cur/peak/hold/fall` arrays in `draw()`). Tunables are those numbers.
 - 2026-12-06 (27)
   - Radio: no float-up animation on load (`.rise`, `.dir`); everything appears in place.
 - 2026-12-06 (26)
