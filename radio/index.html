@@ -347,7 +347,7 @@ theme_color: "#160f22"
     #station footer { padding-bottom: .9rem; }
     @media (max-height: 760px) { #hint { display: none; } #ipod .wheel { zoom: .72; } }
     .dir { display: flex; flex-direction: column; width: 440px; flex-shrink: 0; position: relative; isolation: isolate;
-      font-family: Verdana, Tahoma, sans-serif; color: #f1e9f5; animation: rise .9s cubic-bezier(.2,.8,.2,1) .2s both; }
+      font-family: Verdana, Tahoma, sans-serif; color: #f1e9f5; }
     .dir > * { flex-shrink: 0; }
     .dir::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; /* soft dark fade so busy scenes stay readable */
       background: radial-gradient(closest-side, rgba(8,4,14,.88), rgba(8,4,14,.7) 75%, transparent); filter: blur(10px); }
@@ -407,7 +407,7 @@ theme_color: "#160f22"
     .textmode .dir #tracklist { font-family: 'Courier New', monospace; font-size: 13px; mask-image: none; }
     .textmode .dir #tracklist > * { border-color: rgba(217,212,199,.15); }
   }
-  .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+  .rise { } /* no load-in float-up animation (owner: speed); class kept as a hook */
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 </style>
 
