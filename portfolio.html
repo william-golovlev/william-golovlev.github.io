@@ -99,6 +99,8 @@ description: "Projects by William Golovlev, AI engineer: RAG systems, explainabl
   .rings circle { fill: none; stroke-width: 11; stroke-linecap: round; }
   .ring-bg { opacity: .2; }
   .ring { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: ring-fill 1.4s cubic-bezier(.2,.8,.2,1) .3s forwards; }
+  @media (prefers-reduced-motion: reduce) { .ring { stroke-dashoffset: calc(var(--len) * var(--to) / 100); } }
+  html.calm .ring { stroke-dashoffset: calc(var(--len) * var(--to) / 100); }
   @keyframes ring-fill { to { stroke-dashoffset: calc(var(--len) * var(--to) / 100); } }
   @keyframes ring-refill { 0% { stroke-dashoffset: var(--len); } 100% { stroke-dashoffset: calc(var(--len) * (var(--to) - 25) / 100); } }
   .rings-legend i { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }

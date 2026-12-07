@@ -53,7 +53,7 @@ body_class: "bg-background text-on-surface font-body antialiased selection:bg-[#
   {% assign pinned = site.posts | where: "pinned", true | first %}
   {% assign hero = pinned | default: site.posts.first %}
   {% if paginator.page == 1 and hero %}{% assign post = hero %}
-  {% assign image_url = post.thumb | default: post.image | default: '/assets/blog-images/21.png' %}
+  {% assign image_url = post.thumb | default: post.image | default: '/assets/blog-images/21.png' %}{% include webp.html %}
   {% assign cat = post.category | default: 'AI/ML' %}
   {% assign words = post.content | number_of_words %}{% assign readtime = words | divided_by: 200 | ceil %}{% if readtime == 0 %}{% assign readtime = 1 %}{% endif %}
   <!-- Hero: pinned post (or newest) -->
@@ -75,7 +75,7 @@ body_class: "bg-background text-on-surface font-body antialiased selection:bg-[#
   {% endif %}
   {% for post in paginator.posts %}
   {% if post.url == hero.url %}{% continue %}{% endif %}
-  {% assign image_url = post.thumb | default: post.image | default: '/assets/blog-images/21.png' %}
+  {% assign image_url = post.thumb | default: post.image | default: '/assets/blog-images/21.png' %}{% include webp.html %}
   {% assign cat = post.category | default: 'AI/ML' %}
   {% assign color = '#007aff' %}
   {% for pair in cat_colors %}{% assign kv = pair | split: ":" %}{% if kv[0] == cat %}{% assign color = kv[1] %}{% endif %}{% endfor %}

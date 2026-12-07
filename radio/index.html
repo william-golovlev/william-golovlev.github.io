@@ -40,6 +40,8 @@ theme_color: "#160f22"
   /* Full-page scene is a still picture: its looping animations (blurred, blended, under the glass panel) lagged slow PCs.
      The iPod screen scenes (.sc-*) still move. Delete this rule to bring the page motion back. */
   .scene *, .scene *::before, .scene *::after { animation: none !important; }
+  /* iPod screen scenes move only while music plays */
+  body:not(.playing) .screen .layer *, body:not(.playing) .screen .layer *::before, body:not(.playing) .screen .layer *::after { animation-play-state: paused !important; }
   .layer.on { opacity: 1; }
   .layer > * { position: absolute; }
   .grain { position: absolute; inset: -50%; opacity: .1; mix-blend-mode: overlay;

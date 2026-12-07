@@ -7,6 +7,8 @@
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
     var dark = t === 'dark';
     document.documentElement.classList.toggle('dark', dark);
+    /* "Less motion" (footer switch): stops looping animations site-wide, saved per visitor */
+    try { if (localStorage.getItem('motion') === 'less') document.documentElement.classList.add('calm'); } catch (e) {}
     if (!{{ page.theme_color | default: false | jsonify }}) document.querySelector('meta[name=theme-color]').content = dark ? '#1e1e22' : '#fdfbf7';
   })();
 </script>
@@ -27,7 +29,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+{% comment %} Icon font holds ONLY the icons listed here (the full font is several MB). Using a new icon in code? Add its name here; check_content.rb checks this.
+   About-page link icons from _data/profile.yml are added automatically. {% endcomment %}
+{% capture icon_list %}arrow_back arrow_forward chevron_left chevron_right close code dark_mode description download fingerprint install_desktop ios_share keyboard_arrow_down light_mode link mail menu north_east open_in_new pause person picture_in_picture_alt play_arrow push_pin radio schedule search share skip_next skip_previous smart_toy visibility volume_down volume_mute volume_off volume_up{% for l in site.data.profile.links %} {{ l.icon }}{% endfor %}{% endcapture %}
+{% assign icon_names = icon_list | split: " " | uniq | sort | join: "," %}
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names={{ icon_names }}&display=swap" rel="stylesheet"/>
 
 <!-- Styles: prebuilt Tailwind (source: _tailwind/input.css + tailwind.config.js; `npm run css`, CI rebuilds on push).
      The ?v= stamp busts the browser cache on every deploy. -->
@@ -45,6 +51,9 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; }
+  /* Looping card art pauses while scrolled off screen (class set by the script in _layouts/default.html) */
+  .offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
 </style>
 
 {% if jekyll.environment == 'production' and site.google_analytics %}

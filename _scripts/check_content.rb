@@ -176,6 +176,17 @@ end
 
 errors << "assets/resume.pdf is missing" unless File.exist?(File.join(ROOT, "assets", "resume.pdf"))
 
+# ---------- Icon font subset (head.html loads only listed Material Symbols) ----------
+head = File.read(File.join(ROOT, "_includes", "head.html"))
+listed = head[/capture icon_list %\}([^{]*)/, 1].to_s.split
+profile_icons = (YAML.safe_load(File.read(File.join(ROOT, "_data", "profile.yml"))) || {})["links"].to_a.map { |l| l["icon"] }.compact rescue []
+Dir.glob(File.join(ROOT, "{*.html,blog/*.html,radio/*.html,_includes/**/*.html,_layouts/*.html}")).each do |f|
+  File.read(f).scan(/material-symbols-outlined[^>]*>\s*([a-z0-9_]+)\s*</).flatten.uniq.each do |name|
+    next if listed.include?(name) || profile_icons.include?(name)
+    errors << "#{f.sub(ROOT + '/', '')}: icon '#{name}' isn't in the icon list in _includes/head.html (add it there or it shows as text)"
+  end
+end
+
 # ---------- Report ----------
 warnings.each { |w| puts "warning: #{w}" }
 if errors.empty?

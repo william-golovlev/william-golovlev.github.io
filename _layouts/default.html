@@ -14,5 +14,13 @@
 {% unless page.bare %}{% include nav.html %}{% endunless %}
 {{ content }}
 {% unless page.bare %}{% include footer.html %}{% endunless %}
+<script>
+  /* Pause looping card art while it's off screen (.offscreen in head.html). Add a selector here for new animated art. */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('offscreen', !e.isIntersecting); }); });
+    [].forEach.call(document.querySelectorAll('.pcard, .sms-banner, .post-tile'), function (el) { io.observe(el); });
+  })();
+</script>
 </body>
 </html>

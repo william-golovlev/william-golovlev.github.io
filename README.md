@@ -68,7 +68,7 @@ The site is always light unless a visitor flips the switch in the top bar (their
 ### Other common jobs
 - Every "Resume" button on the site jumps to the resume viewer at the bottom of About (with a Download button there).
 - **Replace the resume:** on GitHub, open the `assets` folder, click *Add file → Upload files*, drop in a file named exactly `resume.pdf`, then commit.
-- **Blog images:** upload them in the post form, or put them in `assets/blog-images/`. A size of about 1200×630 looks best when the link is shared. Optional **thumb**: a second picture used only on the Articles page (pick one without words, since the title sits on top of it).
+- **Blog images:** upload them in the post form, or put them in `assets/blog-images/`. A size of about 1200×630 looks best when the link is shared. Optional **thumb**: a second picture used only on the Articles page (pick one without words, since the title sits on top of it). After adding PNGs, running `python _scripts/webp.py` makes smaller copies the site uses automatically (optional).
 - **Change the job title shown everywhere:** use *Profile → current_role*. The home page, About page and the author box under every post all update.
 
 ## Google Search Console (one-time)
