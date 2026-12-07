@@ -2,7 +2,7 @@
 layout: post
 title: "AI Loss Functions: How a Model Knows It Is Wrong"
 date: 2026-01-25 12:00:00 -0800
-description: "Understanding how AI models measure their mistakes and learn from them."
+description: "How does a model know it's wrong? It needs a scorecard- the loss function. Darts, radio knobs and TensorFlow Playground to explain it!"
 image: /assets/blog-images/14.png
 tags: ["Machine Learning", "Loss Functions", "AI Tutorial", "Neural Networks", "Model Training"]
 category: "AI/ML"
@@ -11,7 +11,7 @@ redirect_from:
   - "/ai/ml/2026/01/25/ai-loss-functions.html"
 ---
 
-In my [last post]({% post_url 2026-01-25-tensors-explained %}) I covered tensors, the "memory" of a machine learning model. This one is about the scorecard that tells the model whether it's getting better or just guessing. That scorecard is the loss function.
+In my [last post]({% post_url 2026-01-25-tensors-explained %}) I covered tensors, the "memory" of a machine learning model. Today I want to talk about the "scorecard" that tells the model whether it's actually getting better or just guessing wildly. That scorecard is called the loss function.
 
 <div class="video-container">
   <iframe 
@@ -27,9 +27,9 @@ In my [last post]({% post_url 2026-01-25-tensors-explained %}) I covered tensors
 
 ### The dartboard analogy
 
-You're throwing darts. You remember exactly how you threw each one (angle, speed, release), but there's a catch: you can't see where the bullseye is.
+Imagine you're throwing darts at a board. You remember exactly how you threw each one (the angle, the speed, the release), but there's one big problem- you don't know where the bullseye is.
 
-You'll never improve that way. You hit the wall, but you don't know how far off you were, so you can't adjust the next throw. The loss fixes that. It's a single number for how far your throw landed from the bullseye.
+If you can't see the target, how are you supposed to get better? You might hit the wall, but without knowing how far off you were, you have no way to adjust the next throw. That's what the loss fixes. It's simply a single number for how far your throw landed from the bullseye.
 
 ### Watching it learn
 
@@ -39,13 +39,13 @@ A fresh model is neutral. It doesn't know which areas are "blue" and which are "
 
 ### Learning too fast
 
-You might think you should crank the learning rate to the max so the model learns instantly. Don't. If it learns too fast, the math blows up: the numbers get huge and stop making sense.
+Why not just crank the learning rate to the max so the model learns instantly? Because if it learns too fast, the math gets "explosive"... the numbers get huge and stop making sense.
 
 A moderate learning rate lets the model settle into the right "shape" for the data instead of overshooting and crashing. If your loss suddenly jumps or turns into `NaN`, a too-high learning rate is the first thing to check.
 
 ### How it all collapses into one number
 
-Data passes through the network's layers, and each layer has weights. I think of those weights as radio knobs.
+As data travels through the network, it passes through different layers, and each layer has weights. I like to think of those weights as radio knobs.
 
 The input (say, coordinates on a graph) gets multiplied and shifted by those knobs. At the end, all of that gets boiled down to a single number, the loss. In my example:
 
@@ -60,7 +60,7 @@ That recipe has a name: mean absolute error (MAE). Other loss functions square t
 
 Because tensors remember their history, we can hit a rewind button called `backward()`. It carries the error back through every operation and works out how much each knob (weight) contributed to the mistake.
 
-[Next up]({% post_url 2026-01-26-ai-radio-knobs %}): how the model actually turns those knobs to fix itself.
+[Next up]({% post_url 2026-01-26-ai-radio-knobs %}), we'll look at exactly how the model turns those knobs to fix itself and win the game of making perfect predictions.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: post
 title: "The AI Compass: Gradients & The Mountain of Loss"
 date: 2026-01-26 12:00:00 -0800
-description: "Understanding how gradients guide AI models down the mountain of loss toward better predictions."
+description: "With 1,000 knobs you can't just guess which way to turn them. The gradient is the compass that points the model downhill."
 image: /assets/blog-images/16.png
 tags: ["Machine Learning", "Gradients", "AI Tutorial", "Neural Networks", "Optimization"]
 category: "AI/ML"
@@ -11,19 +11,19 @@ redirect_from:
   - "/ai/ml/2026/01/26/ai-compass-gradients.html"
 ---
 
-We have our radio knobs (weights) and our scorecard (loss). But with 1,000 knobs, you can't just guess which way to turn each one. You need a compass. That's the gradient: it tells the model which direction is downhill toward a better score.
+So we have our radio knobs (weights) and our scorecard (loss). But what if you have 1,000 knobs? You can't just guess which way to turn each one, you need a compass. That's the gradient- it tells the model which direction is downhill toward a better score.
 
 ## The mountain in the fog
 
-You're standing on a foggy mountain peak, trying to reach a warm cabin in the valley.
+Picture yourself on a foggy mountain peak, trying to reach a warm cabin down in the valley.
 
 You can't see the cabin (the perfect answer), but you can feel the tilt of the ground under your boots. The gradient is a measurement of that tilt. It tells you which way is up, so you know to step the other way.
 
 ## Step size (learning rate)
 
-Even with a compass, you have to pick how big a stride to take. In AI that's the learning rate (`lr`).
+Even with a compass, you still have to pick how big a stride to take. In AI that's the learning rate (`lr`).
 
-Too small and you take baby steps; you'll be on that mountain forever. Too big and you leap blindly, maybe right over the valley and onto a different mountain.
+Too small and you're taking baby steps, you'll be on that mountain forever. Too big and you're leaping blindly, maybe right over the valley and onto a different mountain entirely!
 
 <div class="video-container">
   <iframe 
@@ -53,11 +53,11 @@ Each knob gets its own gradient. If a knob's gradient is positive, turning that 
 
 ### The "zero grad" mystery
 
-You'll see `coeffs.grad.zero_()` in my code. That's because gradients accumulate: each `backward()` call adds to whatever is already there. If you don't wipe the compass after every step, the model follows directions from your last position and your current one at the same time. It's like trying to go north and south at once.
+You'll see `coeffs.grad.zero_()` in my code. Why? Gradients accumulate- each `backward()` call adds to whatever is already there. If you don't wipe the compass after every step, the model follows directions from your last position and your current one at the same time. Kinda like trying to go north and south at once...
 
 ## Why this matters
 
-The gradient is the difference between guessing and optimizing. We're not changing numbers at random. Every adjustment moves the loss downhill, step by step, until it's as low as it'll go.
+The gradient is the difference between guessing and optimizing. We're not changing numbers at random, every adjustment moves the loss downhill, step by step, until it's as low as it'll go.
 
 Next, we put it all together in the complete training loop and follow this compass to the valley.
 

@@ -5,27 +5,27 @@ date: 2026-02-03 12:20:00 -0800
 category: "AI/ML"
 tags: ["Random Forest", "SHAP", "Streamlit", "Explainable AI", "Fitness Tech"]
 image: /assets/blog-images/19.png
-description: "How I built FitXAI, a workout coach that explains its recommendations using a multi-output Random Forest and SHAP."
+description: "I built FitXAI, a workout coach that actually tells you why it picked your plan- a multi-output Random Forest plus SHAP, and one chart that still isn't cooperating."
 author: "William Golovlev"
 redirect_from:
   - "/machine learning/2026/02/03/fitxai-implementation.html"
 ---
 
-In my Random Forests post, we covered how a forest of decision trees votes on a prediction. This post puts that to work: **FitXAI** is a workout coach that gives you a personalized plan and shows you *why* it picked each part of it.
+In my Random Forests post, we covered how a forest of decision trees votes on a prediction. Now I get to put that to work: **FitXAI** is a workout coach that gives you a personalized plan and shows you *why* it picked each part of it.
 
-## 🎯 The Idea
+## The idea
 
-Most fitness apps are black boxes. You enter your info, get a plan, and have no idea why it chose those exercises or that split. FitXAI combines three things to fix that:
+Most fitness apps are black boxes. You type in your info, get a plan, and have no clue why it chose those exercises or that split. Why should you trust it then? FitXAI mixes three things to fix that:
 
 - **Machine learning** for the recommendations (a Random Forest ensemble)
 - **SHAP values** to show which inputs drove each recommendation
-- **An LLM** to turn that into plain-English coaching notes
+- **An LLM** to turn all that into plain-English coaching notes
 
-## 🏗️ System Architecture
+## System architecture
 
-### Core Components
+### Core components
 
-The key piece is the function that turns raw SHAP output into something readable:
+The key piece is the function that turns raw SHAP output into something a person can read:
 
 ```python
 # Main prediction pipeline
@@ -36,7 +36,7 @@ def create_aggregated_explanation(shap_values, feature_names, input_transformed,
     # Generate human-readable explanations
 ```
 
-### Data Schema
+### Data schema
 
 The model takes 8 inputs:
 
@@ -55,13 +55,13 @@ FEATURE_COLS = [
 
 A preprocessing pipeline scales the numeric columns, one-hot encodes the categorical ones, and does some feature engineering on top.
 
-That's a lot of data processing, which is normal for ML, but this project had an extra wrinkle. My data didn't have one "target" like most online courses or college assignments. I needed a multi-output Random Forest that predicts 5 things at once, which meant breaking the inputs apart with the steps above and then aggregating the output back into something a person can read. I'll probably go deeper on this another time, maybe with a video on my channel.
+You'll notice with these steps as well as the code above, I had quite a bit of data processing to do. That's always a challenge with machine learning, but it's a necessary step. My tabular data did not have just one "target" like you may have seen in an online course or college. I had to create a multi-output Random Forest model that predicted 5 dimensions at once, breaking the inputs apart with the steps above, then aggregating the output to make it understandable to anyone reading. I'll probably go more into detail on this another time, perhaps with a video on my channel- but for now, let's move on to the forest itself.
 
-## 🤖 The Random Forest Ensemble
+## The Random Forest ensemble
 
-### Multi-Output Architecture
+### Multi-output architecture
 
-Instead of a single-output classifier, FitXAI uses a **multi-output Random Forest** that predicts 5 dimensions at once:
+Instead of a single-output classifier, FitXAI uses a **multi-output Random Forest** that predicts 5 dimensions at once... take this example:
 
 ```python
 {
@@ -73,15 +73,15 @@ Instead of a single-output classifier, FitXAI uses a **multi-output Random Fores
 }
 ```
 
-Predicting them together keeps the plan **coherent**: the outputs are learned jointly instead of by five separate models that might disagree.
+Predicting them together keeps the plan **coherent**, since the outputs are learned jointly instead of by five separate models that might disagree with each other.
 
-### Why a Forest and Not One Tree
+### Why a forest and not one tree
 
 Compared to a single decision tree, the forest gives you less overfitting (thanks to bootstrap aggregation), built-in feature importance, better tolerance for outliers and noisy data, and training that parallelizes easily.
 
-## 🧠 Explainable AI Implementation
+## Explainable AI implementation
 
-### SHAP Integration
+### SHAP integration
 
 The transparency comes from SHAP (SHapley Additive exPlanations), which shows how much each input pushed a recommendation one way or the other:
 
@@ -96,11 +96,11 @@ clean_exp, final_names, agg_vals, agg_data = create_aggregated_explanation(
 )
 ```
 
-(`'classifier'` is the Random Forest itself.)
+By the way, `'classifier'` is the Random Forest model itself.
 
-### Aggregating One-Hot Features
+### Aggregating one-hot features
 
-One annoying thing about SHAP: it scores each one-hot column separately, so "Equipment" shows up as three confusing features. I group them back together:
+One annoying thing about SHAP is that it scores each one-hot column separately, so "Equipment" shows up as three confusing features. So I group them back together, like I mentioned earlier:
 
 ```python
 # Define feature groups for aggregation
@@ -118,9 +118,9 @@ ohe_groups = {
 
 That gives you explanations like "Equipment: Full Gym increases recommendation" instead of raw one-hot values.
 
-Full transparency: I got this aggregation working for the first chart (the waterfall), but not for the second bar graph below it. It ain't easy!
+For full transparency, I was not able to aggregate the one-hot encoded features for the second bar graph below the waterfall chart, but I was able to aggregate for the first one. It ain't easy!
 
-## 🎨 User Interface
+## User interface
 
 ### Streamlit
 
@@ -135,9 +135,9 @@ st.set_page_config(
 )
 ```
 
-### Custom Visualization
+### Custom visualization
 
-I didn't like the built-in SHAP waterfall plots (they're brittle), so I wrote my own:
+I created my own waterfall charts to replace the brittle built-in SHAP ones, which I personally did not have a taste for:
 
 ```python
 def create_custom_waterfall_chart(feature_names, shap_values, data_values):
@@ -154,15 +154,15 @@ def create_custom_waterfall_chart(feature_names, shap_values, data_values):
     bars = ax.barh(y_pos, sorted_shap, align='center', color=colors, alpha=0.8)
 ```
 
-### Layers of Explanation
+### Layers of explanation
 
-Each result comes with SHAP charts showing feature impact, an AI coach summary from the LLM, a weekly workout schedule with exercises, and a downloadable report.
+Each result comes with the SHAP charts showing feature impact, an AI coach summary from the LLM, a weekly workout schedule with exercises, and a downloadable report.
 
-## 🔧 Technical Challenges
+## Technical challenges
 
-### Multi-Output SHAP
+### Multi-output SHAP
 
-For multi-output models, SHAP can hand back a list of arrays, and between all my mappings, targets and features it got confusing fast. This is the extraction that works:
+Handling SHAP values for a multi-output model was a big one, since the values come back as a list of arrays and it got confusing with all my mappings, targets, and features. This is the extraction that works:
 
 ```python
 # Correct multi-output extraction
@@ -172,7 +172,7 @@ else:
     vals = shap_values[0, :, target_idx]
 ```
 
-### Input Validation
+### Input validation
 
 Inputs are validated with Pydantic:
 
@@ -191,7 +191,7 @@ class FitnessInput(BaseModel):
 
 ### Caching
 
-Streamlit's caching gave me some trouble at first, but it works well now. I leaned on snippets I found in other projects:
+Streamlit's caching was a bit of a challenge to implement, but it works well since I could just use premade snippets I found online from other projects:
 
 ```python
 @st.cache_resource
@@ -200,13 +200,13 @@ def load_model():
     return joblib.load('fitness_model.joblib')
 ```
 
-## 🚀 Deployment
+## Deployment
 
 ### Hugging Face Spaces
 
 The app runs on [Hugging Face Spaces](https://huggingface.co/spaces/william-ai-dev/fit-xai). Streamlit apps deploy there with basically no config, the Space is version-controlled, and it's easy to share.
 
-### Data Collection
+### Data collection
 
 The app saves anonymized inputs and predictions:
 
@@ -220,25 +220,21 @@ def save_user_data(user_inputs, predictions):
 
 That data can be used to keep improving the model while keeping users anonymous.
 
-## Key Learnings
+## What I learned
 
-**What worked:** Multi-output Random Forests gave coherent plans. SHAP explanations make the recommendations easier to trust. Streamlit made prototyping and deployment fast. Aggregating one-hot features made the model readable.
+The multi-output Random Forest gave coherent plans, the SHAP explanations make the recommendations easier to trust, Streamlit made prototyping and deployment fast, and aggregating the one-hot features made the whole thing readable.
 
-**What was hard:**
+What was hard:
 
-1. **SHAP's built-in plots were brittle.** Fixed with custom charts.
-2. **Multi-output explanations.** Fixed with careful indexing, but aggregation on the second chart is still an open problem.
-3. **UI stability.** Fixed with a lot of CSS.
-4. **Data preprocessing.** Fixed with a proper pipeline.
+1. **SHAP's built-in plots were brittle.** Solved with custom charts.
+2. **Multi-output explanations.** Solved with careful indexing, but the 2nd chart still isn't aggregating!
+3. **UI stability.** Solved with a lot of CSS.
+4. **Data preprocessing.** Solved with a proper pipeline.
 
-## Future Ideas
+Down the road I'd like to add progress tracking over time, learning from user feedback, wearable integration, workout sharing, and better visualizations.
 
-Progress tracking over time, learning from user feedback, wearable integration, workout sharing, and better visualizations.
-
-## Try It Yourself
+## Try it yourself
 
 FitXAI is free at [https://huggingface.co/spaces/william-ai-dev/fit-xai](https://huggingface.co/spaces/william-ai-dev/fit-xai). Plug in your info and you'll get a plan, the explanation behind it, and a downloadable copy. The full source (training pipeline, SHAP integration, custom charts and Streamlit UI) is in the Space repository.
 
----
-
-**Takeaway:** If your model's output affects what someone does, show them why. A Random Forest plus SHAP is one of the cheapest ways to get there. And I think any engineer who wants to work in AI should be able to explain how their model works under the hood, and prove it.
+If your model's output affects what someone does, show them why. I think any engineer who wants a job with AI should be ready to explain how it works under the hood and prove it... a Random Forest plus SHAP is a pretty easy place to start!
