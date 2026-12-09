@@ -1,7 +1,7 @@
 # Maintainer notes
 
 Short reference for anyone working on the site (people or AI). Update it whenever you change something it describes.
-Last updated: 2026-12-06
+Last updated: 2026-12-09
 
 ## Map
 | Path | What |
@@ -20,7 +20,9 @@ Last updated: 2026-12-06
 | `assets/css/syntax.css` | Code highlighting (`rougify style monokai.sublime`). |
 | `assets/projects/` | Project icons (Rooted Remedies icon taken from the app's Play Store icon). |
 | `assets/projects/screenshots/` | Auto-detected by `project-card.html` via `site.static_files` + `p.name \| slugify`. No YAML field. |
-| `.pages.yml` | Pages CMS forms (no-code editing). |
+| `.pages.yml` | Pages CMS forms (no-code editing). Posts: owner writes title + body only; the rest is "Automatic". |
+| `_scripts/post_helper.py`, `.github/workflows/post-helper.yml` | Post helper: fills empty description/category/tags/related/date, picks a Pexels cover (AI writes the queries and picks from candidate thumbnails), YouTube link line → embed. Secrets: `PEXELS_API_KEY` (needed for covers), `GEMINI_API_KEY` (optional backup AI). Main AI = GitHub Models via `GITHUB_TOKEN` (`models: read`). |
+| `_scripts/radio_intake.py`, `.github/workflows/radio-intake.yml`, `_radio_inbox/`, `assets/radio-inbox/` | "Radio: add a song" form → request file + upload → ffmpeg mp3 (192k, loudnorm -14 LUFS) in `assets/radio/` → appended to `_data/radio.yml` (ruamel, keeps comments) → request and upload deleted. |
 | `_scripts/check_content.rb` | Content validator, run by CI. |
 | `.github/workflows/site-check.yml` | CI: validator, build, html-proofer (monthly run also checks external links). |
 | `_notes/` | These notes, `ui-roadmap.md`, `writing-checklist.md` (AI-pattern review of posts), `post-template.md`. |
@@ -56,7 +58,18 @@ Last updated: 2026-12-06
 12. **TasteMap** (added 2026-12-05): movie/TV/anime recommender, `../Movie Recommendations/`. Live at movietastes.williamgolovlev.workers.dev; repo william-golovlev/MovieTastes is private (no `source`). `map` card style (`.tm-*` in `portfolio.html`), icon `assets/projects/tastemap.svg` = the app's `app/icons/icon.svg`. Screenshot `tastemap.webp` = real phone capture (390x844 @2x) after picking 10 favorites on first run. Card facts come from `docs/ARTICLE-NOTES.md`. No write-up yet: the owner wants any post dated a different week from the others so the blog doesn't look mass-produced.
 13. **Performance (slow-CPU owner PC, 2026-12-06).** Rules: no hover lift/zoom on cards (hover = title underline only), no `backdrop-filter` on things that scroll or sit over animation, radio page scene is a still (`.scene * { animation: none }`), radio visualizer does no work while paused and reads `--viz` once per station. Also (round 2, same day): nav has no blur (solid `bg-white/90`); looping card art (`.pcard`, `.sms-banner`, `.post-tile`) pauses off screen (`.offscreen`, script in `_layouts/default.html`); iPod screen scenes pause unless playing; footer "Less motion" switch (`html.calm`, localStorage `motion`); icon font is a subset (`icon_list` in `head.html`, profile.yml link icons auto-added; `check_content.rb` errors on an icon missing from the list); blog images have `.webp` twins (`_scripts/webp.py`, used via `_includes/webp.html` on the Articles page and post headers; link previews keep the PNG; a new PNG without a twin still works, just bigger).
 
+14. **Post helper / radio intake (2026-12-09), unverified on GitHub until the first real run:**
+    - GitHub Models on the Actions token (`permissions: models: read`, model `openai/gpt-4.1-mini`, override with env `POST_HELPER_MODEL`). If it's unavailable the script tries `GEMINI_API_KEY`, then falls back to no AI (description = first paragraph, cover = top search result, no category/tags).
+    - Pages CMS may write empty strings for fields left blank. An empty `date:` makes Jekyll fail that one build; the helper's commit a minute later fixes it (the live site keeps the previous build meanwhile).
+    - Commits made with `GITHUB_TOKEN` don't trigger other workflows; GitHub Pages still rebuilds (as with the CSS robot's commits).
+    - Helper only touches posts with an empty required field, `new_cover: true`, or a bare YouTube line. `related: []` means "asked, none fit" (not asked again). It only deletes covers it added itself (`cover_source: pexels:<id>`), and never reuses a Pexels photo another post has.
+    - Validator: missing date/description/image/category on a post is now a warning (the helper fills them), not an error.
+
 ## Changelog
+- 2026-12-09 (30)
+  - Pages CMS reworked: posts are title + body; other fields marked Automatic; `published` (draft switch) and `new_cover` added. New "Radio: add a song" collection; radio settings form says drag to reorder.
+  - Post helper and Radio intake Actions + scripts (see Map, issue 14). `css.yml` push now rebases and retries (three robots can commit at once).
+  - `post.html`: cover `image_alt`, photo credit caption (`image_credit`, `image_credit_url`), "Keep reading" cards from `related:` (compact rows on phones). `webp.html` also swaps `.jpg`/`.jpeg` covers for their `.webp` twins. `assets/radio-inbox` excluded from the build.
 - 2026-12-07 (29)
   - Posts rewritten in William's voice. `2025-08-18-ai-danger.md` is his own text (the reference); `_notes/voice-guide.md` lists his habits and the rules (no invented anecdotes, no em dashes). `writing-checklist.md` defers to it.
 - 2026-12-06 (28)

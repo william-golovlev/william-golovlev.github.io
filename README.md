@@ -9,12 +9,25 @@ My personal site: https://william-golovlev.github.io
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
 2. Open the repo `william-golovlev/william-golovlev.github.io`. The first time, it will ask you to install the Pages CMS GitHub App. Allow it for this repo.
 3. On the left you'll see:
-   - **Blog posts**: write or edit articles. Click *New post*, fill in the form, then *Save*. Turn on **pinned** to put a post in the big card at the top of the blog (pin one at a time; with none pinned, the newest post goes there).
+   - **Blog posts**: click *New post*, write the **title** and the **post**, then *Save*. That's all. See "Writing a post" below for what happens next. Turn on **pinned** to put a post in the big card at the top of the blog (pin one at a time; with none pinned, the newest post goes there).
+   - **Radio: add a song** and **Radio: settings and playlists**: see the Radio section below.
    - **Projects**: the Portfolio page. Add a project, pick a *style* (see below), then save.
    - **Profile & About page**: headline, bio, jobs, skills, certifications.
 4. Saving publishes the change. The live site updates in about 1–2 minutes.
 
 Pages CMS is free. The forms only allow valid values (categories, card styles and so on) so you can't break the layout by accident.
+
+### Writing a post
+You write; a robot does the rest. About a minute after you save, the **Post helper** (Actions tab) fills in whatever you left empty:
+- **description**, **category** and **tags**: an AI reads the post. Tags reuse the ones your other posts already have. The description follows `_notes/voice-guide.md`.
+- **cover photo**: a real photo from Pexels (no AI images, no watermarks). The AI describes the ideal shot for *this* post, searches, looks at up to 16 candidates and picks one. The photographer is credited under the header. Don't like it? Turn on **Pick a new cover photo** and save. Prefer your own? Upload it in **image** and the robot leaves it alone.
+- **Keep reading**: up to 3 related posts shown at the end of the post.
+- **date**: the day you created the post.
+- A YouTube link on its own line becomes a video player.
+
+Anything you fill in yourself is never overwritten. Turn off **Published** to keep a post as a draft: it still gets filled in, but stays off the site until you turn it back on.
+
+One-time setup: GitHub repo → Settings → Secrets and variables → Actions → add `PEXELS_API_KEY` (free from pexels.com/api). Optional backup AI: `GEMINI_API_KEY` (free from aistudio.google.com/apikey). The main AI is GitHub Models, which needs no key.
 
 ### Project card styles
 | style | Looks like | Use for |
@@ -56,7 +69,8 @@ Drop an image into **`assets/projects/screenshots/`**, named after the project. 
 
 ### Radio (Chillout FM)
 Your music lives at **/radio/**, with one station per style: Balearic, Psychill, Chillout Trance, Deep House and Velvet Lounge. Each has its own look. A station with no tracks shows "Coming soon" on the iPod.
-- **Add a track:** in Pages CMS open **Radio** → pick the station → **tracks** → add one. Give it a title and upload the **mp3** in the file field (it goes to `assets/radio/`). The YouTube id is optional and only adds a "watch" link.
+- **Add a song:** in Pages CMS open **Radio: add a song** → *Add a song*. Give it a title, pick the station, upload the file (WAV, MP3, FLAC or M4A; under about 25 MB, so MP3 is safest for long tracks), choose top or bottom of the playlist, save. Within about a minute the **Radio intake** robot (Actions tab) converts it to mp3 at the same loudness as the other tracks, adds it to the playlist and removes the request. A station that said "Coming soon" switches to "Always on." with its first song. If a request is still listed after a few minutes, something was wrong with it: the Actions tab says what.
+- **Order, settings, removing songs:** **Radio: settings and playlists**. Drag stations or tracks to reorder; delete a track to take it off the air.
 - Tracks play top to bottom and loop forever. The first time someone tunes in, it starts partway through a track, like real radio.
 - Link straight to one station: `https://william-golovlev.github.io/radio/#deep-house` (also `#balearic`, `#psychill`, `#chillout-trance`, `#velvet-lounge`).
 - Listeners can pop it out into a **mini player** that stays on top (Chrome/Edge on a computer), or **install** it as its own app (Install button in Chrome/Edge/Android; on iPhone: Share → Add to Home Screen). Lock-screen controls work on phones.
@@ -68,7 +82,7 @@ The site is always light unless a visitor flips the switch in the top bar (their
 ### Other common jobs
 - Every "Resume" button on the site jumps to the resume viewer at the bottom of About (with a Download button there).
 - **Replace the resume:** on GitHub, open the `assets` folder, click *Add file → Upload files*, drop in a file named exactly `resume.pdf`, then commit.
-- **Blog images:** upload them in the post form, or put them in `assets/blog-images/`. A size of about 1200×630 looks best when the link is shared. Optional **thumb**: a second picture used only on the Articles page (pick one without words, since the title sits on top of it). After adding PNGs, running `python _scripts/webp.py` makes smaller copies the site uses automatically (optional).
+- **Blog images:** covers are picked for you (see "Writing a post"). For your own, upload them in the post form, or put them in `assets/blog-images/`. A size of about 1200×630 looks best when the link is shared. Optional **thumb**: a second picture used only on the Articles page (pick one without words, since the title sits on top of it). After adding PNGs, running `python _scripts/webp.py` makes smaller copies the site uses automatically (optional).
 - **Change the job title shown everywhere:** use *Profile → current_role*. The home page, About page and the author box under every post all update.
 
 ## Google Search Console (one-time)

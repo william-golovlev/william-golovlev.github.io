@@ -1,0 +1,51 @@
+# Post helper: after you save a post, this fills in everything except the writing:
+# description, category, tags, "Keep reading" links, the date, and a real cover photo from Pexels
+# chosen by an AI that reads the post and looks at the candidates. Fields you filled in are kept.
+# Script: _scripts/post_helper.py. Takes about a minute; the site rebuilds right after.
+#
+# Setup (once): repo Settings -> Secrets and variables -> Actions -> New repository secret
+#   PEXELS_API_KEY   free key from https://www.pexels.com/api/  (needed for cover photos)
+#   GEMINI_API_KEY   optional backup AI, free key from https://aistudio.google.com/apikey
+# The main AI is GitHub Models, which runs on the built-in token (no key, no cost).
+# If a run fails: Actions tab -> "Post helper" -> the red run; the summary says which post and why.
+
+name: Post helper
+
+on:
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: post-helper
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow
+      - name: Fill in post details
+        run: python _scripts/post_helper.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Commit if anything changed
+        run: |
+          if [ -z "$(git status --porcelain -- _posts assets/blog-images)" ]; then echo "Nothing to fill in"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts assets/blog-images
+          git commit -m "Fill in post details"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

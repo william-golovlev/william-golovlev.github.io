@@ -1,0 +1,43 @@
+# Radio intake: when you add a song in Pages CMS ("Radio: add a song"), this converts the upload to
+# mp3 at a steady loudness, adds it to the station's playlist in _data/radio.yml and cleans up.
+# Script: _scripts/radio_intake.py. Takes about a minute; the radio updates right after.
+# If a run fails: Actions tab -> "Radio intake" -> the red run; the summary says what was wrong.
+
+name: Radio intake
+
+on:
+  push:
+    branches: [main]
+    paths: ["_radio_inbox/**", "assets/radio-inbox/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radio-intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml ruamel.yaml
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Add songs to the radio
+        run: python _scripts/radio_intake.py
+      - name: Commit if anything changed
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _radio_inbox assets/radio-inbox assets/radio _data/radio.yml
+          git commit -m "Radio: add songs"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

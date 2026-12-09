@@ -53,8 +53,14 @@ Dir[File.join(ROOT, "_posts", "*")].sort.each do |file|
     next
   end
 
-  %w[title date description image category].each do |key|
-    errors << "#{where}: missing '#{key}'" if fm[key].nil? || fm[key].to_s.strip.empty?
+  errors << "#{where}: missing 'title'" if fm["title"].to_s.strip.empty?
+  # The Post helper (.github/workflows/post-helper.yml) fills these about a minute after a save,
+  # so a fresh post without them is expected, not broken.
+  %w[date description image category].each do |key|
+    warnings << "#{where}: no '#{key}' yet (the Post helper fills it in)" if fm[key].nil? || fm[key].to_s.strip.empty?
+  end
+  Array(fm["related"]).each do |r|
+    warnings << "#{where}: related post '#{r}' doesn't exist" unless Dir[File.join(ROOT, "_posts", "*-#{r}.md")].any?
   end
   if fm["category"] && !CATEGORIES.include?(fm["category"])
     errors << "#{where}: category '#{fm['category']}' isn't one of: #{CATEGORIES.join(', ')}"
@@ -62,7 +68,7 @@ Dir[File.join(ROOT, "_posts", "*")].sort.each do |file|
   errors << "#{where}: use 'category:' (one), not 'categories:'" if fm.key?("categories")
   errors << "#{where}: image #{fm['image']} doesn't exist" unless asset_exists?(fm["image"])
   errors << "#{where}: thumb #{fm['thumb']} doesn't exist" if fm["thumb"] && !asset_exists?(fm["thumb"])
-  if fm["date"]
+  if fm["date"] && !fm["date"].to_s.strip.empty?
     begin
       fm["date"].is_a?(String) ? DateTime.parse(fm["date"]) : fm["date"]
     rescue ArgumentError
@@ -70,7 +76,7 @@ Dir[File.join(ROOT, "_posts", "*")].sort.each do |file|
     end
   end
   warnings << "#{where}: description is long (#{fm['description'].length} chars); Google cuts off around 160" if fm["description"].to_s.length > 200
-  warnings << "#{where}: no tags" if fm["tags"].nil? || fm["tags"].empty?
+  warnings << "#{where}: no tags" if fm["tags"].nil? || fm["tags"].to_s.strip.empty? || fm["tags"] == []
   warnings << "#{where}: contains 'TODO'" if text.include?("TODO")
   pinned << where if fm["pinned"] == true
 

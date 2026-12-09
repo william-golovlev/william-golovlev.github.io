@@ -25,6 +25,11 @@ media:
     output: /assets/radio
     categories: [audio]
     rename: false
+  - name: radio_inbox
+    label: Radio uploads (processed automatically, then removed)
+    input: assets/radio-inbox
+    output: /assets/radio-inbox
+    categories: [audio]
 
 settings:
   content:
@@ -46,25 +51,56 @@ content:
       default:
         sort: date
         order: desc
+    # You only write the title and the post. Everything marked "Automatic" is filled in by the
+    # Post helper about a minute after you save (.github/workflows/post-helper.yml). Fill one in
+    # yourself and it is kept as you wrote it.
     fields:
       - name: title
         type: string
         required: true
+      - name: body
+        label: Post
+        type: rich-text
+        required: true
+        description: "Write here. Paste a YouTube link on its own line and it becomes a video player."
+        options:
+          media: blog_images
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+        description: "Turn off to keep it as a draft: saved, filled in, but not on the site."
+      - name: pinned
+        type: boolean
+        description: Show this post in the big card at the top of the blog. Pin one post at a time (turn it off on the old one). With none pinned, the newest post is shown.
+      - name: new_cover
+        label: Pick a new cover photo
+        type: boolean
+        description: "Don't like the photo? Turn this on and save. A different one is picked within a minute (the switch turns itself off)."
       - name: date
         type: date
-        required: true
-        description: Publish date. Posts sort by this.
+        description: "Automatic: the day you created the post. Set it only to backdate. Posts sort by this."
         options:
           time: true
           format: "yyyy-MM-dd HH:mm:ss xx"
       - name: description
         type: text
-        required: true
-        description: One or two sentences. Shown on the blog card, in Google results and in link previews.
+        description: "Automatic. One or two sentences for the blog card, Google results and link previews."
+      - name: category
+        type: select
+        description: "Automatic."
+        options:
+          values: [AI/ML, AI Engineering, AI Ethics, Data Engineering, Projects, Career & Tech]
+      - name: tags
+        type: string
+        list: true
+        description: "Automatic. Short topics, reused across posts."
       - name: image
         type: image
-        required: true
-        description: Header image (about 1200x630 is ideal for link previews).
+        description: "Automatic: a real photo from Pexels, credited under the header. Upload your own to use it instead."
         options:
           media: blog_images
           extensions: [png, jpg, jpeg, webp]
@@ -74,26 +110,6 @@ content:
         options:
           media: blog_images
           extensions: [png, jpg, jpeg, webp]
-      - name: category
-        type: select
-        required: true
-        options:
-          values: [AI/ML, AI Engineering, AI Ethics, Data Engineering, Projects, Career & Tech]
-      - name: tags
-        type: string
-        list: true
-        description: A few short topics, e.g. RAG, PyTorch.
-      - name: pinned
-        type: boolean
-        description: Show this post in the big card at the top of the blog. Pin one post at a time (turn it off on the old one). With none pinned, the newest post is shown.
-      - name: body
-        label: Post
-        type: rich-text
-        options:
-          media: blog_images
-          preserve:
-            - { start: '{{', end: '}}' }
-            - { start: '{%', end: '%}' }
 
   # ---------------- Portfolio ----------------
   - name: projects
@@ -242,8 +258,46 @@ content:
           - { name: issuer, type: string }
           - { name: year, type: string }
           - { name: credential_url, type: string, description: "Optional link to verify (Credly etc.)" }
+  # ---------------- Radio ----------------
+  - name: radio_add
+    label: "Radio: add a song"
+    type: collection
+    path: _radio_inbox
+    filename: '{year}{month}{day}-{primary}.md'
+    create:
+      label: Add a song
+    view:
+      fields: [title, station]
+      primary: title
+    # Saving this form is the whole job. Within about a minute the Radio intake Action
+    # (.github/workflows/radio-intake.yml) converts the file to mp3 at a steady volume, adds it
+    # to the station's playlist and deletes this request. An entry still listed here after a few
+    # minutes had a problem: see the Actions tab on GitHub.
+    fields:
+      - { name: title, type: string, required: true, description: "Track name as it shows on the radio" }
+      - name: station
+        type: select
+        required: true
+        options:
+          values: [balearic, psychill, chillout-trance, deep-house, velvet-lounge]
+      - name: audio
+        type: file
+        required: true
+        description: "The song. WAV, MP3, FLAC or M4A. Converted to mp3 for you. Keep uploads under about 25 MB (an MP3 is safest)."
+        options:
+          media: radio_inbox
+          extensions: [wav, mp3, flac, m4a, aac, ogg, aif, aiff]
+      - name: position
+        type: select
+        default: bottom
+        description: "Where it goes in the station's playlist. Reorder later in Radio settings."
+        options:
+          values: [bottom, top]
+      - { name: note, type: string, description: "Optional, e.g. Chillout mix" }
+      - { name: youtube, type: string, description: "Optional. A YouTube link or id. Adds a watch link." }
+
   - name: radio
-    label: Radio (Chillout FM)
+    label: "Radio: settings and playlists"
     type: file
     path: _data/radio.yml
     fields:
@@ -253,7 +307,7 @@ content:
       - name: stations
         type: object
         list: true
-        description: "Each station has its own design, keyed by id. Don't change ids. A station with no tracks shows 'Coming soon'."
+        description: "Each station has its own design, keyed by id. Don't change ids. A station with no tracks shows 'Coming soon'. Drag stations to change their order."
         fields:
           - { name: id, type: string, required: true, description: "balearic, psychill, chillout-trance, deep-house or velvet-lounge" }
           - { name: name, type: string, required: true }
@@ -263,7 +317,7 @@ content:
           - name: tracks
             type: object
             list: true
-            description: "Plays top to bottom, then loops forever."
+            description: "Plays top to bottom, then loops forever. Drag to reorder; delete a track to take it off the air. New songs: use 'Radio: add a song'."
             fields:
               - { name: title, type: string, required: true }
               - { name: note, type: string, description: "e.g. Chillout mix" }
