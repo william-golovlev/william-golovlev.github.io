@@ -3,7 +3,9 @@
 William writes the title and the post. For any post with an empty field, this fills in:
   description, category, tags   (an AI reads the post; tags reuse the site's existing ones)
   related                       (up to 3 other posts worth reading next; shown as "Keep reading")
-  image + image_alt + credit    (a real photo from Pexels, picked by an AI that looks at the candidates)
+  image + image_alt + credit    (a real photo, picked by an AI that looks at the candidates; sources:
+                                 Unsplash if UNSPLASH_ACCESS_KEY is set, Pexels if PEXELS_API_KEY is set,
+                                 and always Openverse: Creative Commons photos, no key needed)
   date                          (from the file name, at noon, if empty)
 It also turns a line that's just a YouTube link into the site's video embed.
 
@@ -13,8 +15,8 @@ Fields he filled in himself are never overwritten.
 Runs in GitHub Actions (.github/workflows/post-helper.yml) after every push that touches _posts/.
 Local run:  python _scripts/post_helper.py [--dry-run] [_posts/one-file.md ...]
 Needs: pip install pyyaml pillow
-Env: PEXELS_API_KEY (free, pexels.com/api), and an AI: GITHUB_TOKEN (GitHub Models, free inside
-Actions) and/or GEMINI_API_KEY (free tier, aistudio.google.com). With no AI it still works, just dumber.
+Env (all optional): UNSPLASH_ACCESS_KEY, PEXELS_API_KEY, and an AI: GITHUB_TOKEN (GitHub Models, free
+inside Actions) and/or GEMINI_API_KEY (free tier, aistudio.google.com). With no AI it still works, just dumber.
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ import urllib.request
 from pathlib import Path
 
 import yaml
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "_posts"
@@ -134,17 +136,76 @@ def ask_json(system: str, user) -> dict | None:
     return None
 
 
-# ---------- Pexels ----------
-def pexels(query: str, per_page: int = 6) -> list[dict]:
+# ---------- photo sources (all return the same candidate shape) ----------
+# A candidate: id ("unsplash:<id>"), thumb (small preview for the AI), credit, credit_url, site, site_url,
+# license, license_url, alt, and either `hotlink` (use the URL as-is; Unsplash requires this)
+# or `download` (save a copy into assets/blog-images/).
+UTM = "utm_source=william_golovlev_site&utm_medium=referral"
+
+
+def unsplash(query: str, n: int = 6) -> list[dict]:
+    """Best quality; bans AI images. Free key (no card): unsplash.com/oauth/applications.
+    Their API rules: hotlink the image, ping download_location when used, credit photographer + Unsplash."""
+    key = os.environ.get("UNSPLASH_ACCESS_KEY")
+    if not key:
+        return []
+    q = urllib.parse.urlencode({"query": query, "orientation": "landscape", "per_page": n, "content_filter": "high"})
+    out = []
+    for p in http(f"https://api.unsplash.com/search/photos?{q}", headers={"Authorization": f"Client-ID {key}"}).get("results", []):
+        out.append({
+            "id": f"unsplash:{p['id']}", "thumb": p["urls"]["small"],
+            "hotlink": p["urls"]["raw"] + "&w=1600&h=900&fit=crop&crop=entropy&fm=jpg&q=80",
+            "ping": p["links"]["download_location"],
+            "credit": p["user"]["name"], "credit_url": f"{p['user']['links']['html']}?{UTM}",
+            "site": "Unsplash", "site_url": f"https://unsplash.com/?{UTM}", "alt": p.get("alt_description") or ""})
+    return out
+
+
+def pexels(query: str, n: int = 6) -> list[dict]:
+    """Free key, but new keys were paused in Dec 2026. Used only if PEXELS_API_KEY is set."""
     key = os.environ.get("PEXELS_API_KEY")
     if not key:
         return []
-    q = urllib.parse.urlencode({"query": query, "orientation": "landscape", "size": "large", "per_page": per_page})
-    try:
-        return http(f"https://api.pexels.com/v1/search?{q}", headers={"Authorization": key}).get("photos", [])
-    except Exception as e:
-        log(f"  Pexels search '{query}' failed: {e}")
-        return []
+    q = urllib.parse.urlencode({"query": query, "orientation": "landscape", "size": "large", "per_page": n})
+    return [{"id": f"pexels:{p['id']}", "thumb": p["src"]["tiny"], "download": p["src"]["landscape"],
+             "credit": p.get("photographer", ""), "credit_url": p.get("photographer_url") or p.get("url", ""),
+             "site": "Pexels", "site_url": "https://www.pexels.com", "alt": p.get("alt") or ""}
+            for p in http(f"https://api.pexels.com/v1/search?{q}", headers={"Authorization": key}).get("photos", [])]
+
+
+def openverse(query: str, n: int = 8) -> list[dict]:
+    """No key needed. Creative Commons photos (StockSnap, Flickr, Wikimedia, ...) that allow editing (we crop).
+    Credited with creator, source and license."""
+    q = urllib.parse.urlencode({"q": query, "license_type": "modification", "category": "photograph",
+                                "aspect_ratio": "wide", "mature": "false", "page_size": n})
+    out = []
+    for p in http(f"https://api.openverse.org/v1/images/?{q}").get("results", []):
+        if (p.get("width") or 0) < 1000 or not p.get("url"):
+            continue  # too small for a 1200px cover
+        lic = str(p.get("license") or "").lower()
+        label = "CC0" if lic == "cc0" else ("Public domain" if lic == "pdm" else f"CC {lic.upper()} {p.get('license_version') or ''}".strip())
+        site = str(p.get("source") or p.get("provider") or "Openverse").replace("_", " ")
+        out.append({"id": f"openverse:{p['id']}", "thumb": p.get("thumbnail") or p["url"], "download": p["url"],
+                    "credit": p.get("creator") or "", "credit_url": p.get("creator_url") or p.get("foreign_landing_url") or "",
+                    "site": {"stocksnap": "StockSnap", "flickr": "Flickr", "wikimedia": "Wikimedia Commons", "rawpixel": "rawpixel"}.get(site.lower(), site.title()),
+                    "site_url": p.get("foreign_landing_url") or "https://openverse.org",
+                    "license": "" if lic in ("cc0", "pdm") else label, "license_url": "" if lic in ("cc0", "pdm") else (p.get("license_url") or ""),
+                    "alt": p.get("title") or ""})
+    return out
+
+
+def search_photos(query: str) -> list[dict]:
+    results = []
+    for name, fn in (("Unsplash", unsplash), ("Pexels", pexels), ("Openverse", openverse)):
+        try:
+            results += fn(query)
+        except Exception as e:
+            log(f"  {name} search '{query}' failed: {e}")
+    return results
+
+
+def photo_sources() -> list[str]:
+    return [n for n, k in (("Unsplash", "UNSPLASH_ACCESS_KEY"), ("Pexels", "PEXELS_API_KEY")) if os.environ.get(k)] + ["Openverse"]
 
 
 def data_uri(url: str) -> str:
@@ -172,13 +233,8 @@ def site_index(skip: Path):
     return posts, sorted(tags, key=lambda t: -tags[t])
 
 
-def used_photo_ids() -> set[str]:
-    ids = set()
-    for p in POSTS.glob("*.md"):
-        src = str(read_post(p)[0].get("cover_source") or "")
-        if src.startswith("pexels:"):
-            ids.add(src[7:])
-    return ids
+def used_photo_ids() -> set[str]:  # never give two posts the same photo
+    return {str(read_post(p)[0].get("cover_source")) for p in POSTS.glob("*.md") if read_post(p)[0].get("cover_source")}
 
 
 def metadata(fm: dict, body: str, path: Path) -> dict:
@@ -212,68 +268,107 @@ Other posts (slug | title | about):
     return ask_json(system, user) or {}
 
 
-def choose_cover(fm: dict, meta: dict, path: Path, exclude: set[str]) -> dict | None:
-    if not os.environ.get("PEXELS_API_KEY"):
-        log("  No PEXELS_API_KEY: skipped the cover photo.")
-        return None
-    queries = [q for q in (meta.get("image_queries") or []) if isinstance(q, str) and q.strip()]
+def find_candidates(fm: dict, meta: dict, exclude: set[str]) -> list[dict]:
+    queries = [q.strip() for q in (meta.get("image_queries") or []) if isinstance(q, str) and q.strip()]
     if not queries:  # no AI: search on the tags, then the title
-        queries = [" ".join(map(str, (fm.get("tags") or [])[:2])), re.sub(r"[^\w\s]", " ", str(fm.get("title", "")))]
+        queries = [q for q in (" ".join(map(str, (fm.get("tags") or [])[:2])), re.sub(r"[^\w\s]", " ", str(fm.get("title", "")))) if q.strip()]
     seen, cands = set(exclude), []
     for q in queries[:4]:
-        for ph in pexels(q.strip()):
-            pid = str(ph["id"])
-            if pid not in seen:
-                seen.add(pid)
-                cands.append(ph)
-        if len(cands) >= 16:
+        for c in search_photos(q):
+            if c["id"] not in seen:
+                seen.add(c["id"])
+                cands.append(c)
+        if len(cands) >= 20:
             break
-    cands = cands[:16]
     if not cands:
-        log("  Pexels found nothing for: " + "; ".join(queries))
-        return None
-
-    pick, alt = 1, ""
-    content = [{"type": "text", "text":
-                f"Post title: {fm.get('title', '')}\nAbout: {fm.get('description', '')}\n"
-                f"Ideal cover: {meta.get('image_brief', 'a real photo that fits the topic')}\n\n"
-                f"Below are {len(cands)} candidate photos, numbered in order. Pick the best cover. It must be a real photo "
-                "that fits the post, with no visible text, logos or watermarks, no cheesy stock poses, nothing that looks "
-                "AI-rendered. Prefer a calm, strong composition that still reads with a white title written over it and when "
-                "cropped to 16:9. Reply as JSON: {\"pick\": <number>, \"alt\": \"<alt text, under 120 characters, describing "
-                "what is in the photo>\", \"why\": \"<short reason>\"}."}]
-    try:
-        for i, ph in enumerate(cands, 1):
-            content += [{"type": "text", "text": f"Candidate {i}:"},
-                        {"type": "image_url", "image_url": {"url": data_uri(ph["src"]["tiny"]), "detail": "low"}}]
-        ans = ask_json("You are a photo editor choosing cover photos for a personal tech blog.", content) or {}
-        if isinstance(ans.get("pick"), int) and 1 <= ans["pick"] <= len(cands):
-            pick, alt = ans["pick"], str(ans.get("alt") or "")
-            log(f"  Cover: candidate {pick} of {len(cands)}. {ans.get('why', '')}")
-        else:
-            log(f"  Cover: AI gave no usable pick, used the top search result of {len(cands)}.")
-    except Exception as e:
-        log(f"  Cover: couldn't show candidates to the AI ({e}); used the top search result.")
-    ph = cands[pick - 1]
-    return {"photo": ph, "alt": alt or ph.get("alt") or str(fm.get("title", ""))}
+        log(f"  No photos found ({', '.join(photo_sources())}) for: " + "; ".join(queries))
+    return cands
 
 
-def save_cover(photo: dict, slug: str) -> str:
-    raw = http(photo["src"]["landscape"], raw=True)  # 1200x627: the link-preview size
+def rank_candidates(fm: dict, meta: dict, cands: list[dict]) -> list[dict]:
+    """Shows the candidates to the AI; returns them best-first, the pick carrying its alt text."""
+    shown = []
+    content = [{"type": "text", "text": ""}]
+    for c in cands:
+        if len(shown) == 16:
+            break
+        try:
+            uri = data_uri(c["thumb"])
+        except Exception:
+            continue  # thumbnail didn't load: leave it out
+        shown.append(c)
+        content += [{"type": "text", "text": f"Candidate {len(shown)}:"}, {"type": "image_url", "image_url": {"url": uri, "detail": "low"}}]
+    if not shown:
+        return cands
+    content[0]["text"] = (
+        f"Post title: {fm.get('title', '')}\nAbout: {fm.get('description', '')}\n"
+        f"Ideal cover: {meta.get('image_brief', 'a real photo that fits the topic')}\n\n"
+        f"Below are {len(shown)} candidate photos, numbered in order. Pick the best cover. It must be a real photo "
+        "that fits the post, with no visible text, logos or watermarks, no cheesy stock poses, nothing that looks "
+        "AI-rendered or like a dated snapshot. Prefer a calm, strong, well-lit composition that still reads with a white "
+        "title written over it and when cropped to 16:9. Reply as JSON: {\"pick\": <number>, \"backups\": [<two more "
+        "numbers, next best>], \"alt\": \"<alt text for the pick, under 120 characters, describing what is in the photo>\", "
+        "\"why\": \"<short reason>\"}.")
+    ans = ask_json("You are a photo editor choosing cover photos for a personal tech blog.", content) or {}
+    order = [ans.get("pick")] + list(ans.get("backups") or [])
+    order = [i for i in order if isinstance(i, int) and 1 <= i <= len(shown)]
+    if not order:
+        log(f"  Cover: no usable AI pick, using the top search result of {len(shown)}.")
+        return shown
+    log(f"  Cover: candidate {order[0]} of {len(shown)}. {ans.get('why', '')}")
+    shown[order[0] - 1] = {**shown[order[0] - 1], "alt": str(ans.get("alt") or shown[order[0] - 1]["alt"])}
+    ranked = [shown[i - 1] for i in dict.fromkeys(order)]
+    return ranked + [c for c in shown if c not in ranked]
+
+
+def use_cover(c: dict, slug: str) -> str:
+    """Returns the value for `image:`. Unsplash is hotlinked (their rule); the rest are saved as a 1200x630 copy."""
+    if c.get("hotlink"):
+        if not DRY and c.get("ping"):
+            http(c["ping"], headers={"Authorization": f"Client-ID {os.environ.get('UNSPLASH_ACCESS_KEY', '')}"})
+        return c["hotlink"]
+    img = ImageOps.fit(Image.open(io.BytesIO(http(c["download"], raw=True))).convert("RGB"), (1200, 630), Image.LANCZOS)
     name, n = slug, 2
     while (IMG_DIR / f"{name}.jpg").exists():
         name, n = f"{slug}-{n}", n + 1
-    img = Image.open(io.BytesIO(raw)).convert("RGB")
     if not DRY:
         img.save(IMG_DIR / f"{name}.jpg", "JPEG", quality=86, optimize=True, progressive=True)
         img.save(IMG_DIR / f"{name}.webp", "WEBP", quality=82, method=6)
     return f"/assets/blog-images/{name}.jpg"
 
 
+COVER_KEYS = ("image_alt", "image_credit", "image_credit_url", "image_site", "image_site_url",
+              "image_license", "image_license_url", "cover_source")
+
+
+def set_cover(fm: dict, path: Path, meta: dict) -> bool:
+    cands = find_candidates(fm, meta, used_photo_ids())
+    if not cands:
+        return False
+    for c in rank_candidates(fm, meta, cands)[:4]:  # if the pick won't download, take the next best
+        try:
+            image = use_cover(c, slug_of(path))
+        except Exception as e:
+            log(f"  {c['site']} photo {c['id']} didn't download ({e}); trying the next one.")
+            continue
+        if fm.get("new_cover"):
+            remove_old_auto_cover(fm)
+        for k in COVER_KEYS:
+            fm.pop(k, None)
+        vals = {"image": image, "image_alt": c["alt"] or str(fm.get("title", "")), "image_credit": c["credit"],
+                "image_credit_url": c["credit_url"], "image_site": c["site"], "image_site_url": c["site_url"],
+                "image_license": c.get("license", ""), "image_license_url": c.get("license_url", ""), "cover_source": c["id"]}
+        fm.update({k: v for k, v in vals.items() if v})
+        log(f"  image: {image[:90]} (photo by {c['credit'] or 'unknown'} on {c['site']}{', ' + c['license'] if c.get('license') else ''})")
+        return True
+    log("  No candidate photo could be downloaded; the post keeps no cover for now (re-run or set new_cover).")
+    return False
+
+
 def remove_old_auto_cover(fm: dict) -> None:
-    """Only deletes a photo this script added (it has cover_source) and no other post uses."""
+    """Only deletes a photo this script saved (it has cover_source) and no other post uses."""
     img = str(fm.get("image") or "")
-    if not str(fm.get("cover_source") or "").startswith("pexels:") or not img.startswith("/assets/blog-images/"):
+    if not fm.get("cover_source") or not img.startswith("/assets/blog-images/"):
         return
     users = sum(1 for p in POSTS.glob("*.md") if str(read_post(p)[0].get("image") or "") == img)
     if users <= 1 and not DRY:
@@ -333,19 +428,7 @@ def process(path: Path) -> bool:
             log(f"  related: {', '.join(rel)}")
 
     if empty(fm.get("image")) or fm.get("new_cover"):
-        exclude = used_photo_ids()
-        cover = choose_cover(fm, meta, path, exclude)
-        if cover:
-            if fm.get("new_cover"):
-                remove_old_auto_cover(fm)
-            ph = cover["photo"]
-            fm["image"] = save_cover(ph, slug)
-            fm["image_alt"] = cover["alt"]
-            fm["image_credit"] = ph.get("photographer", "")
-            fm["image_credit_url"] = ph.get("photographer_url") or ph.get("url", "")
-            fm["cover_source"] = f"pexels:{ph['id']}"
-            changed = True
-            log(f"  image: {fm['image']} (photo by {fm['image_credit']} on Pexels)")
+        changed = set_cover(fm, path, meta) or changed
     if "new_cover" in fm:
         del fm["new_cover"]
         changed = True

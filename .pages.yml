@@ -100,7 +100,7 @@ content:
         description: "Automatic. Short topics, reused across posts."
       - name: image
         type: image
-        description: "Automatic: a real photo from Pexels, credited under the header. Upload your own to use it instead."
+        description: "Automatic: a real photo (Openverse, or Unsplash if its key is set), credited under the header. Upload your own to use it instead."
         options:
           media: blog_images
           extensions: [png, jpg, jpeg, webp]
