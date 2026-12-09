@@ -25,6 +25,11 @@ media:
     output: /assets/radio
     categories: [audio]
     rename: false
+  - name: covers
+    label: Cover library photos
+    input: assets/covers
+    output: /assets/covers
+    categories: [image]
   - name: radio_inbox
     label: Radio uploads (processed automatically, then removed)
     input: assets/radio-inbox
@@ -79,7 +84,7 @@ content:
       - name: new_cover
         label: Pick a new cover photo
         type: boolean
-        description: "Don't like the photo? Turn this on and save. A different one is picked within a minute (the switch turns itself off)."
+        description: "Don't like the photo? Turn this on and save. The next-best photo from the Cover library replaces it within a minute (the switch turns itself off)."
       - name: date
         type: date
         description: "Automatic: the day you created the post. Set it only to backdate. Posts sort by this."
@@ -100,7 +105,7 @@ content:
         description: "Automatic. Short topics, reused across posts."
       - name: image
         type: image
-        description: "Automatic: a real photo (Openverse, or Unsplash if its key is set), credited under the header. Upload your own to use it instead."
+        description: "Automatic: the best fit from the Cover library, credited under the header. Upload your own to use it instead."
         options:
           media: blog_images
           extensions: [png, jpg, jpeg, webp]
@@ -110,6 +115,30 @@ content:
         options:
           media: blog_images
           extensions: [png, jpg, jpeg, webp]
+
+  # ---------------- Cover library ----------------
+  - name: cover_library
+    label: Cover library
+    type: file
+    path: _data/covers.yml
+    list: true
+    # The only photos the Post helper may use as post covers. It matches each post to "about" and "topics".
+    fields:
+      - name: image
+        type: image
+        required: true
+        description: "A landscape photo of objects or places (no people as the subject, no text). It's cropped to 16:9 for you."
+        options:
+          media: covers
+          extensions: [jpg, jpeg, png, webp]
+      - { name: alt, type: string, required: true, description: "What's in the photo, e.g. A brass compass lying on an old map" }
+      - { name: about, type: string, required: true, description: "What kind of post it suits, e.g. Finding direction: strategy, career moves" }
+      - { name: topics, type: string, list: true, description: "Words a matching post would use, e.g. RAG, evals, career" }
+      - { name: id, type: string, description: "Optional short name. Empty = the file name." }
+      - { name: credit, type: string, description: "Photographer, if not you" }
+      - { name: credit_url, type: string }
+      - { name: site, type: string, description: "Where it's from, e.g. StockSnap. Empty for your own photos." }
+      - { name: site_url, type: string }
 
   # ---------------- Portfolio ----------------
   - name: projects

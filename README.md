@@ -20,14 +20,15 @@ Pages CMS is free. The forms only allow valid values (categories, card styles an
 ### Writing a post
 You write; a robot does the rest. About a minute after you save, the **Post helper** (Actions tab) fills in whatever you left empty:
 - **description**, **category** and **tags**: an AI reads the post. Tags reuse the ones your other posts already have. The description follows `_notes/voice-guide.md`.
-- **cover photo**: a real photo (no AI images, no watermarks) from Openverse, a free library of Creative Commons photos that needs no key, or from Unsplash if you add its key. The AI describes the ideal shot for *this* post, searches, looks at up to 16 candidates and picks one. The photographer (and license, when there is one) is credited under the header. Don't like it? Turn on **Pick a new cover photo** and save. Prefer your own? Upload it in **image** and the robot leaves it alone.
+- **cover photo**: the best fit from your **Cover library** (40 hand-picked photos to start: library shelves for RAG, a tape measure for evals, pine rows for random forests, a synth for music...). The AI matches by meaning and spreads them around; nothing outside the library is ever used. The photographer is credited under the header. Don't like it? Turn on **Pick a new cover photo** and save for the next-best one. Prefer your own? Upload it in **image** and the robot leaves it alone.
+- **Grow the library:** Pages CMS → **Cover library** → add a landscape photo of objects or places (no people as the subject, no text), say what it shows and what kind of post it suits. It's cropped to 16:9 for you.
 - **Keep reading**: up to 3 related posts shown at the end of the post.
 - **date**: the day you created the post.
 - A YouTube link on its own line becomes a video player.
 
 Anything you fill in yourself is never overwritten. Turn off **Published** to keep a post as a draft: it still gets filled in, but stays off the site until you turn it back on.
 
-No setup needed: the AI is GitHub Models and photos come from Openverse, neither needs a key. Optional, for better photos: GitHub repo → Settings → Secrets and variables → Actions → add `UNSPLASH_ACCESS_KEY` (free from unsplash.com/oauth/applications). Optional backup AI: `GEMINI_API_KEY` (free from aistudio.google.com/apikey). (Pexels paused new keys in Dec 2026; `PEXELS_API_KEY` still works if you ever get one.)
+No setup needed: the AI is GitHub Models, which needs no key. Optional backup AI: GitHub repo → Settings → Secrets and variables → Actions → add `GEMINI_API_KEY` (free from aistudio.google.com/apikey). If something goes wrong, the run on the Actions tab shows a yellow warning saying what.
 
 ### Project card styles
 | style | Looks like | Use for |

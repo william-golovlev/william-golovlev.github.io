@@ -1,21 +1,20 @@
 # Post helper: after you save a post, this fills in everything except the writing:
-# description, category, tags, "Keep reading" links, the date, and a real cover photo chosen by an
-# AI that reads the post and looks at the candidates. Fields you filled in are kept.
+# description, category, tags, "Keep reading" links, the date, and a cover photo picked from the
+# cover library (_data/covers.yml, hand-reviewed photos only). Fields you filled in are kept.
+# It also prepares photos you add to the cover library (16:9 crop + .webp).
 # Script: _scripts/post_helper.py. Takes about a minute; the site rebuilds right after.
 #
-# Works with no setup: the AI is GitHub Models (built-in token, no cost) and photos come from
-# Openverse (Creative Commons, no key). Optional secrets (repo Settings -> Secrets and variables -> Actions):
-#   UNSPLASH_ACCESS_KEY  better photos; free key from https://unsplash.com/oauth/applications
-#   PEXELS_API_KEY       if you ever get one (new keys paused Dec 2026)
-#   GEMINI_API_KEY       backup AI; free key from https://aistudio.google.com/apikey
-# If a run fails: Actions tab -> "Post helper" -> the red run; the summary says which post and why.
+# No setup needed: the AI is GitHub Models on the built-in token (no key, no cost).
+# Optional backup AI: repo Settings -> Secrets and variables -> Actions -> GEMINI_API_KEY
+# (free key from https://aistudio.google.com/apikey).
+# If something goes wrong, yellow warnings on the run page say what (visible without signing in).
 
 name: Post helper
 
 on:
   push:
     branches: [main]
-    paths: ["_posts/**"]
+    paths: ["_posts/**", "_data/covers.yml", "assets/covers/**"]
   workflow_dispatch:
 
 permissions:
@@ -39,15 +38,19 @@ jobs:
         run: python _scripts/post_helper.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Commit if anything changed
         run: |
-          if [ -z "$(git status --porcelain -- _posts assets/blog-images)" ]; then echo "Nothing to fill in"; exit 0; fi
+          if [ -z "$(git status --porcelain -- _posts assets/covers)" ]; then echo "Nothing to fill in"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _posts assets/blog-images
+          git add _posts assets/covers
           git commit -m "Fill in post details"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do
+            if ! git pull --rebase; then
+              # You saved again while this ran; that save starts its own run, which does this work.
+              git rebase --abort; echo "::notice title=Post helper::A newer save came in; its run takes over."; exit 0
+            fi
+            git push && exit 0; sleep 5
+          done
           exit 1

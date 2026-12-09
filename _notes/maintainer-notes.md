@@ -21,7 +21,7 @@ Last updated: 2026-12-09
 | `assets/projects/` | Project icons (Rooted Remedies icon taken from the app's Play Store icon). |
 | `assets/projects/screenshots/` | Auto-detected by `project-card.html` via `site.static_files` + `p.name \| slugify`. No YAML field. |
 | `.pages.yml` | Pages CMS forms (no-code editing). Posts: owner writes title + body only; the rest is "Automatic". |
-| `_scripts/post_helper.py`, `.github/workflows/post-helper.yml` | Post helper: fills empty description/category/tags/related/date, picks a cover photo (AI writes the queries and picks from candidate thumbnails), YouTube link line → embed. Photo sources: Openverse (always, no key, CC licenses that allow edits; saved as 1200x630 jpg + webp), Unsplash if `UNSPLASH_ACCESS_KEY` (hotlinked, download ping, utm credit links: their API rules), Pexels if `PEXELS_API_KEY` (new keys paused Dec 2026). `GEMINI_API_KEY` = optional backup AI. Main AI = GitHub Models via `GITHUB_TOKEN` (`models: read`). |
+| `_scripts/post_helper.py`, `.github/workflows/post-helper.yml` | Post helper: fills empty description/category/tags/related/date, picks a cover from the cover library `_data/covers.yml` + `assets/covers/` (AI matches by meaning in the same call as the metadata; no AI = topic-word overlap minus usage), prepares new library photos (16:9, max 1600px, .webp twin), YouTube link line → embed. No live photo search (removed 2026-12-09 after it put a posed-people stock photo on a test post). `GEMINI_API_KEY` = optional backup AI. Main AI = GitHub Models via `GITHUB_TOKEN` (`models: read`). |
 | `_scripts/radio_intake.py`, `.github/workflows/radio-intake.yml`, `_radio_inbox/`, `assets/radio-inbox/` | "Radio: add a song" form → request file + upload → ffmpeg mp3 (192k, loudnorm -14 LUFS) in `assets/radio/` → appended to `_data/radio.yml` (ruamel, keeps comments) → request and upload deleted. |
 | `_scripts/check_content.rb` | Content validator, run by CI. |
 | `.github/workflows/site-check.yml` | CI: validator, build, html-proofer (monthly run also checks external links). |
@@ -62,10 +62,13 @@ Last updated: 2026-12-09
     - GitHub Models on the Actions token (`permissions: models: read`, model `openai/gpt-4.1-mini`, override with env `POST_HELPER_MODEL`). If it's unavailable the script tries `GEMINI_API_KEY`, then falls back to no AI (description = first paragraph, cover = top search result, no category/tags).
     - Pages CMS may write empty strings for fields left blank. An empty `date:` makes Jekyll fail that one build; the helper's commit a minute later fixes it (the live site keeps the previous build meanwhile).
     - Commits made with `GITHUB_TOKEN` don't trigger other workflows; GitHub Pages still rebuilds (as with the CSS robot's commits).
-    - Helper only touches posts with an empty required field, `new_cover: true`, or a bare YouTube line. `related: []` means "asked, none fit" (not asked again). It only deletes covers it added itself (`cover_source: <site>:<id>`), and never reuses a photo another post has. Caption fields: `image_credit(_url)`, `image_site(_url)`, `image_license(_url)`.
+    - Helper only touches posts with an empty required field, `new_cover: true`, or a bare YouTube line. `related: []` means "asked, none fit" (not asked again). Covers are copied from the library entry: `image`, `image_alt`, `image_credit(_url)`, `image_site(_url)`, optional `image_license(_url)`, and `cover_source: library:<id>` (used to count reuse). Library seeded with 40 CC0 StockSnap photos, chosen by hand from contact sheets (rules: objects/places, no people as subject, no text, nothing dated).
+    - AI failures print `::warning` annotations (readable on the public run page without signing in).
     - Validator: missing date/description/image/category on a post is now a warning (the helper fills them), not an error.
 
 ## Changelog
+- 2026-12-09 (31)
+  - Covers come only from the hand-reviewed cover library (`_data/covers.yml`, `assets/covers/`, Pages CMS "Cover library"). Live stock search (Pexels/Openverse/Unsplash) removed: it picked an off-topic, dated photo when the AI step failed. Caption shows credit with or without a source site.
 - 2026-12-09 (30)
   - Pages CMS reworked: posts are title + body; other fields marked Automatic; `published` (draft switch) and `new_cover` added. New "Radio: add a song" collection; radio settings form says drag to reorder.
   - Post helper and Radio intake Actions + scripts (see Map, issue 14). `css.yml` push now rebases and retries (three robots can commit at once).

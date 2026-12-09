@@ -1,0 +1,592 @@
+# Cover library: the ONLY photos the Post helper may put on a post (_scripts/post_helper.py).
+# Each post without an image gets the entry that best fits it: an AI matches the post to "about"
+# and "topics" (no AI: the most topic words in common). Less-used covers win ties.
+#
+# Add your own in Pages CMS ("Cover library"): upload a landscape photo, write what it is (alt),
+# what kind of post it suits (about) and a few topics. The helper crops it to 16:9 and makes a .webp.
+# Seeded 2026-12-09 with 40 CC0 photos from StockSnap (no attribution required; credited anyway).
+- id: spiral-library
+  image: /assets/covers/spiral-library.jpg
+  alt: A curved wall of library shelves seen from below
+  about: Retrieval, search and finding the right document in a huge collection
+  topics:
+  - RAG
+  - retrieval
+  - search
+  - knowledge base
+  - documents
+  - LlamaIndex
+  credit: Patrik Goethe
+  credit_url: https://stocksnap.io/author/304
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/books-library-EB9B6BC1F6
+- id: bookshelf-rows
+  image: /assets/covers/bookshelf-rows.jpg
+  alt: Neat rows of books on wooden shelves
+  about: Knowledge, reading, corpora and datasets of text
+  topics:
+  - datasets
+  - corpus
+  - NLP
+  - knowledge
+  - reading
+  - chunking
+  credit: Aleksi Tappura
+  credit_url: https://stocksnap.io/author/114
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/library-books-C4001BDB1C
+- id: card-catalog
+  image: /assets/covers/card-catalog.jpg
+  alt: Wooden card-catalogue drawers with brass handles
+  about: Indexing, databases, metadata and lookup
+  topics:
+  - indexing
+  - vector database
+  - SQL
+  - database
+  - metadata
+  - lookup
+  - CTE
+  - Pinecone
+  credit: Sanwal Deen
+  credit_url: https://stocksnap.io/author/29724
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/library-catalog-618FIJZEYH
+- id: ethernet-cable
+  image: /assets/covers/ethernet-cable.jpg
+  alt: Close-up of a yellow network cable plug on white
+  about: 'Connecting systems: APIs, integrations, networking, MCP'
+  topics:
+  - API
+  - MCP
+  - integration
+  - networking
+  - tools
+  - connectors
+  credit: Lenharth Systems
+  credit_url: https://www.lenharthsystems.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/network-cable-QVKM5X26VN
+- id: keyboard-closeup
+  image: /assets/covers/keyboard-closeup.jpg
+  alt: Close-up of laptop keys in warm light
+  about: 'Writing code: programming, Python, software engineering'
+  topics:
+  - coding
+  - Python
+  - programming
+  - software
+  - vibe coding
+  - FastAPI
+  credit: AJ Montpetit
+  credit_url: https://stocksnap.io/author/11909
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/keyboard-computer-TCSL0ZGITJ
+- id: laptop-plants
+  image: /assets/covers/laptop-plants.jpg
+  alt: A laptop on a bright desk beside green plants
+  about: 'Building things: side projects, apps, a calm workspace'
+  topics:
+  - projects
+  - building
+  - apps
+  - productivity
+  - side project
+  credit: Lisa Fotios
+  credit_url: https://lisafotiosphotography.co.uk
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/laptop-desk-JCXQS3IVWD
+- id: pen-dark-laptop
+  image: /assets/covers/pen-dark-laptop.jpg
+  alt: A pen resting beside a laptop on a dark desk
+  about: Planning, writing and documenting, a thoughtful mood
+  topics:
+  - writing
+  - planning
+  - documentation
+  - opinion
+  - notes
+  credit: Matt Moloney
+  credit_url: https://mjmolo.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/laptop-desk-3NXCLQST85
+- id: minimal-desk
+  image: /assets/covers/minimal-desk.jpg
+  alt: A clean white desk with a keyboard and mouse
+  about: Clean setups, simplicity, work and career
+  topics:
+  - career
+  - work
+  - remote
+  - simplicity
+  - workflow
+  credit: Design by Matt
+  credit_url: https://mattbango.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/home-office-QUU0AQABSN
+- id: refinery
+  image: /assets/covers/refinery.jpg
+  alt: An industrial refinery against a pale sky
+  about: Data pipelines and infrastructure at scale
+  topics:
+  - data engineering
+  - ETL
+  - pipeline
+  - infrastructure
+  - production
+  - MLOps
+  credit: Leeroy
+  credit_url: https://www.lifeofpix.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/industrial-factory-B144524308
+- id: chain-gears
+  image: /assets/covers/chain-gears.jpg
+  alt: Macro of a bicycle chain on its gears
+  about: 'Steps that drive each other: workflows, chains, orchestration, agents'
+  topics:
+  - agents
+  - workflow
+  - orchestration
+  - LangChain
+  - chains
+  - automation
+  - tool calling
+  credit: AJ Montpetit
+  credit_url: https://stocksnap.io/author/11909
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/gears-chains-OSN4FUCU8C
+- id: compass-map
+  image: /assets/covers/compass-map.jpg
+  alt: A brass compass lying on an old map
+  about: 'Finding direction: strategy, career moves, gradients pointing downhill'
+  topics:
+  - direction
+  - strategy
+  - career change
+  - gradients
+  - gradient descent
+  - navigation
+  credit: Vintage RS
+  credit_url: https://www.legion.ca
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/compass-map-UGFCFONZQA
+- id: set-square
+  image: /assets/covers/set-square.jpg
+  alt: A wooden set square and ruler on paper
+  about: 'Measuring precisely: evaluation, metrics, design'
+  topics:
+  - evaluation
+  - metrics
+  - precision
+  - design
+  - architecture
+  credit: Dawid%20Ma%u0142ecki
+  credit_url: https://stocksnap.io/author/34650
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/ruler-measurement-NN2EIQQYEA
+- id: tape-measure
+  image: /assets/covers/tape-measure.jpg
+  alt: A yellow tape measure in close-up
+  about: 'Measuring results: evals, benchmarks, loss, accuracy'
+  topics:
+  - evals
+  - benchmarks
+  - loss function
+  - accuracy
+  - Ragas
+  - testing
+  - metrics
+  credit: Design by Matt
+  credit_url: https://mattbango.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/ruler-closeup-C5FU2MAI2A
+- id: notebook-laptop
+  image: /assets/covers/notebook-laptop.jpg
+  alt: An open notebook in front of a laptop
+  about: Learning and study notes, tutorials
+  topics:
+  - learning
+  - tutorial
+  - study
+  - course
+  - notes
+  credit: Negative Space
+  credit_url: https://www.negativespace.co
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/notebook-pen-2H0QPGDVGZ
+- id: chalkboard
+  image: /assets/covers/chalkboard.jpg
+  alt: A clean green chalkboard with two pieces of chalk
+  about: Explaining concepts from the ground up, math
+  topics:
+  - explainer
+  - math
+  - teaching
+  - concepts
+  - fundamentals
+  credit: Flat Lay Photos
+  credit_url: https://flatlaystock.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/chalkboard-chalk-FQCCUDQ3N0
+- id: pencil-notebook
+  image: /assets/covers/pencil-notebook.jpg
+  alt: A sharpened pencil on a blank spiral notebook
+  about: 'Starting from scratch: basics, first principles, beginners'
+  topics:
+  - from scratch
+  - basics
+  - beginner
+  - fundamentals
+  - first post
+  - part one
+  credit: Krzysztof%20Puszczy%u0144ski
+  credit_url: https://stocksnap.io/author/5032
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/notepad-pencil-WQ94UTP6A6
+- id: window-grid
+  image: /assets/covers/window-grid.jpg
+  alt: A night facade of lit windows in a perfect grid
+  about: 'Grids of numbers: tensors, matrices, arrays, scale'
+  topics:
+  - tensors
+  - matrices
+  - PyTorch
+  - arrays
+  - scale
+  - batch
+  credit: Vladimir Kudinov
+  credit_url: https://stocksnap.io/author/20296
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/building-architecture-ONN4Z188GF
+- id: light-trails
+  image: /assets/covers/light-trails.jpg
+  alt: Car light trails on a city highway at dusk
+  about: 'Speed: latency, throughput, real-time systems, cost at scale'
+  topics:
+  - latency
+  - performance
+  - speed
+  - throughput
+  - cost
+  - async
+  - real-time
+  credit: Verne Ho
+  credit_url: https://stocksnap.io/author/7833
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/cityscape-skyline-KDOIQSH4ZW
+- id: string-lights
+  image: /assets/covers/string-lights.jpg
+  alt: Strings of round bulbs in black and white
+  about: 'Nodes and connections: graphs, neural networks, embeddings'
+  topics:
+  - graph
+  - neural network
+  - nodes
+  - embeddings
+  - knowledge graph
+  - vectors
+  credit: Leeroy
+  credit_url: https://www.lifeofpix.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/string-lights-5B70EA658B
+- id: bridge-water
+  image: /assets/covers/bridge-water.jpg
+  alt: A long bridge stretching over calm water
+  about: 'Bridging things: integrations, migrations, career transitions'
+  topics:
+  - transition
+  - bridge
+  - migration
+  - career change
+  - connection
+  credit: Sergei Gussev
+  credit_url: https://www.flickr.com/sergeigussev
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/bridge-sky-15CXLUFBCW
+- id: chess-board
+  image: /assets/covers/chess-board.jpg
+  alt: Wooden chess pieces in soft focus on a board
+  about: Strategy and decisions, competition
+  topics:
+  - strategy
+  - decisions
+  - game theory
+  - competition
+  - reinforcement learning
+  credit: Kristin Hardwick
+  credit_url: https://www.kristinhardwick.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/chess-board-NUAITIXILP
+- id: chess-minimal
+  image: /assets/covers/chess-minimal.jpg
+  alt: Two chess pieces on a plain white background, one fallen
+  about: 'Choosing between options: tradeoffs and comparisons'
+  topics:
+  - comparison
+  - tradeoffs
+  - versus
+  - choosing
+  - vector vs graph
+  credit: Sebastian Voortman
+  credit_url: https://stocksnap.io/author/34749
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/blackandwhite-chess-KRQQUX0GMS
+- id: foggy-forest
+  image: /assets/covers/foggy-forest.jpg
+  alt: Tall pine trees fading into fog
+  about: 'Uncertainty and risk: AI ethics, the unknowns'
+  topics:
+  - ethics
+  - AI safety
+  - risk
+  - uncertainty
+  - opinion
+  - future of AI
+  credit: Jay Mantri
+  credit_url: https://jaymantri.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/forest-fog-123D7AD57C
+- id: meadow-path
+  image: /assets/covers/meadow-path.jpg
+  alt: A stone path through a green valley toward mountains
+  about: 'A journey: career path, getting started, growth'
+  topics:
+  - career
+  - journey
+  - growth
+  - getting started
+  - path
+  credit: Lili Popper
+  credit_url: https://stocksnap.io/author/9865
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/green-grass-T1VA15FJXL
+- id: mountain-peak
+  image: /assets/covers/mountain-peak.jpg
+  alt: A snowy mountain peak glowing at sunset
+  about: Goals and milestones, ambition
+  topics:
+  - goals
+  - milestone
+  - ambition
+  - launch
+  - achievement
+  credit: Dev Patel
+  credit_url: https://stocksnap.io/author/40244
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/mountain-summit-TQRH0GDU08
+- id: open-road
+  image: /assets/covers/open-road.jpg
+  alt: A straight road with yellow lines toward the mountains
+  about: 'Moving forward: roadmaps, plans, what''s next'
+  topics:
+  - roadmap
+  - plan
+  - next steps
+  - direction
+  - future
+  credit: Amanda Sandlin
+  credit_url: https://stocksnap.io/author/2832
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/road-pavement-FGI0P9NRNH
+- id: synthesizer
+  image: /assets/covers/synthesizer.jpg
+  alt: Close-up of a synthesizer's keys and knobs
+  about: 'Music tech: synths, audio plugins, generative music'
+  topics:
+  - music
+  - synth
+  - VST
+  - audio
+  - generative music
+  - Moonlick
+  credit: Skitter Photo
+  credit_url: https://skitterphoto.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/synthesizer-keyboard-QVZN44GAXB
+- id: vinyl-records
+  image: /assets/covers/vinyl-records.jpg
+  alt: Two vinyl records on a white wooden table
+  about: Music collections, songs as data, recommendations
+  topics:
+  - music
+  - recommendations
+  - playlists
+  - songs
+  - MIR
+  - Mixpath
+  credit: Studio 7042
+  credit_url: https://twitter.com/studio7042
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/vinyl-record-OTOSZLA6WF
+- id: mixing-faders
+  image: /assets/covers/mixing-faders.jpg
+  alt: Mixing-desk faders in a studio
+  about: 'Turning knobs: parameters, hyperparameters, tuning'
+  topics:
+  - parameters
+  - hyperparameters
+  - tuning
+  - weights
+  - knobs
+  - optimization
+  credit: Abigail Keenan
+  credit_url: https://stocksnap.io/author/454
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/music-audio-T44YT37NFO
+- id: neon-knobs
+  image: /assets/covers/neon-knobs.jpg
+  alt: Mixer knobs lit in neon blue and green
+  about: Signal and control, audio, playful tech
+  topics:
+  - audio
+  - signal
+  - control
+  - music production
+  - creative
+  credit: Erkan Utu
+  credit_url: https://stocksnap.io/author/37665
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/mixer-equalizer-O0U770H9EU
+- id: game-controller
+  image: /assets/covers/game-controller.jpg
+  alt: A game controller glowing in blue light
+  about: Games and game development, Minecraft plugins
+  topics:
+  - games
+  - game dev
+  - Minecraft
+  - plugins
+  - SpellCombo
+  credit: Pawel Kadysz
+  credit_url: https://stocksnap.io/author/63
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/controller-videogames-OZ4IBMDS8E
+- id: barbell
+  image: /assets/covers/barbell.jpg
+  alt: A barbell lying on a wooden floor
+  about: Training and fitness, also training a model
+  topics:
+  - fitness
+  - training
+  - workout
+  - FitXAI
+  - health
+  credit: '%u0141ukasz%20Popardowski'
+  credit_url: https://stocksnap.io/author/22031
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/weights-fitness-3H89EH3WIJ
+- id: herbs-mortar
+  image: /assets/covers/herbs-mortar.jpg
+  alt: Fresh herbs with a mortar and spices on a board
+  about: Health, herbal remedies and nutrition
+  topics:
+  - health
+  - herbs
+  - remedies
+  - nutrition
+  - Rooted Remedies
+  - seed oils
+  - food
+  credit: Patrycja Tomaszczyk
+  credit_url: https://stocksnap.io/author/5051
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/herbs-spices-6ASMNGB3YI
+- id: milky-way
+  image: /assets/covers/milky-way.jpg
+  alt: The Milky Way over a dark horizon with a tiny figure
+  about: Big questions, exploration and the future
+  topics:
+  - future
+  - exploration
+  - big picture
+  - scale
+  - AGI
+  credit: Greg Rakozy
+  credit_url: https://stocksnap.io/author/17101
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/stars-galaxy-Y8CKB0O8C2
+- id: starry-sky
+  image: /assets/covers/starry-sky.jpg
+  alt: A calm starry night sky over a dark treeline
+  about: 'Vast spaces: vector spaces, latent space, scale'
+  topics:
+  - vector space
+  - latent space
+  - embeddings
+  - dimensions
+  - abstract
+  credit: Pawel Kadysz
+  credit_url: https://stocksnap.io/author/63
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/stars-galaxy-EKBP8Q0PG1
+- id: spiral-stairs
+  image: /assets/covers/spiral-stairs.jpg
+  alt: A teal spiral staircase seen from above
+  about: 'Layers and depth: deep learning, recursion, hierarchy'
+  topics:
+  - deep learning
+  - layers
+  - recursion
+  - hierarchy
+  - hierarchical RAG
+  - depth
+  credit: Ian Prince
+  credit_url: https://stocksnap.io/author/5047
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/spiral-staircase-YB5JNCV2KQ
+- id: stairwell
+  image: /assets/covers/stairwell.jpg
+  alt: A triangular stairwell from below, sharp geometry
+  about: 'Structure: system architecture and design'
+  topics:
+  - architecture
+  - system design
+  - structure
+  - engineering
+  - XAI architecture
+  credit: Burst
+  credit_url: https://burst.shopify.com
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/triangle-staircase-DNA7ILF8DA
+- id: pine-rows
+  image: /assets/covers/pine-rows.jpg
+  alt: Rows of tall red-barked pine trunks
+  about: 'Many trees together: random forests, ensembles, parallelism'
+  topics:
+  - random forest
+  - decision trees
+  - ensemble
+  - parallel
+  - classical ML
+  credit: LoboStudio Hamburg
+  credit_url: https://stocksnap.io/author/11410
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/trees-branches-SB8N9X4ZON
+- id: frosted-branches
+  image: /assets/covers/frosted-branches.jpg
+  alt: Frosted branches splitting into fine twigs
+  about: 'Branching: decision trees, explainability, splits'
+  topics:
+  - decision tree
+  - branching
+  - explainable AI
+  - XAI
+  - splits
+  credit: Aaron Burden
+  credit_url: https://instagram.com/aaronburden
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/trees-branches-EN7AWY4OEB
+- id: stopwatch
+  image: /assets/covers/stopwatch.jpg
+  alt: A silver stopwatch held in an open palm
+  about: Timing and benchmarks, deadlines
+  topics:
+  - benchmark
+  - timing
+  - performance
+  - deadline
+  - efficiency
+  credit: Veri Ivanova
+  credit_url: https://stocksnap.io/author/4107
+  site: StockSnap
+  site_url: https://stocksnap.io/photo/pocketwatch-clock-68OYUIZOUP
