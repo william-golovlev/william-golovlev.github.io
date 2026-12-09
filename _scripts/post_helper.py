@@ -105,11 +105,17 @@ def plain(md: str) -> str:
 # ---------- AI (any OpenAI-compatible chat endpoint) ----------
 def http(url: str, data: dict, headers: dict, timeout: int = 90) -> dict:
     req = urllib.request.Request(url, data=json.dumps(data).encode(), method="POST",
-                                 headers={"User-Agent": "site-post-helper", "Content-Type": "application/json", **headers})
+                                 headers={"User-Agent": "site-post-helper", "Content-Type": "application/json",
+                                          "Accept": "application/json", **headers})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read())
+                raw = r.read()
+                try:
+                    return json.loads(raw)
+                except ValueError:  # say what actually came back, so a failure is diagnosable
+                    raise RuntimeError(f"HTTP {r.status} from {urllib.parse.urlsplit(r.geturl()).netloc}{urllib.parse.urlsplit(r.geturl()).path} "
+                                       f"({r.headers.get('Content-Type')}), not JSON: {raw[:160]!r}") from None
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and attempt < 2:
                 time.sleep(5 * (attempt + 1))
@@ -122,6 +128,8 @@ def providers():
         gh = "https://models.github.ai/inference/chat/completions"
         yield ("GitHub Models", gh, os.environ["GITHUB_TOKEN"], os.environ.get("POST_HELPER_MODEL", "openai/gpt-4.1-mini"))
         yield ("GitHub Models", gh, os.environ["GITHUB_TOKEN"], "openai/gpt-4o-mini")
+        # Older GitHub Models endpoint (Azure-hosted), model names without the "openai/" prefix
+        yield ("GitHub Models (legacy)", "https://models.inference.ai.azure.com/chat/completions", os.environ["GITHUB_TOKEN"], "gpt-4o-mini")
     if os.environ.get("GEMINI_API_KEY"):
         yield ("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
                os.environ["GEMINI_API_KEY"], os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"))
