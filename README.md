@@ -10,7 +10,8 @@ My personal site: https://william-golovlev.github.io
 2. Open the repo `william-golovlev/william-golovlev.github.io`. The first time, it will ask you to install the Pages CMS GitHub App. Allow it for this repo.
 3. On the left you'll see:
    - **Blog posts**: click *New post*, write the **title** and the **post**, then *Save*. That's all. See "Writing a post" below for what happens next. Turn on **pinned** to put a post in the big card at the top of the blog (pin one at a time; with none pinned, the newest post goes there).
-   - **Radio: add a song** and **Radio: settings and playlists**: see the Radio section below.
+   - **Radio**: your stations and their playlists. See the Radio section below.
+   - **Cover library**: the photos your posts can get as covers.
    - **Projects**: the Portfolio page. Add a project, pick a *style* (see below), then save.
    - **Profile & About page**: headline, bio, jobs, skills, certifications.
 4. Saving publishes the change. The live site updates in about 1–2 minutes.
@@ -70,8 +71,10 @@ Drop an image into **`assets/projects/screenshots/`**, named after the project. 
 
 ### Radio (Chillout FM)
 Your music lives at **/radio/**, with one station per style: Balearic, Psychill, Chillout Trance, Deep House and Velvet Lounge. Each has its own look. A station with no tracks shows "Coming soon" on the iPod.
-- **Add a song:** in Pages CMS open **Radio: add a song** → *Add a song*. Give it a title, pick the station, upload the file (WAV, MP3, FLAC or M4A; under about 25 MB, so MP3 is safest for long tracks), choose top or bottom of the playlist, save. Within about a minute the **Radio intake** robot (Actions tab) converts it to mp3 at the same loudness as the other tracks, adds it to the playlist and removes the request. A station that said "Coming soon" switches to "Always on." with its first song. If a request is still listed after a few minutes, something was wrong with it: the Actions tab says what.
-- **Order, settings, removing songs:** **Radio: settings and playlists**. Drag stations or tracks to reorder; delete a track to take it off the air.
+Everything is in one place: Pages CMS → **Radio** → open a station → its **tracks** are the playlist.
+- **Add a song:** in the station's tracks, press **+**, type the title, upload the song (WAV, MP3, FLAC or M4A; under about 25 MB, so MP3 is safest for long tracks), optionally paste its YouTube link, and save. Within about a minute the **Radio intake** robot converts it to mp3 at the same loudness as the other tracks. A station that said "Coming soon" switches to "Always on." with its first song.
+- **Reorder:** drag tracks (or whole stations). **Remove:** delete the track.
+- If a new song doesn't play after a few minutes, the Actions tab ("Radio intake") shows a yellow warning saying what was wrong.
 - Tracks play top to bottom and loop forever. The first time someone tunes in, it starts partway through a track, like real radio.
 - Link straight to one station: `https://william-golovlev.github.io/radio/#deep-house` (also `#balearic`, `#psychill`, `#chillout-trance`, `#velvet-lounge`).
 - Listeners can pop it out into a **mini player** that stays on top (Chrome/Edge on a computer), or **install** it as its own app (Install button in Chrome/Edge/Android; on iPhone: Share → Add to Home Screen). Lock-screen controls work on phones.

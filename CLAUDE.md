@@ -26,7 +26,7 @@ William Golovlev's personal site and blog. Jekyll on GitHub Pages, deployed from
 | About, role, headline | `_data/profile.yml` | `about.html`, `index.html`, post author box |
 | SEO author mapping | `_data/authors.yml` | jekyll-seo-tag |
 | Post metadata + covers | filled by `_scripts/post_helper.py` (Action `post-helper.yml`); covers only from `_data/covers.yml` | `post.html` (`image_alt`, `image_credit*`, `image_site*`, `related`) |
-| New radio songs | "Radio: add a song" in Pages CMS → `_scripts/radio_intake.py` | `_data/radio.yml` |
+| Radio songs | Pages CMS "Radio" (upload in the track list) → `_scripts/radio_intake.py` converts | `_data/radio.yml`, `radio/index.html` |
 
 Don't hard-code content into HTML that belongs in these files.
 

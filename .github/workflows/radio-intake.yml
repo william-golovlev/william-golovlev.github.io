@@ -1,14 +1,14 @@
-# Radio intake: when you add a song in Pages CMS ("Radio: add a song"), this converts the upload to
-# mp3 at a steady loudness, adds it to the station's playlist in _data/radio.yml and cleans up.
+# Radio intake: after you save the Radio in Pages CMS, this converts any newly uploaded track
+# (WAV, FLAC, M4A, MP3...) to an mp3 at a steady loudness and points the playlist at it.
 # Script: _scripts/radio_intake.py. Takes about a minute; the radio updates right after.
-# If a run fails: Actions tab -> "Radio intake" -> the red run; the summary says what was wrong.
+# If a run fails: Actions tab -> "Radio intake" -> the red run; a yellow warning says what was wrong.
 
 name: Radio intake
 
 on:
   push:
     branches: [main]
-    paths: ["_radio_inbox/**", "assets/radio-inbox/**"]
+    paths: ["_data/radio.yml", "assets/radio/**"]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml ruamel.yaml
+      - run: pip install ruamel.yaml
       - name: Install ffmpeg
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Add songs to the radio
@@ -37,7 +37,7 @@ jobs:
           if [ -z "$(git status --porcelain)" ]; then echo "Nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A _radio_inbox assets/radio-inbox assets/radio _data/radio.yml
-          git commit -m "Radio: add songs"
+          git add -A assets/radio _data/radio.yml
+          git commit -m "Radio: prepare new tracks"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
           exit 1

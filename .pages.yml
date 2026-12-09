@@ -20,21 +20,15 @@ media:
     categories: [image]
     rename: false
   - name: radio_audio
-    label: Radio audio (mp3)
+    label: Radio songs
     input: assets/radio
     output: /assets/radio
     categories: [audio]
-    rename: false
   - name: covers
     label: Cover library photos
     input: assets/covers
     output: /assets/covers
     categories: [image]
-  - name: radio_inbox
-    label: Radio uploads (processed automatically, then removed)
-    input: assets/radio-inbox
-    output: /assets/radio-inbox
-    categories: [audio]
 
 settings:
   content:
@@ -288,45 +282,8 @@ content:
           - { name: year, type: string }
           - { name: credential_url, type: string, description: "Optional link to verify (Credly etc.)" }
   # ---------------- Radio ----------------
-  - name: radio_add
-    label: "Radio: add a song"
-    type: collection
-    path: _radio_inbox
-    filename: '{year}{month}{day}-{primary}.md'
-    create:
-      label: Add a song
-    view:
-      fields: [title, station]
-      primary: title
-    # Saving this form is the whole job. Within about a minute the Radio intake Action
-    # (.github/workflows/radio-intake.yml) converts the file to mp3 at a steady volume, adds it
-    # to the station's playlist and deletes this request. An entry still listed here after a few
-    # minutes had a problem: see the Actions tab on GitHub.
-    fields:
-      - { name: title, type: string, required: true, description: "Track name as it shows on the radio" }
-      - name: station
-        type: select
-        required: true
-        options:
-          values: [balearic, psychill, chillout-trance, deep-house, velvet-lounge]
-      - name: audio
-        type: file
-        required: true
-        description: "The song. WAV, MP3, FLAC or M4A. Converted to mp3 for you. Keep uploads under about 25 MB (an MP3 is safest)."
-        options:
-          media: radio_inbox
-          extensions: [wav, mp3, flac, m4a, aac, ogg, aif, aiff]
-      - name: position
-        type: select
-        default: bottom
-        description: "Where it goes in the station's playlist. Reorder later in Radio settings."
-        options:
-          values: [bottom, top]
-      - { name: note, type: string, description: "Optional, e.g. Chillout mix" }
-      - { name: youtube, type: string, description: "Optional. A YouTube link or id. Adds a watch link." }
-
   - name: radio
-    label: "Radio: settings and playlists"
+    label: Radio
     type: file
     path: _data/radio.yml
     fields:
@@ -336,19 +293,19 @@ content:
       - name: stations
         type: object
         list: true
-        description: "Each station has its own design, keyed by id. Don't change ids. A station with no tracks shows 'Coming soon'. Drag stations to change their order."
+        description: "Open a station to see its playlist. Drag stations to change their order. Each has its own design, keyed by id: don't change ids."
         fields:
           - { name: id, type: string, required: true, description: "balearic, psychill, chillout-trance, deep-house or velvet-lounge" }
           - { name: name, type: string, required: true }
           - { name: subtitle, type: string, description: "Compilation-style line, e.g. Sunset Sessions · Vol. 1" }
           - { name: headline, type: string }
-          - { name: accent, type: string, description: "Short line in gold italics, e.g. Always on. or Coming soon." }
+          - { name: accent, type: string, description: "Short line in gold italics. Switches itself between Coming soon. and Always on." }
           - name: tracks
             type: object
             list: true
-            description: "Plays top to bottom, then loops forever. Drag to reorder; delete a track to take it off the air. New songs: use 'Radio: add a song'."
+            description: "Plays top to bottom, then loops. Add a track: the + button, a title, upload the song. Drag to reorder; delete to take one off the air. New uploads are converted to mp3 at a steady volume about a minute after you save."
             fields:
               - { name: title, type: string, required: true }
               - { name: note, type: string, description: "e.g. Chillout mix" }
-              - { name: file, type: file, required: true, description: "The mp3 in assets/radio/", options: { media: radio_audio } }
-              - { name: youtube, type: string, description: "Optional. The id from youtube.com/watch?v=THIS_PART. Adds a watch link." }
+              - { name: file, label: Song, type: file, required: true, description: "Upload WAV, MP3, FLAC or M4A (under about 25 MB). Converted for you.", options: { media: radio_audio, extensions: [mp3, wav, flac, m4a, aac, ogg, aif, aiff] } }
+              - { name: youtube, type: string, description: "Optional. Paste the YouTube link. Adds a watch link." }

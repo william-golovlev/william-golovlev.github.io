@@ -2,11 +2,9 @@
 # Each station has its own look (built into radio/index.html, keyed by `id`, so don't rename ids).
 # A station with no tracks shows "Coming soon" on the iPod.
 #
-# To add a track:
-#   1. Put the audio file in assets/radio/ (mp3 works everywhere; keep it under ~15 MB).
-#      Name it simply, e.g. sunset-drive.mp3
-#   2. Add it under the station's tracks with its title and that file name.
-#   youtube: optional, the id from the YouTube link (youtube.com/watch?v=THIS_PART); adds a "watch" link.
+# To add a track: Pages CMS -> Radio -> the station -> tracks -> +, title, upload the song, save.
+#   The Radio intake Action converts new uploads to mp3 at a steady volume (_scripts/radio_intake.py).
+#   youtube: optional, a YouTube link or id; adds a "watch" link.
 name: Chillout FM
 artist: William Golovlev
 artist_url: https://www.youtube.com/@williamtrillion992

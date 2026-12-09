@@ -22,7 +22,7 @@ Last updated: 2026-12-09
 | `assets/projects/screenshots/` | Auto-detected by `project-card.html` via `site.static_files` + `p.name \| slugify`. No YAML field. |
 | `.pages.yml` | Pages CMS forms (no-code editing). Posts: owner writes title + body only; the rest is "Automatic". |
 | `_scripts/post_helper.py`, `.github/workflows/post-helper.yml` | Post helper: fills empty description/category/tags/related/date, picks a cover from the cover library `_data/covers.yml` + `assets/covers/` (AI matches by meaning in the same call as the metadata; no AI = topic-word overlap minus usage), prepares new library photos (16:9, max 1600px, .webp twin), YouTube link line → embed. No live photo search (removed 2026-12-09 after it put a posed-people stock photo on a test post). `GEMINI_API_KEY` = optional backup AI. Main AI = GitHub Models via `GITHUB_TOKEN` (`models: read`). |
-| `_scripts/radio_intake.py`, `.github/workflows/radio-intake.yml`, `_radio_inbox/`, `assets/radio-inbox/` | "Radio: add a song" form → request file + upload → ffmpeg mp3 (192k, loudnorm -14 LUFS) in `assets/radio/` → appended to `_data/radio.yml` (ruamel, keeps comments) → request and upload deleted. |
+| `_scripts/radio_intake.py`, `.github/workflows/radio-intake.yml` | On push to `_data/radio.yml` / `assets/radio/`: any track file not yet "ready" (an mp3 with comment tag `chillout-fm-ready`) → ffmpeg mp3 (192k, loudnorm -14 LUFS) named after the title, original deleted; file stored as a bare name; YouTube link → id; accent Coming soon. ↔ Always on. ruamel keeps comments. Idempotent. |
 | `_scripts/check_content.rb` | Content validator, run by CI. |
 | `.github/workflows/site-check.yml` | CI: validator, build, html-proofer (monthly run also checks external links). |
 | `_notes/` | These notes, `ui-roadmap.md`, `writing-checklist.md` (AI-pattern review of posts), `post-template.md`. |
@@ -67,6 +67,9 @@ Last updated: 2026-12-09
     - Validator: missing date/description/image/category on a post is now a warning (the helper fills them), not an error.
 
 ## Changelog
+- 2026-12-09 (32)
+  - Radio in Pages CMS is one entry ("Radio"): add songs by uploading in a station's track list. Removed the separate "add a song" form, `_radio_inbox/` and `assets/radio-inbox/`. Existing `seaside-chillin.mp3` tagged ready (stream copy, no re-encode).
+  - Landing "Latest" link restyled grayscale (was a green pill).
 - 2026-12-09 (31)
   - Covers come only from the hand-reviewed cover library (`_data/covers.yml`, `assets/covers/`, Pages CMS "Cover library"). Live stock search (Pexels/Openverse/Unsplash) removed: it picked an off-topic, dated photo when the AI step failed. Caption shows credit with or without a source site.
 - 2026-12-09 (30)
