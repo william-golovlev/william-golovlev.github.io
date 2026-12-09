@@ -5,7 +5,7 @@ In Pages CMS ("Radio") William adds a track to a station's list and uploads its 
   1. converts audio that isn't ready yet to a 192 kbps mp3 at a steady loudness (so every track plays
      at the same volume) -> assets/radio/<title-slug>.mp3, and deletes the original upload.
      "Ready" = an mp3 carrying the comment tag below, so nothing is converted twice.
-  2. stores the file as a plain name (Pages CMS saves /assets/radio/x.mp3; both play, this is tidier)
+  2. stores the file as /assets/radio/x.mp3, the form Pages CMS expects (a bare x.mp3 shows as an error there)
   3. turns a YouTube link in the youtube field into its id
   4. switches a station's "Coming soon." line to "Always on." once it has tracks (and back when emptied)
 
@@ -87,8 +87,8 @@ def main() -> int:
                     src.unlink()
                 log(f"'{title}' ({st.get('name')}): {src.name} -> {dest.name}, {dest.stat().st_size / 1e6:.1f} MB at steady volume.")
                 src = dest
-            if t.get("file") != src.name:
-                t["file"], changed = src.name, True
+            if t.get("file") != f"/assets/radio/{src.name}":  # the form Pages CMS itself saves
+                t["file"], changed = f"/assets/radio/{src.name}", True
             yt = str(t.get("youtube") or "").strip()
             m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", yt)
             if m and yt != m.group(1):

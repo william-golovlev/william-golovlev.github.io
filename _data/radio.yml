@@ -18,20 +18,20 @@ stations:
     tracks:
       - title: Seaside Chillin'
         note: Chillout mix
-        file: seaside-chillin.mp3
+        file: /assets/radio/seaside-chillin.mp3
         youtube: B1lTzeN2yx0
+
+  - id: velvet-lounge
+    name: Velvet Lounge
+    subtitle: Midtown After Dark
+    headline: Jazz-kissed grooves, after dark.
+    accent: Coming soon.
+    tracks: []
 
   - id: psychill
     name: Psychill
     subtitle: Deep Space Sessions
     headline: Slow drift, far from Earth.
-    accent: Coming soon.
-    tracks: []
-
-  - id: chillout-trance
-    name: Chillout Trance
-    subtitle: Night Flight Sessions
-    headline: Slow-motion euphoria.
     accent: Coming soon.
     tracks: []
 
@@ -42,9 +42,9 @@ stations:
     accent: Coming soon.
     tracks: []
 
-  - id: velvet-lounge
-    name: Velvet Lounge
-    subtitle: Midtown After Dark
-    headline: Jazz-kissed grooves, after dark.
+  - id: chillout-trance
+    name: Chillout Trance
+    subtitle: Night Flight Sessions
+    headline: Slow-motion euphoria.
     accent: Coming soon.
     tracks: []
