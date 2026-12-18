@@ -1,8 +1,16 @@
 # Maintainer notes
 
 Short reference for anyone working on the site (people or AI). Update it whenever you change something it describes.
-Last updated: 2026-12-09
+Last updated: 2026-12-18
 
+## Where to look for X
+- Rules and how it's built: `CLAUDE.md` (read first). Typing conventions for posts: `README.md` > Auto-format / Article parts.
+- CMS forms, sidebar groups, cheat sheet: `.pages.yml`. Validator: `_scripts/check_content.rb`.
+- Post page, code Copy button, auto_format script: `_layouts/post.html`. Article parts: `_includes/article/`.
+- Blog list/search: `blog/index.html`. Portfolio: `portfolio.html`, `_data/projects.yml`, `_includes/project-card.html`.
+- About/headline: `_data/profile.yml`. Radio: `radio/index.html`, `_data/radio.yml`, `_scripts/radio_intake.py`.
+- Post metadata/covers robot: `_scripts/post_helper.py`, `_data/covers.yml`. Styles: `_tailwind/input.css` (never edit `assets/css/site.css`). Voice: `_notes/voice-guide.md`.
+- Ignore: `_site/`, `node_modules/`, binaries in `assets/`. The Map table below has the rest.
 ## Map
 | Path | What |
 |---|---|
@@ -23,6 +31,8 @@ Last updated: 2026-12-09
 | `.pages.yml` | Pages CMS forms (no-code editing). Posts: owner writes title + body only; the rest is "Automatic". |
 | `_scripts/post_helper.py`, `.github/workflows/post-helper.yml` | Post helper: fills empty description/category/tags/related/date, picks a cover from the cover library `_data/covers.yml` + `assets/covers/` (AI matches by meaning in the same call as the metadata; no AI = topic-word overlap minus usage), prepares new library photos (16:9, max 1600px, .webp twin), YouTube link line → embed. No live photo search (removed 2026-12-09 after it put a posed-people stock photo on a test post). `GEMINI_API_KEY` = optional backup AI. Main AI = GitHub Models via `GITHUB_TOKEN` (`models: read`). |
 | `_scripts/radio_intake.py`, `.github/workflows/radio-intake.yml` | On push to `_data/radio.yml` / `assets/radio/`: any track file not yet "ready" (an mp3 with comment tag `chillout-fm-ready`) → ffmpeg mp3 (192k, loudnorm -14 LUFS) named after the title, original deleted; file stored as `/assets/radio/x.mp3` (a bare name showed red in Pages CMS); YouTube link → id; accent Coming soon. ↔ Always on. ruamel keeps comments. Idempotent. |
+| `_includes/article/*`, `enrich_post.py` | Article parts: `callout`, `figure`, `chart` (CSS bars), `details` includes + `styles.css` (included in `post.html`); code Copy button/language label is JS at the end of `post.html`. Pasted from README > Article parts (`preserve` in `.pages.yml` keeps `{% %}`). Keep include output unindented (kramdown turns 4 spaces into code). `_scripts/enrich_post.py` = optional local Gemini formatting suggestions (read-only). Front matter `auto_format: true` (CMS switch, default on for new posts, NOT set on old posts) enables a one-shot script in `post.html` that converts Note:/Tip:/Warning:, image+italic caption, Chart:, More:, and strict SQL/Python paragraphs into the same parts (rules = README > Auto-format; cheat sheet also in the posts collection description in `.pages.yml`; keep all three in sync). Tests: unpublished `2026-12-18-auto-format-test.md`. Demo: unpublished `2026-12-18-article-components-demo.md`. |
+| `_layouts/post.html` auto-format guard | Script only renders when `auto_format: true` AND post date >= 2026-12-18, so older posts stay untouched even if the CMS saves the switch on. |
 | `_scripts/check_content.rb` | Content validator, run by CI. |
 | `.github/workflows/site-check.yml` | CI: validator, build, html-proofer (monthly run also checks external links). |
 | `_notes/` | These notes, `ui-roadmap.md`, `writing-checklist.md` (AI-pattern review of posts), `post-template.md`. |

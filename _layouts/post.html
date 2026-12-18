@@ -14,6 +14,7 @@ layout: default
   .prose img { border-radius: 16px; }
   /* Project write-ups with a drawn card (SMS bot): the top of the post shows that card's art, not the preview image */
   {% include sms-styles.css %}
+  {% include article/styles.css %}
   .post-tile.sms-banner { height: auto; padding: 0; display: flex; flex-direction: column; justify-content: center; }
   .post-tile .sms-b { font-size: 14px; } .post-tile .sms-thread { max-width: 440px; }
 </style>
@@ -29,7 +30,7 @@ layout: default
 
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 mb-8 pb-6 border-b border-black/10">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      <span class="hidden sm:inline">·</span>
+      <span class="hidden sm:inline">Â·</span>
       <span>{{ readtime }} min read</span>
       {% if page.category %}<span class="ml-auto rounded-full bg-black/5 px-3 py-0.5 text-xs font-semibold text-zinc-700">{{ page.category }}</span>{% endif %}
     </div>
@@ -37,7 +38,7 @@ layout: default
     {% assign tile = site.data.projects | where: "writeup", page.url | first %}
     {% if tile.style == 'sms' %}
     <div class="post-tile sms-banner w-full aspect-[16/9] mb-12 rounded-[24px] shadow-xl ring-1 ring-black/5" aria-hidden="true">
-      <div class="sms-bar"><div class="sms-avatar">{{ tile.emoji | default: '📅' }}</div><div class="sms-who">Event Bot</div></div>
+      <div class="sms-bar"><div class="sms-avatar">{{ tile.emoji | default: 'ðŸ“…' }}</div><div class="sms-who">Event Bot</div></div>
       {% include sms-thread.html %}
     </div>
     {% elsif page.image and page.image != '' and page.image != site.logo %}
@@ -46,7 +47,7 @@ layout: default
         {% assign image_url = page.image %}{% include webp.html %}<img src="{{ image_url | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" class="w-full h-full object-cover"/>
       </div>
       {% comment %} Credit for covers picked by the Post helper (_scripts/post_helper.py) {% endcomment %}
-      {% if page.image_site or page.image_credit %}<figcaption class="mt-2 px-1 text-xs text-zinc-500 text-right">Photo{% if page.image_credit %}: {% if page.image_credit_url %}<a href="{{ page.image_credit_url }}" target="_blank" rel="noopener" class="hover:text-zinc-900">{{ page.image_credit }}</a>{% else %}{{ page.image_credit }}{% endif %}{% endif %}{% if page.image_site %} on {% if page.image_site_url %}<a href="{{ page.image_site_url }}" target="_blank" rel="noopener" class="hover:text-zinc-900">{{ page.image_site }}</a>{% else %}{{ page.image_site }}{% endif %}{% endif %}{% if page.image_license %} · {% if page.image_license_url %}<a href="{{ page.image_license_url }}" target="_blank" rel="noopener" class="hover:text-zinc-900">{{ page.image_license }}</a>{% else %}{{ page.image_license }}{% endif %}{% endif %}</figcaption>{% endif %}
+      {% if page.image_site or page.image_credit %}<figcaption class="mt-2 px-1 text-xs text-zinc-500 text-right">Photo{% if page.image_credit %}: {% if page.image_credit_url %}<a href="{{ page.image_credit_url }}" target="_blank" rel="noopener" class="hover:text-zinc-900">{{ page.image_credit }}</a>{% else %}{{ page.image_credit }}{% endif %}{% endif %}{% if page.image_site %} on {% if page.image_site_url %}<a href="{{ page.image_site_url }}" target="_blank" rel="noopener" class="hover:text-zinc-900">{{ page.image_site }}</a>{% else %}{{ page.image_site }}{% endif %}{% endif %}{% if page.image_license %} Â· {% if page.image_license_url %}<a href="{{ page.image_license_url }}" target="_blank" rel="noopener" class="hover:text-zinc-900">{{ page.image_license }}</a>{% else %}{{ page.image_license }}{% endif %}{% endif %}</figcaption>{% endif %}
     </figure>
     {% endif %}
 
@@ -140,3 +141,66 @@ layout: default
     </nav>
   </div>
 </main>
+{% assign af_day = page.date | date: '%Y%m%d' | plus: 0 %}
+{% if page.auto_format and af_day >= 20261218 %}
+<script>
+/* auto_format: true. Runs once at load, no observers. Turns typing conventions into the article parts (README > Article parts). */
+(function () {
+  var art = document.querySelector('article.prose'); if (!art) return;
+  var mk = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var txt = function (e) { return (e.textContent || '').trim(); };
+  var isP = function (e) { return e && e.tagName === 'P'; };
+  var lines = function (s) { return s.split('\n').map(function (l) { return l.trim(); }).filter(Boolean); };
+  var kids = Array.prototype.slice.call(art.children);
+  for (var i = 0; i < kids.length; i++) {
+    var el = kids[i]; if (!isP(el) || !el.parentNode) continue;
+    var t = txt(el), nx = el.nextElementSibling, m;
+    if ((m = t.match(/^(Note|Tip|Warning):\s*/i))) {
+      var type = m[1].toLowerCase(), a = mk('aside', 'a-callout a-' + type, '<div class="a-callout-title">' + m[1] + '</div>');
+      a.setAttribute('role', 'note'); el.innerHTML = el.innerHTML.replace(/^\s*(Note|Tip|Warning):\s*/i, '');
+      var b = mk('div', 'a-callout-body'); b.appendChild(el.cloneNode(true)); a.appendChild(b); el.replaceWith(a); continue;
+    }
+    if (el.children.length === 1 && el.firstElementChild.tagName === 'IMG' && txt(el) === '' && isP(nx) && nx.children.length === 1 && nx.firstElementChild.tagName === 'EM' && txt(nx) === txt(nx.firstElementChild)) {
+      var f = mk('figure', 'a-figure'); f.appendChild(el.firstElementChild); f.appendChild(mk('figcaption', null, nx.firstElementChild.innerHTML));
+      el.replaceWith(f); nx.remove(); continue;
+    }
+    if (t === 'Chart:' && nx) {
+      var rows = nx.tagName === 'UL' || nx.tagName === 'OL' ? Array.prototype.map.call(nx.children, txt) : (isP(nx) ? lines(nx.textContent) : []);
+      var data = rows.map(function (r) { var k = r.match(/^(.+?):\s*(-?[\d.,]+)\s*(\S*)$/); return k ? { l: k[1], n: parseFloat(k[2].replace(/,/g, '')), s: k[2] + (k[3] ? ' ' + k[3] : '') } : null; });
+      if (rows.length > 1 && data.every(Boolean)) {
+        var top = Math.max.apply(null, data.map(function (d) { return d.n; })) || 1, c = mk('figure', 'a-chart');
+        data.forEach(function (d) { var r = mk('div', 'a-bar'); r.appendChild(mk('span', 'a-bar-label')).textContent = d.l; r.appendChild(mk('span', 'a-bar-track', '<span class="a-bar-fill" style="width:' + Math.max(0, Math.round(d.n * 100 / top)) + '%"></span>')); r.appendChild(mk('span', 'a-bar-val')).textContent = d.s; c.appendChild(r); });
+        el.replaceWith(c); nx.remove(); continue;
+      }
+    }
+    if (/^More:/.test(t)) {
+      var ls = el.innerHTML.replace(/^\s*More:\s*/, '').split(/\n|<br\s*\/?>/), d = mk('details', 'a-details'), body = mk('div', 'a-details-body');
+      d.appendChild(mk('summary', null, ls.shift())); if (ls.join('').trim()) body.appendChild(mk('p', null, ls.join('\n')));
+      var s = el.nextElementSibling;
+      while (s && !/^H[1-6]$/.test(s.tagName) && s.tagName !== 'HR') { var n2 = s.nextElementSibling; body.appendChild(s); s = n2; }
+      d.appendChild(body); el.replaceWith(d); continue;
+    }
+    var L = lines(el.textContent), lang = '';
+    if (/^SELECT\s[\s\S]*\sFROM\s/.test(t) || /^WITH\s\w+\s+AS\s*\(/.test(t) || /^INSERT INTO\s\w+/.test(t) || /^CREATE TABLE\s\w+/.test(t)) lang = 'sql';
+    else if (L.length > 1 && /^(def \w+\(.*\):|import \w+|from \w+ import |print\()/.test(L[0]) && L.every(function (x) { return /^(def |import |from |print\(|return |for |if |class |#|[\w.\[\]]+ ?=|\w+\()/.test(x) || /^\s|^[)\]}]/.test(x); })) lang = 'python';
+    if (lang === 'sql' && L.length < 2 && !/;\s*$/.test(t)) lang = '';
+    if (lang) {
+      var w = mk('div', 'language-' + lang + ' highlighter-rouge'), h = mk('div', 'highlight'), pre = mk('pre', 'highlight'), code = mk('code');
+      code.textContent = el.textContent.split('\n').filter(function (x) { return x.trim(); }).map(function (x) { return x.replace(/\s+$/, ''); }).join('\n'); pre.appendChild(code); h.appendChild(pre); w.appendChild(h); el.replaceWith(w);
+    }
+  }
+})();
+</script>
+{% endif %}<script>
+/* Code blocks: language label + Copy button (no libraries). */
+document.querySelectorAll('.prose div.highlighter-rouge').forEach(function (box) {
+  var m = (box.className.match(/language-(\S+)/) || [])[1];
+  if (m && m !== 'plaintext') { var l = document.createElement('span'); l.className = 'code-lang'; l.textContent = m; box.appendChild(l); box.classList.add('has-lang'); }
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'code-copy'; b.textContent = 'Copy';
+  b.addEventListener('click', function () {
+    var t = box.querySelector('code').innerText;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, function () { b.textContent = 'Press Ctrl+C'; });
+  });
+  box.appendChild(b);
+});
+</script>

@@ -8,12 +8,11 @@ My personal site: https://william-golovlev.github.io
 
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
 2. Open the repo `william-golovlev/william-golovlev.github.io`. The first time, it will ask you to install the Pages CMS GitHub App. Allow it for this repo.
-3. On the left you'll see:
-   - **Blog posts**: click *New post*, write the **title** and the **post**, then *Save*. That's all. See "Writing a post" below for what happens next. Turn on **pinned** to put a post in the big card at the top of the blog (pin one at a time; with none pinned, the newest post goes there).
-   - **Radio**: your stations and their playlists. See the Radio section below.
-   - **Cover library**: the photos your posts can get as covers.
-   - **Projects**: the Portfolio page. Add a project, pick a *style* (see below), then save.
-   - **Profile & About page**: headline, bio, jobs, skills, certifications.
+3. On the left, four groups (open one to see its items):
+   - **Articles**: **Blog posts** (click *New post*, write the **title** and the **post**, then *Save*; see "Writing a post"; turn on **pinned** for the big card at the top of the blog, one at a time) and **Cover photo library** (header photos). Picture uploads for posts: the media tab, "Articles: pictures".
+   - **Music / Radio**: **Radio stations and songs**. See the Radio section below.
+   - **Site pages**: **Projects** (the Portfolio page: add a project, pick a *style*) and **Profile & About page** (headline, bio, jobs, skills, certifications).
+   Nothing was moved on disk: the groups only organize the CMS sidebar (posts still live in `_posts`, data in `_data`), so every URL is unchanged.
 4. Saving publishes the change. The live site updates in about 1–2 minutes.
 
 Pages CMS is free. The forms only allow valid values (categories, card styles and so on) so you can't break the layout by accident.
@@ -31,6 +30,30 @@ Anything you fill in yourself is never overwritten. Turn off **Published** to ke
 
 No setup needed: the AI is GitHub Models, which needs no key. Optional backup AI: GitHub repo → Settings → Secrets and variables → Actions → add `GEMINI_API_KEY` (free from aistudio.google.com/apikey). If something goes wrong, the run on the Actions tab shows a yellow warning saying what.
 
+### Article parts (code, callouts, charts)
+**Auto-format (plain-text shortcuts).** New posts have **Auto-format** on (the switch in the editor; old posts are off). Then just type:
+
+| Type this | You get |
+|---|---|
+| A paragraph starting `Note:`, `Tip:` or `Warning:` | Blue, green or orange callout |
+| A picture, then a paragraph that is only *italic* text | Picture with that caption |
+| A paragraph that is just `Chart:`, then lines or bullets like `Python: 62` | Bar chart |
+| A paragraph starting `More:` (first line = button text), then paragraphs | Click-to-open, ends at the next heading or a `---` line |
+| A paragraph starting `SELECT ... FROM`, `WITH x AS (`, `INSERT INTO`, `CREATE TABLE`, or Python lines starting `def` / `import` / `print(` | Code block with Copy button (no color) |
+| Toolbar code-block button + language name | Code block with colors and Copy button (use this for anything else) |
+| A YouTube link alone on a line | Video player |
+
+It is conservative on purpose: if a paragraph doesn't match exactly, it stays plain text. The same cheat sheet is at the top of the blog post screen in Pages CMS. Test post: `_posts/2026-12-18-auto-format-test.md`.
+In the post editor: **code** = code-block button, then type the language (`sql`, `python`) as the block's language: it gets colors, a language label and a Copy button. **Pictures** = image button. **Tables** = the table button or Markdown. For the rest, paste one of these lines on its own line (blank line before and after), then edit the words:
+
+| Part | Paste |
+|---|---|
+| Callout (type: note, tip, warning) | `{% include article/callout.html type="tip" title="Heads up" text="Your words." %}` |
+| Picture with caption | `{% include article/figure.html src="/assets/blog-images/FILE.png" alt="What it shows" caption="Caption" %}` |
+| Bar chart | `{% include article/chart.html title="Title" data="Name:420, Name:310" unit=" ms" %}` |
+| Click to open | `{% include article/details.html summary="Show the answer" text="Hidden text." %}` |
+
+Use single quotes inside the text if you need double quotes. A full example is the unpublished draft `_posts/2026-12-18-article-components-demo.md` (preview with `bundle exec jekyll serve --unpublished --future`). Optional helper: `python _scripts/enrich_post.py _posts/FILE.md` asks Gemini (free key in `GEMINI_API_KEY`, never committed) for a list of formatting suggestions. It changes nothing and writes no text.
 ### Project card styles
 | style | Looks like | Use for |
 |---|---|---|

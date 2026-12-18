@@ -18,6 +18,8 @@ William Golovlev's personal site and blog. Jekyll on GitHub Pages, deployed from
 - Project cards: one main link, "Try it" (or "Read case study" when `url` is empty and only `writeup` is set); `writeup` shows as "Case study" (eye icon). The write-up post shows the project's screenshot (`_layouts/post.html`).
 - Default Tailwind border radii (`rounded-full` is a real pill). iOS-style corners are written explicitly, e.g. `rounded-[28px]`.
 
+- Posts: article parts and plain-text auto-format shortcuts are in `README.md` (Article parts); don't re-document them here.
+
 ## Content is data
 | What | Source | Rendered by |
 |---|---|---|

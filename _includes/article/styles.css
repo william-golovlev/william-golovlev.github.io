@@ -1,0 +1,28 @@
+/* Article components. Included by _layouts/post.html. Light on CPU: no animation, no blur. */
+.a-callout { margin: 1.5rem 0; padding: 1rem 1.25rem; border-radius: 16px; background: rgba(0,122,255,.08); border-left: 4px solid #007aff; }
+.a-callout.a-tip { background: rgba(52,199,89,.10); border-color: #34c759; }
+.a-callout.a-warning { background: rgba(255,149,0,.12); border-color: #ff9500; }
+.a-callout-title { font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .25rem; }
+.a-callout-body p { margin: 0; } .a-callout-body p + p { margin-top: .5rem; }
+.a-figure { margin: 1.75rem 0; } .a-figure img { width: 100%; height: auto; margin: 0; }
+.a-figure figcaption { margin-top: .5rem; font-size: .85rem; text-align: center; color: rgb(113 113 122); }
+.a-details { margin: 1.25rem 0; border-radius: 16px; background: rgba(0,0,0,.04); padding: .85rem 1.25rem; }
+.a-details summary { cursor: pointer; font-weight: 600; }
+.a-details-body { margin-top: .6rem; } .a-details-body p { margin: .4rem 0; }
+.a-chart { margin: 1.75rem 0; padding: 1.1rem 1.25rem; border-radius: 16px; background: rgba(0,0,0,.04); }
+.a-chart figcaption { font-weight: 700; font-size: .9rem; margin-bottom: .7rem; }
+.a-bar { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr auto; gap: .75rem; align-items: center; font-size: .875rem; margin: .4rem 0; }
+.a-bar-track { height: 10px; border-radius: 999px; background: rgba(0,0,0,.08); overflow: hidden; }
+.a-bar-fill { display: block; height: 100%; border-radius: 999px; background: #007aff; }
+.a-bar-val { font-variant-numeric: tabular-nums; color: rgb(113 113 122); }
+.prose table { display: block; overflow-x: auto; font-size: .92rem; }
+.prose th { background: rgba(0,0,0,.05); } .prose th, .prose td { padding: .55rem .8rem; }
+.highlighter-rouge { position: relative; }
+.code-lang, .code-copy { position: absolute; top: .5rem; font: 600 11px/1 Inter, sans-serif; color: #c8c8c2; }
+.code-lang { left: 1.25rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.code-copy { right: .6rem; padding: .35rem .65rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 0; cursor: pointer; }
+.code-copy:hover { background: rgba(255,255,255,.22); }
+.highlighter-rouge.has-lang pre { padding-top: 2.4rem; }
+html.dark .a-details, html.dark .a-chart { background: rgba(255,255,255,.06); }
+html.dark .a-bar-track { background: rgba(255,255,255,.14); }
+html.dark .prose th { background: rgba(255,255,255,.08); }

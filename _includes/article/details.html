@@ -1,0 +1,2 @@
+{% comment %} Click-to-open section (good for answers, long output, side notes). {% include article/details.html summary="Show the answer" text="Markdown works **here**." %} {% endcomment %}
+<details class="a-details"><summary>{{ include.summary | default: "More" }}</summary><div class="a-details-body">{{ include.text | markdownify | strip_newlines }}</div></details>

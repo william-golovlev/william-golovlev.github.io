@@ -1,0 +1,3 @@
+{% comment %} Callout box. {% include article/callout.html type="tip" title="Optional" text="Markdown works **here**." %} type: note (default), tip, warning. {% endcomment %}
+{% assign t = include.type | default: "note" %}
+<aside class="a-callout a-{{ t }}" role="note"><div class="a-callout-title">{% if include.title %}{{ include.title }}{% else %}{{ t | capitalize }}{% endif %}</div><div class="a-callout-body">{{ include.text | markdownify | strip_newlines }}</div></aside>

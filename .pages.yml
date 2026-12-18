@@ -4,28 +4,28 @@
 
 media:
   - name: blog_images
-    label: Blog images
+    label: "Articles: pictures"
     input: assets/blog-images
     output: /assets/blog-images
     categories: [image]
   - name: project_icons
-    label: Project icons
+    label: "Site pages: project icons"
     input: assets/projects
     output: /assets/projects
     categories: [image]
   - name: project_screenshots
-    label: Project screenshots (name the file after the project, e.g. seed-oils-rag.png)
+    label: "Site pages: project screenshots (name the file after the project, e.g. seed-oils-rag.png)"
     input: assets/projects/screenshots
     output: /assets/projects/screenshots
     categories: [image]
     rename: false
   - name: radio_audio
-    label: Radio songs
+    label: "Music: radio songs"
     input: assets/radio
     output: /assets/radio
     categories: [audio]
   - name: covers
-    label: Cover library photos
+    label: "Articles: cover photo library"
     input: assets/covers
     output: /assets/covers
     categories: [image]
@@ -35,277 +35,306 @@ settings:
     merge: true   # keep front-matter keys not listed below (e.g. redirect_from on old posts)
 
 content:
-  # ---------------- Blog posts ----------------
-  - name: posts
-    label: Blog posts
-    type: collection
-    path: _posts
-    filename: '{year}-{month}-{day}-{primary}.md'
-    create:
-      label: New post
-    view:
-      fields: [title, date, category]
-      primary: title
-      sort: [date, title]
-      default:
-        sort: date
-        order: desc
-    # You only write the title and the post. Everything marked "Automatic" is filled in by the
-    # Post helper about a minute after you save (.github/workflows/post-helper.yml). Fill one in
-    # yourself and it is kept as you wrote it.
-    fields:
-      - name: title
-        type: string
-        required: true
-      - name: body
-        label: Post
-        type: rich-text
-        required: true
-        description: "Write here. Paste a YouTube link on its own line and it becomes a video player."
-        options:
-          media: blog_images
-          preserve:
-            - { start: '{{', end: '}}' }
-            - { start: '{%', end: '%}' }
-      - name: published
-        label: Published
-        type: boolean
-        default: true
-        description: "Turn off to keep it as a draft: saved, filled in, but not on the site."
-      - name: pinned
-        type: boolean
-        description: Show this post in the big card at the top of the blog. Pin one post at a time (turn it off on the old one). With none pinned, the newest post is shown.
-      - name: new_cover
-        label: Pick a new cover photo
-        type: boolean
-        description: "Don't like the photo? Turn this on and save. The next-best photo from the Cover library replaces it within a minute (the switch turns itself off)."
-      - name: date
-        type: date
-        description: "Automatic: the day you created the post. Set it only to backdate. Posts sort by this."
-        options:
-          time: true
-          format: "yyyy-MM-dd HH:mm:ss xx"
-      - name: description
-        type: text
-        description: "Automatic. One or two sentences for the blog card, Google results and link previews."
-      - name: category
-        type: select
-        description: "Automatic."
-        options:
-          values: [AI/ML, AI Engineering, AI Ethics, Data Engineering, Projects, Career & Tech]
-      - name: tags
-        type: string
-        list: true
-        description: "Automatic. Short topics, reused across posts."
-      - name: image
-        type: image
-        description: "Automatic: the best fit from the Cover library, credited under the header. Upload your own to use it instead."
-        options:
-          media: blog_images
-          extensions: [png, jpg, jpeg, webp]
-      - name: thumb
-        type: image
-        description: Optional. Picture for the Articles page only (use one without words, since the title is written over it). Empty = uses the header image.
-        options:
-          media: blog_images
-          extensions: [png, jpg, jpeg, webp]
+  # =============== Articles ===============
+  - name: articles
+    label: Articles
+    description: Blog posts and the photos used for their headers.
+    type: group
+    items:
+      # ---------------- Blog posts ----------------
+      - name: posts
+        label: Blog posts
+        icon: News01
+        description: "HOW TO TYPE (Auto-format on): a paragraph starting Note: / Tip: / Warning: = colored callout. A picture followed by a line in italics (*like this*) = picture with caption. A line that is only Chart: then lines or bullets like Label: 420 = bar chart. A line starting More: (first line = the button text), then paragraphs = click-to-open, ends at the next heading or a --- line. A paragraph that starts with SELECT ... FROM, WITH x AS (, INSERT INTO, CREATE TABLE, or Python lines (def, import, print() = code block with Copy button. For any other code use the toolbar code-block button and name the language. A YouTube link alone on a line = video player. Full list: README.md > Article parts."
+        type: collection
+        path: _posts
+        filename: '{year}-{month}-{day}-{primary}.md'
+        create:
+          label: New post
+        view:
+          fields: [title, date, category]
+          primary: title
+          sort: [date, title]
+          default:
+            sort: date
+            order: desc
+        # You only write the title and the post. Everything marked "Automatic" is filled in by the
+        # Post helper about a minute after you save (.github/workflows/post-helper.yml). Fill one in
+        # yourself and it is kept as you wrote it.
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: body
+            label: Post
+            type: rich-text
+            required: true
+            description: "Write plain text. Typing tricks (Note:, Tip:, Chart:, More:, SELECT..., italic caption under a picture) are listed at the top of this screen and in README.md > Article parts."
+            options:
+              media: blog_images
+              preserve:
+                - { start: '{{', end: '}}' }
+                - { start: '{%', end: '%}' }
+          - name: published
+            label: Published
+            type: boolean
+            default: true
+            description: "Turn off to keep it as a draft: saved, filled in, but not on the site."
+          - name: auto_format
+            label: Auto-format
+            type: boolean
+            default: true
+            description: "On: the typing tricks listed at the top of this screen turn into callouts, charts, captions, click-to-open and code blocks. Existing old posts have this off; leave it that way unless you use the tricks in them."
+          - name: pinned
+            type: boolean
+            description: Show this post in the big card at the top of the blog. Pin one post at a time (turn it off on the old one). With none pinned, the newest post is shown.
+          - name: new_cover
+            label: Pick a new cover photo
+            type: boolean
+            description: "Don't like the photo? Turn this on and save. The next-best photo from the Cover library replaces it within a minute (the switch turns itself off)."
+          - name: date
+            type: date
+            description: "Automatic: the day you created the post. Set it only to backdate. Posts sort by this."
+            options:
+              time: true
+              format: "yyyy-MM-dd HH:mm:ss xx"
+          - name: description
+            type: text
+            description: "Automatic. One or two sentences for the blog card, Google results and link previews."
+          - name: category
+            type: select
+            description: "Automatic."
+            options:
+              values: [AI/ML, AI Engineering, AI Ethics, Data Engineering, Projects, Career & Tech]
+          - name: tags
+            type: string
+            list: true
+            description: "Automatic. Short topics, reused across posts."
+          - name: image
+            type: image
+            description: "Automatic: the best fit from the Cover library, credited under the header. Upload your own to use it instead."
+            options:
+              media: blog_images
+              extensions: [png, jpg, jpeg, webp]
+          - name: thumb
+            type: image
+            description: Optional. Picture for the Articles page only (use one without words, since the title is written over it). Empty = uses the header image.
+            options:
+              media: blog_images
+              extensions: [png, jpg, jpeg, webp]
 
-  # ---------------- Cover library ----------------
-  - name: cover_library
-    label: Cover library
-    type: file
-    path: _data/covers.yml
-    list: true
-    # The only photos the Post helper may use as post covers. It matches each post to "about" and "topics".
-    fields:
-      - name: image
-        type: image
-        required: true
-        description: "A landscape photo of objects or places (no people as the subject, no text). It's cropped to 16:9 for you."
-        options:
-          media: covers
-          extensions: [jpg, jpeg, png, webp]
-      - { name: alt, type: string, required: true, description: "What's in the photo, e.g. A brass compass lying on an old map" }
-      - { name: about, type: string, required: true, description: "What kind of post it suits, e.g. Finding direction: strategy, career moves" }
-      - { name: topics, type: string, list: true, description: "Words a matching post would use, e.g. RAG, evals, career" }
-      - { name: id, type: string, description: "Optional short name. Empty = the file name." }
-      - { name: credit, type: string, description: "Photographer, if not you" }
-      - { name: credit_url, type: string }
-      - { name: site, type: string, description: "Where it's from, e.g. StockSnap. Empty for your own photos." }
-      - { name: site_url, type: string }
+      # ---------------- Cover library ----------------
+      - name: cover_library
+        label: Cover photo library (for article headers)
+        icon: Image01
+        type: file
+        path: _data/covers.yml
+        list: true
+        # The only photos the Post helper may use as post covers. It matches each post to "about" and "topics".
+        fields:
+          - name: image
+            type: image
+            required: true
+            description: "A landscape photo of objects or places (no people as the subject, no text). It's cropped to 16:9 for you."
+            options:
+              media: covers
+              extensions: [jpg, jpeg, png, webp]
+          - { name: alt, type: string, required: true, description: "What's in the photo, e.g. A brass compass lying on an old map" }
+          - { name: about, type: string, required: true, description: "What kind of post it suits, e.g. Finding direction: strategy, career moves" }
+          - { name: topics, type: string, list: true, description: "Words a matching post would use, e.g. RAG, evals, career" }
+          - { name: id, type: string, description: "Optional short name. Empty = the file name." }
+          - { name: credit, type: string, description: "Photographer, if not you" }
+          - { name: credit_url, type: string }
+          - { name: site, type: string, description: "Where it's from, e.g. StockSnap. Empty for your own photos." }
+          - { name: site_url, type: string }
 
-  # ---------------- Portfolio ----------------
-  - name: projects
-    label: Projects
-    type: file
-    path: _data/projects.yml
-    list: true
-    fields:
-      - name: name
-        type: string
-        required: true
-      - name: style
-        type: select
-        required: true
-        description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, sms = text-message thread (SMS bot), plugin = audio-plugin window (Moonlick), map = sea with islands + phone screenshot (TasteMap), plain = simple emoji tile."
-        options:
-          values: [huggingface, app, neon, pixel, sms, plugin, map, plain]
-      - name: featured
-        type: boolean
-        description: Full-width card. Use for 1-2 projects at most.
-      - name: url
-        label: Link
-        type: string
-        description: "The live demo. No public demo? Leave empty and fill in writeup: the card opens the write-up instead."
-      - name: status
-        type: string
-        description: "Not released yet? e.g. In development. Shows an orange pill; with no Link and no writeup the card says Coming soon."
-      - name: host_label
-        type: string
-        description: "Where it lives, e.g. Hugging Face Space, Vercel, SpigotMC plugin."
-      - name: writeup
-        type: string
-        description: "Optional blog post about it, e.g. /blog/fitxai-implementation/"
-      - name: space
-        type: string
-        description: "Hugging Face cards only: the Space id, e.g. william-ai-dev/fit-xai. Shows a live Running/Sleeping pill."
-      - name: scene
-        type: select
-        description: "Hugging Face cards only: animated banner instead of a screenshot. Leave empty for none."
-        options:
-          values: [rings, doc, chat]
-      - name: offline_note
-        type: string
-        description: "Fill in only if the demo is down on purpose, e.g. 'Demo paused · needs more CPU'. Replaces the live pill."
-      - name: source
-        type: string
-        description: "Optional link to the code, e.g. a GitHub repo. Shows a Source link."
-      - name: description
-        type: text
-        required: true
-      - name: tags
-        type: string
+
+  # =============== Music ===============
+  - name: music
+    label: Music / Radio
+    type: group
+    items:
+      # ---------------- Radio ----------------
+      - name: radio
+        label: Radio stations and songs
+        icon: Radio01
+        type: file
+        path: _data/radio.yml
+        fields:
+          - { name: name, type: string, description: "Radio name, shown on /radio/ and the About page" }
+          - { name: artist, type: string }
+          - { name: artist_url, type: string }
+          - name: stations
+            type: object
+            list: true
+            description: "Open a station to see its playlist. Drag stations to change their order. Each has its own design, keyed by id: don't change ids."
+            fields:
+              - { name: id, type: string, required: true, description: "balearic, psychill, chillout-trance, deep-house or velvet-lounge" }
+              - { name: name, type: string, required: true }
+              - { name: subtitle, type: string, description: "Compilation-style line, e.g. Sunset Sessions · Vol. 1" }
+              - { name: headline, type: string }
+              - { name: accent, type: string, description: "Short line in gold italics. Switches itself between Coming soon. and Always on." }
+              - name: tracks
+                type: object
+                list: true
+                description: "Plays top to bottom, then loops. Add a track: the + button, a title, upload the song. Drag to reorder; delete to take one off the air. New uploads are converted to mp3 at a steady volume about a minute after you save."
+                fields:
+                  - { name: title, type: string, required: true }
+                  - { name: note, type: string, description: "e.g. Chillout mix" }
+                  - { name: file, label: Song, type: file, required: true, description: "Upload WAV, MP3, FLAC or M4A (under about 25 MB). Converted for you.", options: { media: radio_audio, extensions: [mp3, wav, flac, m4a, aac, ogg, aif, aiff] } }
+                  - { name: youtube, type: string, description: "Optional. Paste the YouTube link. Adds a watch link." }
+
+  # =============== Site pages ===============
+  - name: site_pages
+    label: Site pages
+    type: group
+    items:
+      # ---------------- Portfolio ----------------
+      - name: projects
+        label: Projects (portfolio cards)
+        icon: Briefcase01
+        type: file
+        path: _data/projects.yml
         list: true
-      - name: category
-        type: select
-        description: Used by the filter buttons.
-        options:
-          multiple: true
-          values: [ai, apps, games]
-      - name: accent
-        type: string
-        description: "Hex color for tags, glow and link, e.g. #5856d6"
-        pattern: '^#[0-9a-fA-F]{6}$'
-      - name: emoji
-        type: string
-        description: For huggingface and plain styles.
-      - name: gradient_from
-        type: string
-        description: "Banner gradient start (huggingface/plain), e.g. #ff9500"
-      - name: gradient_to
-        type: string
-        description: "Banner gradient end, e.g. #ff2d55"
-      - name: icon
-        type: image
-        description: App icon (app style). Square image.
-        options:
-          media: project_icons
-      - name: store_category
-        type: string
-        description: "App style only, e.g. Health & Fitness"
-      - name: platforms
-        type: object
-        list: true
-        description: App style only.
         fields:
           - name: name
             type: string
-          - name: status
+            required: true
+          - name: style
             type: select
+            required: true
+            description: "Card look. huggingface = emoji banner, app = App Store listing, neon = dark glowing card, pixel = Minecraft pixel art, sms = text-message thread (SMS bot), plugin = audio-plugin window (Moonlick), map = sea with islands + phone screenshot (TasteMap), plain = simple emoji tile."
             options:
-              values: [live, coming soon, beta]
-
-  # ---------------- About page ----------------
-  - name: profile
-    label: Profile & About page
-    type: file
-    path: _data/profile.yml
-    fields:
-      - name: headline
-        type: string
-        description: One line. Shown on the home page, About page and under every post.
-      - name: current_role
-        type: string
-      - name: current_company
-        type: string
-      - name: bio
-        type: text
-      - name: links
-        type: object
-        list: true
-        fields:
-          - { name: label, type: string }
-          - { name: url, type: string, description: "A link, a file like /assets/x.pdf, or #resume to jump to the resume on the About page" }
-          - { name: icon, type: string, description: "Material Symbols icon name, e.g. mail, code" }
-      - name: experience
-        type: object
-        list: true
-        description: Newest job first.
-        fields:
-          - { name: title, type: string, required: true }
-          - { name: company, type: string, required: true }
-          - { name: dates, type: string, description: "e.g. Apr 2024 – 2026" }
-          - { name: current, type: boolean }
-          - { name: highlights, type: string, list: true }
-          - { name: link, type: string, description: "Optional, e.g. a blog post" }
-          - { name: link_label, type: string }
-      - name: education
-        type: object
-        list: true
-        fields:
-          - { name: degree, type: string }
-          - { name: school, type: string }
-          - { name: year, type: string }
-          - { name: note, type: string }
-      - name: skills
-        type: object
-        list: true
-        fields:
-          - { name: group, type: string }
-          - { name: items, type: string, list: true }
-      - name: certifications
-        type: object
-        list: true
-        fields:
-          - { name: name, type: string }
-          - { name: issuer, type: string }
-          - { name: year, type: string }
-          - { name: credential_url, type: string, description: "Optional link to verify (Credly etc.)" }
-  # ---------------- Radio ----------------
-  - name: radio
-    label: Radio
-    type: file
-    path: _data/radio.yml
-    fields:
-      - { name: name, type: string, description: "Radio name, shown on /radio/ and the About page" }
-      - { name: artist, type: string }
-      - { name: artist_url, type: string }
-      - name: stations
-        type: object
-        list: true
-        description: "Open a station to see its playlist. Drag stations to change their order. Each has its own design, keyed by id: don't change ids."
-        fields:
-          - { name: id, type: string, required: true, description: "balearic, psychill, chillout-trance, deep-house or velvet-lounge" }
-          - { name: name, type: string, required: true }
-          - { name: subtitle, type: string, description: "Compilation-style line, e.g. Sunset Sessions · Vol. 1" }
-          - { name: headline, type: string }
-          - { name: accent, type: string, description: "Short line in gold italics. Switches itself between Coming soon. and Always on." }
-          - name: tracks
+              values: [huggingface, app, neon, pixel, sms, plugin, map, plain]
+          - name: featured
+            type: boolean
+            description: Full-width card. Use for 1-2 projects at most.
+          - name: url
+            label: Link
+            type: string
+            description: "The live demo. No public demo? Leave empty and fill in writeup: the card opens the write-up instead."
+          - name: status
+            type: string
+            description: "Not released yet? e.g. In development. Shows an orange pill; with no Link and no writeup the card says Coming soon."
+          - name: host_label
+            type: string
+            description: "Where it lives, e.g. Hugging Face Space, Vercel, SpigotMC plugin."
+          - name: writeup
+            type: string
+            description: "Optional blog post about it, e.g. /blog/fitxai-implementation/"
+          - name: space
+            type: string
+            description: "Hugging Face cards only: the Space id, e.g. william-ai-dev/fit-xai. Shows a live Running/Sleeping pill."
+          - name: scene
+            type: select
+            description: "Hugging Face cards only: animated banner instead of a screenshot. Leave empty for none."
+            options:
+              values: [rings, doc, chat]
+          - name: offline_note
+            type: string
+            description: "Fill in only if the demo is down on purpose, e.g. 'Demo paused · needs more CPU'. Replaces the live pill."
+          - name: source
+            type: string
+            description: "Optional link to the code, e.g. a GitHub repo. Shows a Source link."
+          - name: description
+            type: text
+            required: true
+          - name: tags
+            type: string
+            list: true
+          - name: category
+            type: select
+            description: Used by the filter buttons.
+            options:
+              multiple: true
+              values: [ai, apps, games]
+          - name: accent
+            type: string
+            description: "Hex color for tags, glow and link, e.g. #5856d6"
+            pattern: '^#[0-9a-fA-F]{6}$'
+          - name: emoji
+            type: string
+            description: For huggingface and plain styles.
+          - name: gradient_from
+            type: string
+            description: "Banner gradient start (huggingface/plain), e.g. #ff9500"
+          - name: gradient_to
+            type: string
+            description: "Banner gradient end, e.g. #ff2d55"
+          - name: icon
+            type: image
+            description: App icon (app style). Square image.
+            options:
+              media: project_icons
+          - name: store_category
+            type: string
+            description: "App style only, e.g. Health & Fitness"
+          - name: platforms
             type: object
             list: true
-            description: "Plays top to bottom, then loops. Add a track: the + button, a title, upload the song. Drag to reorder; delete to take one off the air. New uploads are converted to mp3 at a steady volume about a minute after you save."
+            description: App style only.
+            fields:
+              - name: name
+                type: string
+              - name: status
+                type: select
+                options:
+                  values: [live, coming soon, beta]
+
+      # ---------------- About page ----------------
+      - name: profile
+        label: Profile & About page
+        icon: UserCircle
+        type: file
+        path: _data/profile.yml
+        fields:
+          - name: headline
+            type: string
+            description: One line. Shown on the home page, About page and under every post.
+          - name: current_role
+            type: string
+          - name: current_company
+            type: string
+          - name: bio
+            type: text
+          - name: links
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: url, type: string, description: "A link, a file like /assets/x.pdf, or #resume to jump to the resume on the About page" }
+              - { name: icon, type: string, description: "Material Symbols icon name, e.g. mail, code" }
+          - name: experience
+            type: object
+            list: true
+            description: Newest job first.
             fields:
               - { name: title, type: string, required: true }
-              - { name: note, type: string, description: "e.g. Chillout mix" }
-              - { name: file, label: Song, type: file, required: true, description: "Upload WAV, MP3, FLAC or M4A (under about 25 MB). Converted for you.", options: { media: radio_audio, extensions: [mp3, wav, flac, m4a, aac, ogg, aif, aiff] } }
-              - { name: youtube, type: string, description: "Optional. Paste the YouTube link. Adds a watch link." }
+              - { name: company, type: string, required: true }
+              - { name: dates, type: string, description: "e.g. Apr 2024 – 2026" }
+              - { name: current, type: boolean }
+              - { name: highlights, type: string, list: true }
+              - { name: link, type: string, description: "Optional, e.g. a blog post" }
+              - { name: link_label, type: string }
+          - name: education
+            type: object
+            list: true
+            fields:
+              - { name: degree, type: string }
+              - { name: school, type: string }
+              - { name: year, type: string }
+              - { name: note, type: string }
+          - name: skills
+            type: object
+            list: true
+            fields:
+              - { name: group, type: string }
+              - { name: items, type: string, list: true }
+          - name: certifications
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: issuer, type: string }
+              - { name: year, type: string }
+              - { name: credential_url, type: string, description: "Optional link to verify (Credly etc.)" }

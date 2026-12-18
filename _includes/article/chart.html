@@ -1,0 +1,5 @@
+{% comment %} Bar chart, pure CSS, no JS. data = "Label:number, Label:number". {% include article/chart.html title="Query time (ms)" data="Subquery:420, CTE:310, Window:95" unit="ms" %} {% endcomment %}
+{% assign rows = include.data | split: "," %}
+{% assign top = 0.0 %}
+{% for r in rows %}{% assign v = r | split: ":" | last | strip | times: 1.0 %}{% if v > top %}{% assign top = v %}{% endif %}{% endfor %}
+<figure class="a-chart" role="group" aria-label="{{ include.title | escape }}">{% if include.title %}<figcaption>{{ include.title }}</figcaption>{% endif %}{% for r in rows %}{% assign parts = r | split: ":" %}{% assign v = parts | last | strip | times: 1.0 %}{% assign pct = v | times: 100.0 | divided_by: top | round %}<div class="a-bar"><span class="a-bar-label">{{ parts[0] | strip }}</span><span class="a-bar-track"><span class="a-bar-fill" style="width:{{ pct }}%"></span></span><span class="a-bar-val">{{ parts | last | strip }}{{ include.unit }}</span></div>{% endfor %}</figure>
