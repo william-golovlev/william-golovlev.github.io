@@ -1,11 +1,20 @@
 ---
-title: "Article parts demo (draft, not published)"
+title: Article parts demo (draft, not published)
 published: false
 date: 2026-12-18 12:00:00 -0800
-description: "Every article part in one place, so you can copy what you need."
+description: Every article part in one place, so you can copy what you need.
 category: Projects
-tags: [demo]
+tags:
+- demo
+image: /assets/covers/card-catalog.jpg
+image_alt: Wooden card-catalogue drawers with brass handles
+image_credit: Sanwal Deen
+image_credit_url: https://stocksnap.io/author/29724
+image_site: StockSnap
+image_site_url: https://stocksnap.io/photo/library-catalog-618FIJZEYH
+cover_source: library:card-catalog
 ---
+
 This draft shows each article part. It stays off the site (`published: false`). To preview it locally: `bundle exec jekyll serve --unpublished`.
 
 ## Code with a copy button

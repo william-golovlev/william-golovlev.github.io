@@ -1,12 +1,21 @@
 ---
-title: "Auto-format test (draft, not published)"
+title: Auto-format test (draft, not published)
 published: false
 auto_format: true
 date: 2026-12-18 12:00:00 -0800
-description: "Tests every typing convention."
+description: Tests every typing convention.
 category: Projects
-tags: [demo]
+tags:
+- demo
+image: /assets/covers/laptop-plants.jpg
+image_alt: A laptop on a bright desk beside green plants
+image_credit: Lisa Fotios
+image_credit_url: https://lisafotiosphotography.co.uk
+image_site: StockSnap
+image_site_url: https://stocksnap.io/photo/laptop-desk-JCXQS3IVWD
+cover_source: library:laptop-plants
 ---
+
 Note: this becomes a note callout.
 
 Tip: and this a tip.
